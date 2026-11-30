@@ -1205,6 +1205,8 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
     [security@apache.org](mailto:security@apache.org?subject=Ratis)
   - Advisories (experimental):\
     none so far
+  - Security model:
+    - [Apache Ratis security model](https://github.com/apache/ratis/blob/master/ratis-docs/src/site/markdown/security.md)
 - <img class="project-logo" src="https://www.apache.org/logos/res/resilientdb/default.png" alt="" loading="lazy"> **Apache ResilientDB (Incubating)**
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=ResilientDB%20%28Incubating%29)
