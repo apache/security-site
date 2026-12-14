@@ -18,6 +18,32 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Missing Authorization on some Ozone Recon endpoints ## { #CVE-2026-55109 }
+
+CVE-2026-55109 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-55109) [\[CVE json\]](./CVE-2026-55109.cve.json) [\[OSV json\]](./CVE-2026-55109.osv.json)
+
+
+
+_Last updated: 2026-12-04T20:34:08.318Z_
+
+### Affected
+
+* Apache Ozone from 2.0.0 before 2.0.1
+* Apache Ozone from 2.1.0 before 2.1.2
+
+
+### Description
+
+<p>Missing Authorization vulnerability in Apache Ozone Recon.</p><span>Recon exposes a state-changing administrative endpoint, PUT /api/v1/datanodes/remove, to <span>any authenticated but non-administrative user.</span></span><br><p>This issue affects Apache Ozone: 2.0.0, from 2.1.0 through 2.1.1.</p><p>Users are recommended to upgrade to version <span>2.1.2, 2.2.0 or later</span>, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/1l0vnp86zq8p84w6oby5rgb61jynjpbc
+
+
+### Credits
+* tonghuaroot (reporter)
+
+
 ## Improper authentication when generating S3 secrets ## { #CVE-2024-45106 }
 
 CVE-2024-45106 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2024-45106) [\[CVE json\]](./CVE-2024-45106.cve.json) [\[OSV json\]](./CVE-2024-45106.osv.json)

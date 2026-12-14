@@ -18,6 +18,315 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## BigQueryToMySqlOperator renders dataset_id and table_id twice, evaluating Jinja ## { #CVE-2026-149052 }
+
+CVE-2026-149052 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-149052) [\[CVE json\]](./CVE-2026-149052.cve.json) [\[OSV json\]](./CVE-2026-149052.osv.json)
+
+
+
+_Last updated: 2026-12-11T14:01:28.075Z_
+
+### Affected
+
+* Apache Airflow Google provider from 10.14.0 before 23.1.0
+
+
+### Description
+
+The Google provider&#x27;s BigQueryToMySqlOperator rendered its dataset_id and table_id template fields twice. When a Dag passes a value a user controls (a Dag param, the Dag run conf, or an upstream task&#x27;s output) into one of these fields, a user who can trigger that Dag can run code on the worker and read the credentials of any connection. Users are advised to upgrade apache-airflow-providers-google to 23.1.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77972
+* https://lists.apache.org/thread/834brbb1fly99ynhfj6npp1px3ll9xkv
+
+
+### Credits
+* Claude Security Scans (tool)
+* Niko Oliveira (remediation developer)
+
+
+## AwsToAwsBaseOperator renders dest_aws_conn_id twice, evaluating Dag run conf as Jinja ## { #CVE-2026-149051 }
+
+CVE-2026-149051 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-149051) [\[CVE json\]](./CVE-2026-149051.cve.json) [\[OSV json\]](./CVE-2026-149051.osv.json)
+
+
+
+_Last updated: 2026-12-11T14:01:05.942Z_
+
+### Affected
+
+* Apache Airflow Amazon provider from 9.34.0 before 9.42.0
+
+
+### Description
+
+The Amazon provider&#x27;s AwsToAwsBaseOperator rendered its source connection id a second time as the unset dest_aws_conn_id. When a Dag passes a value a user controls (for example a Dag param) into source_aws_conn_id and leaves dest_aws_conn_id unset, a user who can trigger that Dag can run code on the worker and read the credentials of any connection. Users are advised to upgrade apache-airflow-providers-amazon to 9.42.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77911
+* https://lists.apache.org/thread/pxktmc9xp3mjfk15vsxndljjxdvd9rh8
+
+
+### Credits
+* Claude Security Scans (tool)
+* Niko Oliveira (remediation developer)
+
+
+## FAB auth manager: logout leaves the server-side session alive, so a copied cookie keeps minting JWTs ## { #CVE-2026-146866 }
+
+CVE-2026-146866 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-146866) [\[CVE json\]](./CVE-2026-146866.cve.json) [\[OSV json\]](./CVE-2026-146866.osv.json)
+
+
+
+_Last updated: 2026-12-11T14:01:25.264Z_
+
+### Affected
+
+* Apache Airflow FAB provider from 3.0.2 before 3.12.0
+
+
+### Description
+
+In the Apache Airflow FAB auth manager, logout did not end the server-side session. Anyone holding a copy of a user&#x27;s session cookie could keep using it after logout to obtain new API tokens for that user. Users are advised to upgrade apache-airflow-providers-fab to 3.12.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77619
+* https://lists.apache.org/thread/1qmlnhsffl1tk4s0vvkkft0bndtfhc24
+
+
+### Credits
+* Claude Security Scans (tool)
+* Kevin Yang (remediation developer)
+
+
+## FAB auth manager: get_authorized_assets returns all assets to users without Assets read ## { #CVE-2026-141403 }
+
+CVE-2026-141403 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-141403) [\[CVE json\]](./CVE-2026-141403.cve.json) [\[OSV json\]](./CVE-2026-141403.osv.json)
+
+
+
+_Last updated: 2026-12-11T14:01:26.775Z_
+
+### Affected
+
+* Apache Airflow FAB provider from 3.9.0 before 3.12.0
+
+
+### Description
+
+In the Apache Airflow FAB provider (apache-airflow-providers-fab), the FAB auth manager returned every asset as readable to any authenticated user, including users whose role does not grant read access to Assets. A user whose role allows reading Dags but not Assets could therefore see the names and URIs of the assets those Dags are scheduled on, through the Dag details API and the Dag dependencies view, even though the assets endpoints correctly refused them. Only deployments that use the FAB auth manager with custom roles granting Dag read without Assets read are affected. Users are recommended to upgrade to apache-airflow-providers-fab 3.12.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77922
+* https://lists.apache.org/thread/r5o3sr66tkfsyy1w9d75o49jvfq1r2z1
+
+
+### Credits
+* Benny Hsiao (ChickenBenny) (finder)
+* Kevin Yang (remediation developer)
+
+
+## FAB auth manager: the /pluginsv2 app uses signed-cookie sessions that password reset cannot revoke ## { #CVE-2026-141357 }
+
+CVE-2026-141357 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-141357) [\[CVE json\]](./CVE-2026-141357.cve.json) [\[OSV json\]](./CVE-2026-141357.osv.json)
+
+
+
+_Last updated: 2026-12-10T11:40:51.625Z_
+
+### Affected
+
+* Apache Airflow FAB provider before 3.12.0
+
+
+### Description
+
+With the Apache Airflow FAB auth manager and an Airflow 2 style plugin mounted at /pluginsv2, sessions opened at /pluginsv2 were signed-cookie sessions not stored in the session table. A password reset, logout or the session's maximum lifetime did not end them, so someone already holding such a cookie kept obtaining API tokens for the user. Users are advised to upgrade apache-airflow-providers-fab to 3.12.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77620
+* https://lists.apache.org/thread/s393y4syyd5stxjjy7jyqd3z1ql6hhwp
+
+
+### Credits
+* Claude Security Scans (tool)
+* Kevin Yang (remediation developer)
+
+
+## Hugging Face StreamDatasetOperator: push_to_hub publishes worker files named in an outside dataset ## { #CVE-2026-141125 }
+
+CVE-2026-141125 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-141125) [\[CVE json\]](./CVE-2026-141125.cve.json) [\[OSV json\]](./CVE-2026-141125.osv.json)
+
+
+
+_Last updated: 2026-12-10T11:42:03.864Z_
+
+### Affected
+
+* Apache Airflow Huggingface provider from 0.1.0 before 0.1.1
+
+
+### Description
+
+In the Apache Airflow Hugging Face provider (apache-airflow-providers-huggingface), when a Dag uses StreamDatasetOperator to copy a dataset from the Hugging Face Hub, anyone who can commit to that source dataset could name local files or URLs in a media column (such as an Image or Audio column). The Airflow worker then read those files or URLs and published their contents into the target repository, which could expose worker secrets such as a service account token or credential files. The attacker needs no Airflow account. Users are recommended to upgrade to apache-airflow-providers-huggingface 0.1.1 or later, which no longer embeds such external files unless the Dag author explicitly opts in.
+
+### References
+* https://github.com/apache/airflow/pull/77646
+* https://lists.apache.org/thread/0sfxshwp3fpk8n0lb0x2qmtqokh1o46r
+
+
+### Credits
+* Claude Security Scans (tool)
+* Kaxil Naik (remediation developer)
+
+
+## FAB auth manager: password change does not revoke outstanding API JWTs ## { #CVE-2026-140280 }
+
+CVE-2026-140280 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-140280) [\[CVE json\]](./CVE-2026-140280.cve.json) [\[OSV json\]](./CVE-2026-140280.osv.json)
+
+
+
+_Last updated: 2026-12-10T11:39:28.624Z_
+
+### Affected
+
+* Apache Airflow FAB provider before 3.12.0
+
+
+### Description
+
+In the Apache Airflow FAB auth manager (apache-airflow-providers-fab), changing or resetting a user's password did not end the access that user already held: the API/UI JWTs already issued to them stayed valid, and once the session table grew past its size cap, their existing UI sessions were not invalidated either. An attacker who had already obtained a user's token or session cookie could keep using it, and renew the token through the token endpoint, with that user's permissions after the password was changed or reset. Users are advised to upgrade apache-airflow-providers-fab to 3.12.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77138
+* https://lists.apache.org/thread/slh9dt65oz3fy6hf4gy1kfk36cxt3k3h
+
+
+### Credits
+* Shivang Tiwari (GitHub: shivang1209-dot) (finder)
+* Aman Rawat (GitHub: theamanrawat) (finder)
+* Neo by ProjectDiscovery (finder)
+* Binbin Xu (Tencent CodeBuddy Security) (finder)
+* Kevin Yang (remediation developer)
+
+
+## S3ToAzureBlobStorageOperator disables S3 TLS verification by default ## { #CVE-2026-129509 }
+
+CVE-2026-129509 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129509) [\[CVE json\]](./CVE-2026-129509.cve.json) [\[OSV json\]](./CVE-2026-129509.osv.json)
+
+
+
+_Last updated: 2026-11-18T09:37:20.922Z_
+
+### Affected
+
+* Apache Airflow Microsoft Azure provider from 10.2.0 before 15.3.1
+
+
+### Description
+
+In the Apache Airflow Microsoft Azure provider 10.2.0 through 15.3.0, `S3ToAzureBlobStorageOperator` turned off TLS certificate verification for its connection to Amazon S3 by default (`s3_verify=False`), whatever the AWS connection's own verification settings were. An attacker positioned on the network between an Airflow worker and S3 could intercept that traffic, read the signed requests and alter the listed object keys and the copied file contents. Deployments are affected when a Dag uses `S3ToAzureBlobStorageOperator` without setting `s3_verify`. Users are advised to upgrade to apache-airflow-providers-microsoft-azure 15.3.1 or later, which uses the AWS connection's verification settings by default.
+
+### References
+* https://github.com/apache/airflow/pull/76222
+* https://lists.apache.org/thread/z6o61d0h81o1f9bgdrn4d9jl24o7shmh
+
+
+### Credits
+* Claude Security Scans (tool)
+* Jarek Potiuk (remediation developer)
+
+
+## Code execution on the worker via Jinja in TaskFlow decorator arguments ## { #CVE-2026-120353 }
+
+CVE-2026-120353 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-120353) [\[CVE json\]](./CVE-2026-120353.cve.json) [\[OSV json\]](./CVE-2026-120353.osv.json)
+
+
+
+_Last updated: 2026-11-26T18:29:29.470Z_
+
+### Affected
+
+* Apache Airflow Standard provider from 0.3.0 before 1.22.0
+* Apache Airflow CNCF Kubernetes provider from 10.5.0 before 11.0.0
+* Apache Airflow Common SQL provider from 1.32.0 before 3.0.0
+* Apache Airflow Common Ai provider from 0.1.0 before 1.2.0
+
+
+### Description
+
+The Apache Airflow TaskFlow decorators @task.bash, @task.sql, @task.analytics, @task.kubernetes_cmd and the common.ai decorators (@task.llm, @task.agent, @task.llm_sql, @task.llm_branch, @task.llm_file_analysis, @task.llm_schema_compare) rendered Jinja templates a second time after the task runner had already rendered them, so any value copied into env, op_args, op_kwargs or the returned prompt, command or SQL was evaluated as a template on the worker. An attacker who can only trigger a Dag run (for example a user with trigger permission supplying run conf), or who controls text that a Dag passes into one of these decorators as an argument or prompt (for example a ticket or a downloaded document), could run arbitrary commands on the worker and read connection passwords and Variables, in any deployment that uses an affected decorator in a Dag that passes such input through env, parameters or prompt. Users are recommended to upgrade apache-airflow-providers-standard to 1.22.0, apache-airflow-providers-cncf-kubernetes to 11.0.0, apache-airflow-providers-common-sql to 3.0.0 and apache-airflow-providers-common-ai to 1.2.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/76244
+* https://lists.apache.org/thread/6szpozm1htzv0cyn11vc6m3pj8xz97nj
+
+
+### Credits
+* Claude Security Scans (tool)
+* Sonar (finder)
+* Jarek Potiuk (remediation developer)
+
+
+## FAB auth manager issues API tokens without a valid password for accounts that have no local password ## { #CVE-2026-120352 }
+
+CVE-2026-120352 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-120352) [\[CVE json\]](./CVE-2026-120352.cve.json) [\[OSV json\]](./CVE-2026-120352.osv.json)
+
+
+
+_Last updated: 2026-12-10T11:39:58.794Z_
+
+### Affected
+
+* Apache Airflow FAB provider from 2.0.0 before 3.12.0
+
+
+### Description
+
+In the Apache Airflow FAB provider (apache-airflow-providers-fab), the FAB auth manager's API token endpoint (POST /auth/token) fell back to checking the local password database for every configured authentication type, and its password check could be passed with a password made only of NUL characters. An unauthenticated network client who knows a user name or e-mail address could use this to obtain a valid API token for any account that has no local password, including Admin accounts. This affects deployments that use the FAB auth manager with OAuth, LDAP or REMOTE_USER login, where accounts are registered at first login without a local password (this bypasses single sign-on and any second factor in front of it), and deployments using the default database authentication whose users were loaded with "airflow users import". Accounts created with a real local password, and deployments using the default Simple auth manager, are not affected. Users are recommended to upgrade to apache-airflow-providers-fab 3.12.0 or later, which uses only the configured authentication type when creating tokens and rejects empty and NUL-only passwords.
+
+### References
+* https://github.com/apache/airflow/pull/76231
+* https://github.com/apache/airflow/pull/77660
+* https://lists.apache.org/thread/bd7wkvnjzz6pnz3v4tcqy2gj86jqjx52
+
+
+### Credits
+* Claude Security Scans (tool)
+* KietNA (NCS Group) (finder)
+* LuanPV (NCS Group) (finder)
+* Jarek Potiuk (remediation developer)
+* Kevin Yang (remediation developer)
+
+
+## Asset events API discloses Dag runs of Dags the user is not allowed to read ## { #CVE-2026-120351 }
+
+CVE-2026-120351 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-120351) [\[CVE json\]](./CVE-2026-120351.cve.json) [\[OSV json\]](./CVE-2026-120351.osv.json)
+
+
+
+_Last updated: 2026-11-30T23:59:20.769Z_
+
+### Affected
+
+* Apache Airflow from 2.4.0 before 3.0.0
+* Apache Airflow from 3.0.0 before 3.4.0
+
+
+### Description
+
+In Apache Airflow 2.4.0 through 3.3.x, an authenticated user who may read only some Dags could see Dag runs of other Dags through the asset events API. The asset events returned by `GET /api/v2/assets/events` (`GET /api/v1/datasets/events` in Airflow 2) and by the upstream asset events endpoint of a Dag run listed every Dag run an event had triggered, including run IDs, dates and states of Dags the user is not allowed to read. Only deployments that restrict users to a subset of Dags are affected. Users are advised to upgrade to Apache Airflow 3.4.0 or later; Airflow 2 has reached end of life and will not receive a fix.
+
+### References
+* https://github.com/apache/airflow/pull/76234
+* https://lists.apache.org/thread/fssyqpz6dvz37zr2tjn6dys4qsqgy7kg
+
+
+### Credits
+* Antonio Alonso-Stepanov (finder)
+* Jarek Potiuk (remediation developer)
+
+
 ## Logout token revocation fails open; errors silently swallowed ## { #CVE-2026-113508 }
 
 CVE-2026-113508 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-113508) [\[CVE json\]](./CVE-2026-113508.cve.json) [\[OSV json\]](./CVE-2026-113508.osv.json)
@@ -44,6 +353,34 @@ Apache Airflow's logout endpoint attempted to revoke the presented token on the 
 ### Credits
 * Claude Security Scans (tool)
 * Pierre Jeambrun (remediation developer)
+* Jarek Potiuk (remediation developer)
+
+
+## Secrets masker: pattern-based masking bounded at depth 5 returns deeply-nested registered secrets in cleartext ## { #CVE-2026-113504 }
+
+CVE-2026-113504 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-113504) [\[CVE json\]](./CVE-2026-113504.cve.json) [\[OSV json\]](./CVE-2026-113504.osv.json)
+
+
+
+_Last updated: 2026-11-17T15:11:14.045Z_
+
+### Affected
+
+* Apache Airflow from 2.1.1 before 3.0.0
+* Apache Airflow before 3.4.0
+
+
+### Description
+
+Apache Airflow&#x27;s secrets masker stopped descending into nested structures after five levels, so a secret registered with the masker — for example a Connection password or a Variable value — that appeared more than five containers deep under non-sensitive keys was shown in cleartext in task logs and rendered template fields. A user who can read task logs or rendered templates, but is not meant to see those secrets, could read them. Users are advised to upgrade to apache-airflow 3.4.0 or later. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/73793
+* https://lists.apache.org/thread.html/c0bzrpq913qh7srwdmx0smvt1tgvthrr
+
+
+### Credits
+* Gjoko Krstic, Zero Science Lab (finder)
 * Jarek Potiuk (remediation developer)
 
 
@@ -74,6 +411,34 @@ Apache Airflow's asynchronous connection test checked permissions when the test 
 * Jarek Potiuk (remediation developer)
 
 
+## API: asset endpoints return scheduled/producing/consuming Dag IDs the caller cannot read ## { #CVE-2026-111454 }
+
+CVE-2026-111454 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111454) [\[CVE json\]](./CVE-2026-111454.cve.json) [\[OSV json\]](./CVE-2026-111454.osv.json)
+
+
+
+_Last updated: 2026-11-17T15:11:19.637Z_
+
+### Affected
+
+* Apache Airflow from 2.4.0 before 3.0.0
+* Apache Airflow before 3.4.0
+
+
+### Description
+
+Apache Airflow&#x27;s asset API endpoints returned the IDs of Dags that are scheduled on, produce, or consume an asset without checking whether the caller may read those Dags. An authenticated user with asset read access could learn the IDs of Dags they are not authorized to see. Users are advised to upgrade to apache-airflow 3.4.0 or later. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/74836
+* https://lists.apache.org/thread.html/9n0sxown9kcjkc6pcx4zvv6gdhbmqvw9
+
+
+### Credits
+* Zhixi "Jace" Sun, independent security researcher (finder)
+* Jarek Potiuk (remediation developer)
+
+
 ## API: asset queuedEvents DELETE checks Dag edit on a ?dag_id query value but deletes rows for every readable Dag ## { #CVE-2026-111453 }
 
 CVE-2026-111453 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111453) [\[CVE json\]](./CVE-2026-111453.cve.json) [\[OSV json\]](./CVE-2026-111453.osv.json)
@@ -99,6 +464,34 @@ Apache Airflow's API endpoint for deleting an asset's queued events checked Dag 
 
 ### Credits
 * hataehoon (finder)
+* Jarek Potiuk (remediation developer)
+
+
+## Secrets masker: camelCase key names (privateKey, connectionString, webhookUrl) not matched against the sensitive-field list ## { #CVE-2026-111452 }
+
+CVE-2026-111452 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111452) [\[CVE json\]](./CVE-2026-111452.cve.json) [\[OSV json\]](./CVE-2026-111452.osv.json)
+
+
+
+_Last updated: 2026-11-17T15:11:22.109Z_
+
+### Affected
+
+* Apache Airflow from 2.1.0 before 3.0.0
+* Apache Airflow before 3.4.0
+
+
+### Description
+
+Apache Airflow&#x27;s secrets masker matched sensitive key names only in their snake_case form, so values stored under camelCase keys such as `privateKey`, `connectionString`, `webhookUrl` or `accessKey` — for example in a Connection&#x27;s extra or a Variable — were not redacted in task logs, rendered template fields or API responses. A user who can read task logs or rendered templates, but is not meant to see those credentials, could read them in cleartext. Users are advised to upgrade to apache-airflow 3.4.0 or later. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/74840
+* https://lists.apache.org/thread.html/n0qggmo6o10hxojqr26gp4b2fqjpzzk2
+
+
+### Credits
+* Anass Bali / 0xbaas (finder)
 * Jarek Potiuk (remediation developer)
 
 
@@ -186,6 +579,34 @@ Apache Airflow did not reject reserved serialization keys inside a Dag run's `co
 
 ### Credits
 * Jarek Potiuk (finder)
+* Jarek Potiuk (remediation developer)
+
+
+## Connections API: apprise connection "config" extra returned in cleartext ## { #CVE-2026-107474 }
+
+CVE-2026-107474 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-107474) [\[CVE json\]](./CVE-2026-107474.cve.json) [\[OSV json\]](./CVE-2026-107474.osv.json)
+
+
+
+_Last updated: 2026-11-17T14:27:42.149Z_
+
+### Affected
+
+* Apache Airflow from 2.4.0 before 3.0.0
+* Apache Airflow before 3.4.0
+
+
+### Description
+
+The Apache Airflow connections API did not mask the apprise provider's `config` connection extra, which can embed notification-service credentials. A user with permission to read connections could retrieve it in cleartext, although Airflow 3 treats connection credentials as write-only.<br><br>Users are advised to upgrade to apache-airflow 3.4.0 or later. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/73794
+* https://lists.apache.org/thread.html/m7ywzkb3wo9jm6ksgskhgbkbbtll28lx
+
+
+### Credits
+* JelyFishhhhhh (finder)
 * Jarek Potiuk (remediation developer)
 
 
@@ -496,6 +917,36 @@ Apache Airflow: the Core API logout endpoint revokes only a session token presen
 
 ### Credits
 * OpenSec Intelligence (finder)
+* Jarek Potiuk (remediation developer)
+
+
+## CLI argv masking misses Variable values and --conn-extra, persisting secrets in audit logs ## { #CVE-2026-86468 }
+
+CVE-2026-86468 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-86468) [\[CVE json\]](./CVE-2026-86468.cve.json) [\[OSV json\]](./CVE-2026-86468.osv.json)
+
+
+
+_Last updated: 2026-11-17T15:11:17.007Z_
+
+### Affected
+
+* Apache Airflow before 3.0.0
+* Apache Airflow before 3.4.0
+
+
+### Description
+
+Apache Airflow&#x27;s CLI records its arguments in the audit log but masks secrets by argument position, so some supported command shapes leave secrets in cleartext, for example a trailing `--description` on Variable commands, `--conn-extra`, and the inline `--password` of `airflow keycloak-auth-manager` commands. A user who can read audit events but is denied Variable and Connection access can retrieve those values through the event-log API.<br><br>Users of apache-airflow are recommended to upgrade to 3.4.0 or later. Audit-log entries written before the upgrade keep the cleartext values: purge the affected entries and rotate the secrets they contain. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/72650
+* https://www.cve.org/CVERecord?id=CVE-2026-50204
+* https://lists.apache.org/thread.html/yl4dlhvstlnc1qogcw3n4bx216cjsmoo
+
+
+### Credits
+* OpenSec Intelligence (finder)
+* hothaot (finder)
 * Jarek Potiuk (remediation developer)
 
 
@@ -867,6 +1318,33 @@ Apache Airflow Keycloak provider: from Airflow 3.3 the Keycloak auth manager tak
 * Jarek Potiuk (remediation developer)
 
 
+## SecretCache: non-injective team cache key enables cross-team secret disclosure in multi-team mode ## { #CVE-2026-76185 }
+
+CVE-2026-76185 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-76185) [\[CVE json\]](./CVE-2026-76185.cve.json) [\[OSV json\]](./CVE-2026-76185.osv.json)
+
+
+
+_Last updated: 2026-11-17T15:11:11.644Z_
+
+### Affected
+
+* Apache Airflow Task SDK from 1.2.0 before 1.4.0
+
+
+### Description
+
+Apache Airflow's Task SDK secret cache built its keys from the team name and secret id with unescaped `_` delimiters, so different (team, secret id) pairs could collide. In multi-team deployments a Dag author could read another team's Variable or Connection value by crafting a colliding secret id. Only deployments with both `core.multi_team = True` and `secrets.use_cache = True` are affected.<br><br>Users are advised to upgrade to apache-airflow 3.4.0 or later. Deployments that cannot upgrade can set `secrets.use_cache = False`.
+
+### References
+* https://github.com/apache/airflow/pull/72201
+* https://lists.apache.org/thread.html/6rqgrbqyvry6gn7g3rtrfk35gbrq6d50
+
+
+### Credits
+* Nurmuhammad Davronbekov (finder)
+* Jarek Potiuk (remediation developer)
+
+
 ## Assets events API returns asset events for every Dag with no per-Dag authorization filter ## { #CVE-2026-75158 }
 
 CVE-2026-75158 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-75158) [\[CVE json\]](./CVE-2026-75158.cve.json) [\[OSV json\]](./CVE-2026-75158.osv.json)
@@ -950,6 +1428,34 @@ Apache Airflow FAB provider versions 3.7.3 through 3.8.0 do not validate the iss
 * Roberto Nunes (finder)
 * NEO AI Engineer (@neo-ai-engineer, ProjectDiscovery) (tool)
 * Jarek Potiuk (remediation developer)
+
+
+## CeleryExecutor: forged callback workloads run on Celery workers without workload-token validation ## { #CVE-2026-68982 }
+
+CVE-2026-68982 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-68982) [\[CVE json\]](./CVE-2026-68982.cve.json) [\[OSV json\]](./CVE-2026-68982.osv.json)
+
+
+
+_Last updated: 2026-11-17T15:11:09.195Z_
+
+### Affected
+
+* Apache Airflow before 3.4.0
+
+
+### Description
+
+Apache Airflow's CeleryExecutor ran callback workloads (`ExecuteCallback`, used for deadline-alert callbacks) without validating the workload's authentication token. Anyone able to write to the Celery broker could enqueue a forged callback and execute arbitrary code on every CeleryExecutor worker, without Airflow credentials. Deployments using the CeleryExecutor are affected.<br><br>Users are advised to upgrade to apache-airflow 3.4.0 or later, in which the worker claims the callback through the Execution API, validating the token, before running it.
+
+### References
+* https://github.com/apache/airflow/pull/71192
+* https://www.cve.org/CVERecord?id=CVE-2020-11981
+* https://lists.apache.org/thread.html/7t514l87nhjworv2ns22b8ltxr1f7rhg
+
+
+### Credits
+* Or Sahar (Reflectiz) (finder)
+* Sean Ghaeli (remediation developer)
 
 
 ## Cross-team authorization bypass in the asset materialization and dag-run result endpoints ## { #CVE-2026-68971 }
@@ -1483,6 +1989,35 @@ Apache Airflow&#x27;s secrets masker hides values stored under sensitive key nam
 
 ### Credits
 * Omkhar Arasaratnam (@omkhar) (finder)
+* Jarek Potiuk (remediation developer)
+
+
+## Audit-log secrets masker redacts by key name only, persisting connection and Variable secrets in cleartext ## { #CVE-2026-50204 }
+
+CVE-2026-50204 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-50204) [\[CVE json\]](./CVE-2026-50204.cve.json) [\[OSV json\]](./CVE-2026-50204.osv.json)
+
+
+
+_Last updated: 2026-11-17T15:11:06.674Z_
+
+### Affected
+
+* Apache Airflow before 3.0.0
+* Apache Airflow before 3.4.0
+
+
+### Description
+
+Apache Airflow&#x27;s audit log stored Connection and Variable secret values in cleartext in the `Log.extra` column because the secrets masker matched only on configured sensitive key names. An authenticated low-privilege user with read access to the event-log / audit API — with no prior access to the affected connection or variable — could read those rows and recover the credentials verbatim. Users should upgrade to apache-airflow 3.4.0 or later, which masks these values and restricts the affected audit rows to authorized users. Airflow 2.x is also affected; Airflow 2 has reached end of life and will not receive a fix, so Airflow 2 users should upgrade to Apache Airflow 3.4.0 or later.
+
+### References
+* https://github.com/apache/airflow/pull/68049
+* https://github.com/apache/airflow/pull/70759
+* https://lists.apache.org/thread.html/1rfswowf30yck0ql4nhnc5vlk854s8jy
+
+
+### Credits
+* Eunho Kim (finder)
 * Jarek Potiuk (remediation developer)
 
 

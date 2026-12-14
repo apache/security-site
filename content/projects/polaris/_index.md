@@ -19,6 +19,169 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security pages linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Improper verification of table metadata ## { #CVE-2026-130019 }
+
+CVE-2026-130019 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-130019) [\[CVE json\]](./CVE-2026-130019.cve.json)
+
+_Last updated: 2026-12-04T20:59:31.459Z_
+
+### Affected
+
+* Apache Polaris from 0.9.0-incubating through 1.8.0
+* Apache Polaris at 1.9.0 unaffected
+
+
+### Description
+
+<p>When a table is loaded or committed, Polaris read the table metadata file from the table's own storage and used the location and the&nbsp;<code>write.data.path</code>&nbsp;/&nbsp;<code>write.metadata.path</code>&nbsp;values it contained, without comparing them to the locations recorded for the table in Polaris. A commit then persisted these values as the table's stored locations, and storage credentials vended for the table were scoped to them. A principal with write access to the storage of one table could therefore modify that table's metadata file so that it named the location of another table, and then obtain vended storage credentials covering the other table's data. These credentials allow reading, writing and deleting that data, and are issued even when per-table credential scoping (for example STS) is in use and with default settings.</p><p>Exploitation requires an authenticated principal that can write to a table's storage (for example with the credentials vended for its own table) and commit to that table. The data that can be reached is bounded by the storage role the catalog is configured with.</p><p>This issue affects Apache Polaris: from 0.9.0 before 1.9.0.</p><p>Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, loading a table whose metadata location or write paths differ from those recorded in Polaris is refused. Tables last committed by Polaris before 1.3.0 do not have these values recorded and are not protected until their next commit, which then validates and records all their locations.</p><p></p>
+
+### References
+* https://github.com/apache/polaris/pull/5911
+* https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0
+* https://lists.apache.org/thread.html/3z1wlrfd6lrrrk73w36xp3x2d7hq7z5q
+
+
+### Credits
+* Alexandre Dutra (finder)
+* Alexandre Dutra (remediation developer)
+* Lawrence Yu (reporter)
+
+
+## Improper validation of file paths in cleanup operations ## { #CVE-2026-130017 }
+
+CVE-2026-130017 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-130017) [\[CVE json\]](./CVE-2026-130017.cve.json)
+
+_Last updated: 2026-12-06T16:11:48.836Z_
+
+### Affected
+
+* Apache Polaris from 0.9.0-incubating through 1.8.0
+* Apache Polaris at 1.9.0 unaffected
+
+
+### Description
+
+<p>When a table is dropped with purge, and when old metadata files are deleted after a commit (<code>write.metadata.delete-after-commit.enabled</code>), Polaris deleted file paths that it read from files stored in the table's own storage (the table metadata file, manifest lists and manifests) without checking that they were located under the table. In addition, the storage location used to scope the credentials of a purge task was read from the table metadata file instead of from the table recorded in Polaris. A principal able to write to a table's storage could therefore add paths belonging to other tables or buckets to those files, so that Polaris deleted them using the cleanup credentials, or widen the scope of the purge credentials.</p><p>The impact depends on the storage credentials used for the cleanup. With per-table scoped credentials (for example STS credential vending), deletes outside the table's own locations are refused by the storage service unless the credentials also cover the other data; with catalogs that do not use scoped credentials (for example&nbsp;<code>stsUnavailable</code>), or storage roles that span several tables or buckets, objects of other tables can be deleted. Exploitation requires an authenticated principal that can write to a table's storage and either holds the privilege to drop the table with purge (the&nbsp;<code>DROP_WITH_PURGE_ENABLED</code>&nbsp;feature flag must be enabled, which is not the default since 1.0.0) or can commit to a table with&nbsp;<code>write.metadata.delete-after-commit.enabled</code>.</p><p>This issue affects Apache Polaris: from 0.9.0 before 1.9.0.</p><p>Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, purge tasks and metadata cleanup after a commit only delete files under the locations recorded on the table, and purge task credentials are scoped from the recorded locations. Purging a table whose metadata does not match its recorded locations is refused.</p><p>Tables last committed by Polaris before 1.3.0 do not have their custom write.data.path and write.metadata.path locations recorded; for these tables, purge still takes these two locations from the table metadata until the table is next committed, which validates and records all of its locations.</p>
+
+### References
+* https://github.com/apache/polaris/pull/5912
+* https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0
+* https://lists.apache.org/thread.html/wtvt96bq4pv2bvfh96hr79qo353b984g
+
+
+### Credits
+* Lawrence Yu (finder)
+* Alexandre Dutra (analyst)
+
+
+## Incorrect authorization in location overlap validation ## { #CVE-2026-130015 }
+
+CVE-2026-130015 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-130015) [\[CVE json\]](./CVE-2026-130015.cve.json)
+
+_Last updated: 2026-12-04T20:55:14.147Z_
+
+### Affected
+
+* Apache Polaris from 0.9.0-incubating through 1.8.0
+* Apache Polaris at 1.9.0 unaffected
+
+
+### Description
+
+<p>An Iceberg table may keep data or metadata outside its base location through the&nbsp;<code>write.data.path</code>&nbsp;and&nbsp;<code>write.metadata.path</code>&nbsp;properties, and storage credentials vended for the table cover those paths. The overlap checks that run when a table or namespace is created compared only the base locations of sibling tables, and never the write paths. A principal allowed to create tables in a namespace could therefore create a table whose write path points at the default location of a table or namespace that did not exist yet, and obtain storage credentials that cover it. When another principal then created a table or namespace at that location, the overlap check did not detect the conflict, and the credentials issued earlier gave access to that principal's data. Tables with write paths outside their own location were also accepted at creation although every later load of them was refused.</p><p>By default (<code>ALLOW_UNSTRUCTURED_TABLE_LOCATION</code>&nbsp;disabled), only the credentials issued when the table was created cover the write path, and they are valid for a limited time (one hour by default). When&nbsp;<code>ALLOW_UNSTRUCTURED_TABLE_LOCATION</code>&nbsp;is enabled, and for&nbsp;<code>EXTERNAL</code>&nbsp;catalogs, credentials vended on every load of the table cover its write paths. Exploitation requires an authenticated principal with permission to create tables in a namespace, and that another principal later creates a table or namespace at a location the attacker can predict. Deployments that set&nbsp;<code>ALLOW_TABLE_LOCATION_OVERLAP</code>&nbsp;to true accept overlapping locations by design.</p><p>This issue affects Apache Polaris: from 0.9.0 before 1.9.0.</p><p>Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, sibling overlap checks include the write paths of sibling tables, tables with write paths outside their own location are rejected at creation unless&nbsp;<code>ALLOW_UNSTRUCTURED_TABLE_LOCATION</code>&nbsp;is enabled, and credentials are no longer vended for a table whose write paths overlap another table or namespace.</p>
+
+### References
+* https://github.com/apache/polaris/pull/5910
+* https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0
+* https://lists.apache.org/thread.html/yhczxvro06dtb10rmn3hp3pj1mhrs4f6
+
+
+### Credits
+* Lawrence Yu (finder)
+* Alexandre Dutra (analyst)
+
+
+## Incorrect authorization in table rename operation ## { #CVE-2026-129974 }
+
+CVE-2026-129974 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129974) [\[CVE json\]](./CVE-2026-129974.cve.json)
+
+_Last updated: 2026-12-04T20:46:41.553Z_
+
+### Affected
+
+* Apache Polaris from 0.9.0-incubating through 1.8.0
+* Apache Polaris at 1.9.0 unaffected
+
+
+### Description
+
+<p>When a table was renamed into a different namespace, Polaris did not validate the table's stored locations against the destination namespace, as it does when a table is created: neither the catalog's allowed locations, nor the namespace boundary (unless&nbsp;<code>ALLOW_UNSTRUCTURED_TABLE_LOCATION</code>&nbsp;is enabled), nor overlap with the destination's sibling tables was checked, and the renamed table kept its old location. In addition, the location checks applied to existing tables when committing and when vending storage credentials did not compare the table's location with its parent namespace's location. A principal able to create and drop tables in one namespace and create tables in another could therefore cause a table to point outside the boundaries of its namespace, including at the location of tables that are created later by other principals. Storage credentials vended for the renamed table then covered that data and remained valid for access after the principal's privileges on the original namespace were revoked, allowing the data to be read, overwritten or deleted. Views are affected by the same rename gap, but Polaris does not vend credentials for views.</p><p>Exploitation requires an authenticated principal with permission to create and drop tables in the source namespace, to create tables in the destination namespace, and to read and write data on the renamed table, plus another principal that later creates tables under the location the attacker has claimed. The optimized sibling check (<code>OPTIMIZED_SIBLING_CHECK</code>), when enabled, prevents the overlap part of the issue but not the missing namespace-boundary validation.</p><p>This issue affects Apache Polaris: from 0.9.0 before 1.9.0.</p><p>Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, a table or view rename validates locations as if the entity were created in the destination namespace, and existing tables are validated against their parent namespace's location on commit and credential vending. Note that this is a behavior change: with&nbsp;<code>ALLOW_UNSTRUCTURED_TABLE_LOCATION</code><code>=false</code>&nbsp;(the default), renaming a table into another namespace is only possible if its location lies within the destination namespace's location, and existing tables whose location lies outside their namespace's location are refused at commit and credential vending with HTTP 403.</p>
+
+### References
+* https://github.com/apache/polaris/pull/5856
+* https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0
+* https://lists.apache.org/thread.html/hzp2jppq41jhc6hb0lco2srtzvlhx5s7
+
+
+### Credits
+* Lawrence Yu (finder)
+* Alexandre Dutra (analyst)
+
+
+## Incorrect validation in handling of catalog allowed locations ## { #CVE-2026-129962 }
+
+CVE-2026-129962 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129962) [\[CVE json\]](./CVE-2026-129962.cve.json)
+
+_Last updated: 2026-12-04T20:40:21.857Z_
+
+### Affected
+
+* Apache Polaris from 0.9.0-incubating through 1.8.0
+* Apache Polaris at 1.9.0 unaffected
+
+
+### Description
+
+<p>When a catalog is created or updated, Polaris rejects allowed locations that overlap those of another catalog, comparing them as supplied. When a table location is later validated against the catalog's allowed locations, Polaris removed one trailing slash from each allowed location first. A location ending in an empty path segment, such as a bucket root followed by an extra slash, was therefore treated as distinct from a sibling catalog's location during the overlap check, yet was interpreted as the whole bucket (or container path) during later validation. A principal able to set the allowed locations of one catalog could thereby place tables, and obtain storage credentials, under the storage prefix of another catalog. The same inconsistency existed in the Azure location comparison for paths with an empty leading segment.</p><p>Exploitation requires an authenticated principal holding&nbsp;<code>CATALOG_WRITE_PROPERTIES</code>&nbsp;(or an equivalent privilege) on one catalog. The vended credentials come from that catalog's own storage configuration, so the other catalog's data is only reachable if that storage role or identity already has access to it. Amazon S3, Google Cloud Storage and Azure Data Lake Storage (for paths below the container root) are affected. Deployments that set&nbsp;<code>ALLOW_OVERLAPPING_CATALOG_URLS</code>&nbsp;to true allow overlapping catalog locations by design.</p><p>This issue affects Apache Polaris: from 0.9.0 before 1.9.0.</p><p>Users are recommended to upgrade to version 1.9.0, which fixes the issue.</p>
+
+### References
+* https://github.com/apache/polaris/pull/5849
+* https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0
+* https://lists.apache.org/thread.html/jy99m0h6lzhlgbwdlpb7w3h6t8fdb9w5
+
+
+### Credits
+* Austen Tomek (finder)
+* Alexandre Dutra (remediation developer)
+
+
+## Incorrect authorization in location-overlap validation ## { #CVE-2026-129921 }
+
+CVE-2026-129921 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129921) [\[CVE json\]](./CVE-2026-129921.cve.json)
+
+_Last updated: 2026-12-04T20:36:46.952Z_
+
+### Affected
+
+* Apache Polaris from 0.9.0-incubating through 1.8.0
+* Apache Polaris at 1.9.0 unaffected
+
+
+### Description
+
+<p>When creating or updating a table or namespace, the default (list-based) sibling check skipped any sibling whose name equaled the entity being validated, regardless of whether the sibling was a table or a namespace. Because a table and a namespace may share the same name under one parent namespace, a table could be created at the same storage location as a sibling namespace of the same name (and vice versa), and the two were never compared. A principal allowed to create tables in a namespace could therefore obtain storage credentials, vended for its own table, that also cover the data of tables subsequently created in the same-named child namespace, which that principal is not authorized to access through Polaris.</p><p><span>Exploitation requires an authenticated principal with permission to create a table in the parent namespace, and a child namespace whose name matches that table's name. The check is enabled by default; deployments that set&nbsp;</span><code>ALLOW_TABLE_LOCATION_OVERLAP</code><span>&nbsp;to true accept overlapping locations by design, and deployments using the optimized sibling check (</span><code>OPTIMIZED_SIBLING_CHECK</code><span>) were not affected.</span></p><p><span>This issue affects Apache Polaris: from 0.9.0 before 1.9.0.</span></p><p><span>Users are recommended to upgrade to version 1.9.0, which fixes the issue.</span></p>
+
+### References
+* https://github.com/apache/polaris/pull/5848
+* https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0
+* https://lists.apache.org/thread.html/o5ss0l2ltj6j7mtmhzy3bc9504fcjgy9
+
+
+### Credits
+* Lawrence Yu (finder)
+* Alexandre Dutra (remediation developer)
+
+
 ## Allows authorized table writers to redirect server-side Iceberg FileIO requests to attacker-controlled endpoints using operation-scoped storage credentials ## { #CVE-2026-97395 }
 
 CVE-2026-97395 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-97395) [\[CVE json\]](./CVE-2026-97395.cve.json) [\[OSV json\]](./CVE-2026-97395.osv.json)

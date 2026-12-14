@@ -192,6 +192,31 @@ _Last updated: 2026-10-19T09:20:46.793Z_
 * kta1kri (finder)
 
 
+## job-driver UI proxy SSRF ## { #CVE-2026-108764 }
+
+CVE-2026-108764 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-108764) [\[CVE json\]](./CVE-2026-108764.cve.json) [\[OSV json\]](./CVE-2026-108764.osv.json)
+
+
+
+_Last updated: 2026-11-17T14:11:42.771Z_
+
+### Affected
+
+* Apache Kylin from 4.0.0 through 5.0.4
+
+
+### Description
+
+<p>Server-Side request forgery (SSRF) vulnerability in Apache Kylin.&nbsp;Impact most to the kylin job service that are directly exposed to public network, which is not common. In-house kylin deployments are mostly not impacted.</p><p>This issue affects Apache Kylin: from 4.0.0 through 5.0.4.</p><p>Users are recommended to upgrade to version 5.0.5, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/m35g1w482qbznocjkp2vl6bm33dcyb47
+
+
+### Credits
+* n0mi1k Security (finder)
+
+
 ## delete metadata backup path-confinement bypass ## { #CVE-2026-108762 }
 
 CVE-2026-108762 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-108762) [\[CVE json\]](./CVE-2026-108762.cve.json) [\[OSV json\]](./CVE-2026-108762.osv.json)

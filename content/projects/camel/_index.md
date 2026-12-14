@@ -24,6 +24,1814 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security pages linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Camel-XMPP endpoint cache can deliver messages to the wrong participant or send them from the wrong account ## { #CVE-2026-135919 }
+
+CVE-2026-135919 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135919) [\[CVE json\]](./CVE-2026-135919.cve.json) [\[OSV json\]](./CVE-2026-135919.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:19:03.077Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Data Element to Wrong Session vulnerability in Apache Camel XMPP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.24.0.</p><p>Apache Camel's camel-xmpp component kept its own endpoint cache keyed only by the XMPP scheme, host, port and query string, omitting the user and the chat participant that carry identity in an XMPP endpoint URI. Because of that, two routes configured for different participants or different users on the same server could be collapsed onto a single cached endpoint, so a message could be delivered to the wrong participant and messages could be sent through the wrong account's credentials. The fix removes the component-level endpoint cache so that each distinct endpoint URI yields its own endpoint (connections are still shared per account), and ships in Apache Camel 4.24.0, 4.22.3 and 4.18.6.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-135919.html
+* https://issues.apache.org/jira/browse/CAMEL-25841
+* https://github.com/apache/camel/pull/28262
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Shashank Mohan Jain (remediation developer)
+
+
+## Camel-AWS2-Kinesis endpoints reused the first endpoint's client across region and credential configurations ## { #CVE-2026-135918 }
+
+CVE-2026-135918 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135918) [\[CVE json\]](./CVE-2026-135918.cve.json) [\[OSV json\]](./CVE-2026-135918.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:18:51.118Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Data Element to Wrong Session and Exposure of Resource to Wrong Sphere vulnerability in Apache Camel AWS2 Kinesis component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.24.0.</p><p>In affected versions, all endpoints of a single camel-aws2-kinesis component instance shared one lazily-initialized Kinesis client. The client was built from the AWS region and credentials of whichever endpoint started first and then handed back to every other endpoint, so an endpoint configured for a different region or account could produce to or consume from the first endpoint's region and account, and stopping one endpoint could close the client the others were still using. The fix gives each endpoint its own client built from its own configuration and stops Camel from closing a client the user supplied.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-135918.html
+* https://issues.apache.org/jira/browse/CAMEL-25909
+* https://github.com/apache/camel/pull/28433
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (finder)
+* Shashank Mohan Jain (remediation developer)
+
+
+## Camel-A2A nested agent route shares control headers between the consumer and producer, letting a remote caller alter the outbound request and the reply identity ## { #CVE-2026-135917 }
+
+CVE-2026-135917 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135917) [\[CVE json\]](./CVE-2026-135917.cve.json) [\[OSV json\]](./CVE-2026-135917.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:18:42.100Z_
+
+### Affected
+
+* Apache Camel from 4.21.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Unintended Proxy or Intermediary ('Confused Deputy') vulnerability in Apache Camel A2A component.</p><p>This issue affects Apache Camel: from 4.21.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>Apache Camel's camel-a2a component provides both an A2A agent-server consumer and an A2A agent-client producer, which before the fix shared a single CamelA2A* message-header namespace. In a nested orchestrator route that consumes an A2A request and then calls a downstream A2A agent on the same exchange, metadata the consumer parsed from the incoming (untrusted) request reused the same header names the producer reads as its control inputs, so a remote caller could influence the operation and context of the downstream request and the task identity reflected back in the reply. The fix separates the consumer's request/reply metadata into distinct header names from the producer's control headers, so the two legs of a nested route no longer collide.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-135917.html
+* https://issues.apache.org/jira/browse/CAMEL-25931
+* https://github.com/apache/camel/pull/28501
+* https://github.com/apache/camel/pull/28552
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Luigi De Masi (remediation developer)
+
+
+## Camel-JSch SCP producer protocol injection via a line feed or NUL character in the file name ## { #CVE-2026-135916 }
+
+CVE-2026-135916 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135916) [\[CVE json\]](./CVE-2026-135916.cve.json) [\[OSV json\]](./CVE-2026-135916.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:18:33.695Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Neutralization of CRLF Sequences ('CRLF Injection') vulnerability in Apache Camel JSch component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The camel-jsch SCP producer assembled the SCP transfer control stream by writing a message-supplied file name into line-feed-delimited protocol lines without rejecting a line feed (U+000A) or a NUL (U+0000) character. Because the file name can originate in untrusted message data, a name containing one of those characters was not kept within its intended control line when the producer sent the file to the remote SCP process. The fix rejects any file name that contains a line feed or a NUL before the transfer begins, so such a name is never transmitted.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-135916.html
+* https://issues.apache.org/jira/browse/CAMEL-26066
+* https://github.com/apache/camel/pull/29285
+* https://github.com/apache/camel/pull/29319
+* https://github.com/apache/camel/pull/29320
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Federico Mariani (remediation developer)
+
+
+## Camel-Undertow WebSocket OAuth token validation is shared across endpoints, allowing authentication bypass ## { #CVE-2026-135915 }
+
+CVE-2026-135915 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135915) [\[CVE json\]](./CVE-2026-135915.cve.json) [\[OSV json\]](./CVE-2026-135915.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:18:23.239Z_
+
+### Affected
+
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Authentication vulnerability in Apache Camel Undertow component.</p><p>This issue affects Apache Camel: from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In affected versions of the camel-undertow component, the WebSocket handler scoped OAuth (oauthProfile) token-validation state to the connection rather than to the individual endpoint, while its other WebSocket security checks (security provider, allowed roles and custom handlers) were scoped per endpoint. When a single WebSocket path is served over time by endpoints configured with different OAuth profiles, a connection validated under one endpoint's profile could be treated as OAuth-validated for another endpoint whose profile never validated it, which is an authentication/authorization bypass by an untrusted WebSocket peer. The fix scopes OAuth validation per endpoint URI so a connection is only treated as valid for the specific endpoint whose profile validated it.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-135915.html
+* https://issues.apache.org/jira/browse/CAMEL-25994
+* https://github.com/apache/camel/pull/28297
+* https://github.com/apache/camel/pull/28337
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-Redis RedisAggregationRepository deserializes Redis values with Redisson's default Kryo5Codec without a class filter ## { #CVE-2026-133005 }
+
+CVE-2026-133005 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133005) [\[CVE json\]](./CVE-2026-133005.cve.json) [\[OSV json\]](./CVE-2026-133005.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:18:13.589Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Deserialization of Untrusted Data vulnerability in Apache Camel Redis component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-redis RedisAggregationRepository.doStart() built its Redisson client without setting a codec, so Redisson installed Kryo5Codec with registration not required and a JavaSerializer registered for Throwable, and every value the repository read back from Redis (at route start-up, from the aggregation interval task, and during recovery) was deserialized through unrestricted Kryo instantiation and an unfiltered ObjectInputStream, even with useRecovery=false. An attacker able to write to the Redis store used as the aggregation repository could place a crafted serialized value that leads to remote code execution when a usable gadget chain is present on the classpath. The fixed releases apply a class allow-list to the codec and an ObjectInputFilter on the Java-serialization path.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-133005.html
+* https://issues.apache.org/jira/browse/CAMEL-27225
+* https://github.com/apache/camel/pull/30368
+* https://github.com/apache/camel/pull/30393
+* https://github.com/apache/camel/pull/30394
+
+
+### Credits
+* Mario Madersbacher (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-FTP FTPS endpoints trust any server certificate within its validity dates when no trust material is configured ## { #CVE-2026-132829 }
+
+CVE-2026-132829 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-132829) [\[CVE json\]](./CVE-2026-132829.cve.json) [\[OSV json\]](./CVE-2026-132829.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:18:03.143Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Certificate Validation vulnerability in Apache Camel FTP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>A camel-ftp ftps endpoint configured with neither sslContextParameters nor ftpClientTrustStoreParameters (FtpsEndpoint.createFtpClient) trusted any server certificate that was merely within its validity dates, without verifying who signed it, so an attacker able to intercept the connection could present an untrusted certificate and act as a man in the middle, exposing credentials and transferred files in both directions. The fixed releases validate the FTPS server certificate against configured trust material and fail a secured connection when none is available.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-132829.html
+* https://issues.apache.org/jira/browse/CAMEL-27229
+* https://github.com/apache/camel/pull/30373
+* https://github.com/apache/camel/pull/30381
+* https://github.com/apache/camel/pull/30383
+
+
+### Credits
+* Claus Ibsen (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-Vertx-HTTP sends requests to an https:// address over plain HTTP when no sslContextParameters is configured ## { #CVE-2026-132828 }
+
+CVE-2026-132828 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-132828) [\[CVE json\]](./CVE-2026-132828.cve.json) [\[OSV json\]](./CVE-2026-132828.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:17:54.707Z_
+
+### Affected
+
+* Apache Camel from 4.21.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Cleartext Transmission of Sensitive Information vulnerability in Apache Camel Vertx HTTP component.</p><p>This issue affects Apache Camel: from 4.21.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The camel-vertx-http producer sent requests for an https:// address over plain, unencrypted HTTP whenever no sslContextParameters was configured (direct mode, in DefaultVertxHttpBinding.prepareHttpRequest and the VertxHttpEndpoint WebClientOptions), so the request URL, headers, any credentials and the body were transmitted in clear text instead of being protected by TLS. A network attacker able to observe or intercept the traffic could read or modify it. The fixed releases do not downgrade an https:// endpoint to cleartext when no TLS configuration is present.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-132828.html
+* https://issues.apache.org/jira/browse/CAMEL-27228
+* https://github.com/apache/camel/pull/30372
+* https://github.com/apache/camel/pull/30380
+
+
+### Credits
+* Claus Ibsen (finder)
+* Claus Ibsen (remediation developer)
+
+
+## spring-rabbitmq-source and spring-rabbitmq-sink disable TLS certificate and host name verification for amqps ## { #CVE-2026-132172 }
+
+CVE-2026-132172 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-132172) [\[CVE json\]](./CVE-2026-132172.cve.json) [\[OSV json\]](./CVE-2026-132172.osv.json)
+
+
+
+_Last updated: 2026-12-10T19:00:47.331Z_
+
+### Affected
+
+* Apache Camel Kamelets from 4.4.0 before 4.24.0
+
+
+### Description
+
+<p>In Apache Camel Kamelets, the spring-rabbitmq-source and spring-rabbitmq-sink Kamelets support TLS through the protocol option (amqp or amqps). Both build a Spring CachingConnectionFactory from the URI {{protocol}}://{{host}}:{{port}}, and for an amqps:// URI the RabbitMQ client enables TLS with a configuration that does not validate the broker certificate against any trust store and does not verify the broker host name. The Kamelets also expose no option to supply a trust store. A user who selects amqps therefore obtains an encrypted connection with no server authentication, which an attacker on the network path between the integration and the broker can man-in-the-middle to read and modify messages and to capture the broker credentials sent at connection time.</p>
+<p>The vulnerable template has been present since the spring-rabbitmq Kamelets were introduced in 4.4.0 and affects all releases before 4.24.0, as well as the 4.22.x and 4.18.x maintenance lines.</p>
+<p>The issue is fixed in Apache Camel Kamelets 4.24.0 only. The 4.22.x and 4.18.x maintenance lines are not fixed; on those lines, use the camel-spring-rabbitmq component directly with an explicit trust store (SSLContextParameters) instead of the spring-rabbitmq Kamelets with amqps.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-132172.html
+* https://github.com/apache/camel-kamelets/issues/3210
+* https://github.com/apache/camel-kamelets/pull/3211
+
+
+### Credits
+* Claus Ibsen (finder)
+
+
+## Camel-Core: message-supplied option values of a dynamic endpoint (toD, enrich, pollEnrich) are resolved as property placeholders and #class: references ## { #CVE-2026-130612 }
+
+CVE-2026-130612 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-130612) [\[CVE json\]](./CVE-2026-130612.cve.json) [\[OSV json\]](./CVE-2026-130612.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:17:20.138Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Use of Externally-Controlled Input to Select Classes or Code ('Unsafe Reflection') and Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Apache Camel Core component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel, the option values of a dynamically-computed endpoint URI - such as the URI built from message content by the toD, enrich and pollEnrich EIPs (and recipientList, routingSlip, dynamicRouter, wireTap) - are processed by the generic endpoint option binding, which resolves Camel property placeholders ({{...}}) and bean/class references (#class:, #bean:, #type:). As a result an untrusted message sender can cause configuration values and secrets (environment variables, system properties, vault/secret functions, registry bean state) to be disclosed into an option value, and attacker-selected classes to be instantiated during endpoint creation. The earlier fix tracked as CAMEL-24282 made only the per-message URI string literal for the toD/enrich path and did not cover the option-binding step.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-130612.html
+* https://issues.apache.org/jira/browse/CAMEL-27160
+* https://github.com/apache/camel/pull/30389
+* https://github.com/apache/camel/pull/30396
+* https://github.com/apache/camel/pull/30397
+* https://github.com/apache/camel/pull/30398
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Claus Ibsen (remediation developer)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-FTP command injection - a CR or LF in a file or directory name sends an extra FTP command ## { #CVE-2026-129902 }
+
+CVE-2026-129902 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129902) [\[CVE json\]](./CVE-2026-129902.cve.json) [\[OSV json\]](./CVE-2026-129902.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:17:08.211Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Neutralization of CRLF Sequences ('CRLF Injection') vulnerability in Apache Camel FTP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-ftp passed file and directory names straight onto the FTP control connection (FtpOperations and the FtpsOperations that extends it), so a name containing a carriage return or line feed injected a second FTP command that the server executed, letting a crafted file or directory name issue additional FTP commands beyond the intended operation. The fixed releases reject file and directory names that contain CR or LF before they reach the control connection.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-129902.html
+* https://issues.apache.org/jira/browse/CAMEL-27054
+* https://github.com/apache/camel/pull/30211
+* https://github.com/apache/camel/pull/30424
+* https://github.com/apache/camel/pull/30425
+
+
+### Credits
+* Federico Mariani (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-Main logs secret jwtKeystorePassword and camel.vault options unmasked in the startup summary ## { #CVE-2026-129893 }
+
+CVE-2026-129893 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129893) [\[CVE json\]](./CVE-2026-129893.cve.json) [\[OSV json\]](./CVE-2026-129893.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:16:55.447Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Insertion of Sensitive Information into Log File vulnerability in Apache Camel Main component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>Several secret camel-main options, including jwtKeystorePassword and a number of camel.vault options, were declared sensitive but their names were absent from SensitiveUtils.SENSITIVE_KEYS, so every log path that masks secrets with SensitiveUtils - including the camel-main start-up auto-configuration summary, which camel-kafka-connector inherits - printed their values in clear text. The fixed releases add these option names to the sensitive-key set so their values are masked in logs.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-129893.html
+* https://issues.apache.org/jira/browse/CAMEL-27049
+* https://github.com/apache/camel/pull/30204
+* https://github.com/apache/camel/pull/30240
+* https://github.com/apache/camel/pull/30241
+
+
+### Credits
+* Federico Mariani (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-SFTP passes file names to JSch as glob patterns, so wildcards act on other files in the directory ## { #CVE-2026-128984 }
+
+CVE-2026-128984 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-128984) [\[CVE json\]](./CVE-2026-128984.cve.json) [\[OSV json\]](./CVE-2026-128984.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:16:34.918Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Apache Camel SFTP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-sftp (the JSch-based sftp in the camel-ftp module, SftpOperations) passed file names to JSch put, get, rm and rename as glob patterns rather than literal names, so a name containing ? or * matched and acted on other files in the same directory, allowing an unintended file to be read, overwritten or deleted. The fixed releases pass the file names to JSch literally.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-128984.html
+* https://issues.apache.org/jira/browse/CAMEL-26925
+* https://github.com/apache/camel/pull/29848
+* https://github.com/apache/camel/pull/30186
+* https://github.com/apache/camel/pull/30187
+
+
+### Credits
+* Federico Mariani (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-WordPress keeps site credentials in JVM-wide shared state, so one endpoint can use another endpoint's site or credentials ## { #CVE-2026-128982 }
+
+CVE-2026-128982 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-128982) [\[CVE json\]](./CVE-2026-128982.cve.json) [\[OSV json\]](./CVE-2026-128982.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:16:25.036Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Resource to Wrong Sphere vulnerability in Apache Camel WordPress component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-wordpress kept the site's API base and credentials in JVM-wide shared state (WordpressServiceProvider), so when more than one camel-wordpress endpoint was configured in the same JVM one endpoint could use the credentials or target site of another, sending a request with the wrong site's credentials. The fixed releases give each endpoint its own client so the configured credentials and target stay bound to the endpoint. The related camel-stripe half of the original report is tracked as a separate CVE.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-128982.html
+* https://issues.apache.org/jira/browse/CAMEL-26927
+* https://github.com/apache/camel/pull/29856
+* https://github.com/apache/camel/pull/30113
+* https://github.com/apache/camel/pull/30114
+
+
+### Credits
+* Claus Ibsen (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-WhatsApp: the WhatsApp producer logs the full REST response body at INFO, exposing message recipient identifiers ## { #CVE-2026-127042 }
+
+CVE-2026-127042 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-127042) [\[CVE json\]](./CVE-2026-127042.cve.json) [\[OSV json\]](./CVE-2026-127042.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:53:02.309Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Insertion of Sensitive Information into Log File vulnerability in Apache Camel WhatsApp component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The camel-whatsapp component's producer (WhatsAppServiceRestAPIAdapter) writes the full REST response body returned by the WhatsApp Cloud API to the application log at INFO on every send, with no opt-in. Because a successful response echoes the submitted recipient value and the WhatsApp contact id (contacts[].input, contacts[].wa_id) and carries provider message identifiers, those routing identifiers are copied into routine production logs and any downstream log aggregation. The fix stops logging the response body at INFO and logs only the response status code.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-127042.html
+* https://issues.apache.org/jira/browse/CAMEL-26891
+* https://github.com/apache/camel/pull/29736
+* https://github.com/apache/camel/pull/29775
+* https://github.com/apache/camel/pull/29776
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-OData can disclose configured backend authentication in HTTP response headers ## { #CVE-2026-126635 }
+
+CVE-2026-126635 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-126635) [\[CVE json\]](./CVE-2026-126635.cve.json) [\[OSV json\]](./CVE-2026-126635.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:16:15.402Z_
+
+### Affected
+
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel OData component.</p><p>This issue affects Apache Camel: from 4.23.0 before 4.24.0.</p><p>In an integration returning an OData result through the default servlet HTTP binding, the authentication that the camel-odata endpoint generates from its configured Basic or Bearer options can be copied into the originating exchange and emitted to the caller as an HTTP response header. The remote OData service does not need to reflect it. Exposure requires the endpoint to have backend authentication configured and a response path that does not strip the added header. The fix keeps the internal OData request headers out of the mapped result so the configured credentials are not returned to the caller.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-126635.html
+* https://issues.apache.org/jira/browse/CAMEL-26853
+* https://github.com/apache/camel/pull/29627
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Hazelcast hazelcast-seda consumer unmarshals a DefaultExchangeHolder without the transferExchange gate ## { #CVE-2026-122029 }
+
+CVE-2026-122029 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-122029) [\[CVE json\]](./CVE-2026-122029.cve.json) [\[OSV json\]](./CVE-2026-122029.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:15:54.068Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Deserialization of Untrusted Data vulnerability in Apache Camel Hazelcast component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The camel-hazelcast hazelcast-seda consumer unmarshalled a DefaultExchangeHolder taken from the shared Hazelcast structure without checking that transferExchange was enabled, so a crafted serialized object placed on that structure was deserialized through an unfiltered ObjectInputStream, restoring attacker-controlled headers and exchange state and allowing deserialization of untrusted data. The fixed releases gate the unmarshalling behind the transferExchange option.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-122029.html
+* https://issues.apache.org/jira/browse/CAMEL-26278
+* https://github.com/apache/camel/pull/29310
+* https://github.com/apache/camel/pull/29614
+* https://github.com/apache/camel/pull/29615
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Zhixi "Jace" Sun, independent security researcher (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Netty unmarshalls DefaultExchangeHolder without the transferExchange gate when using ObjectDecoder ## { #CVE-2026-121883 }
+
+CVE-2026-121883 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-121883) [\[CVE json\]](./CVE-2026-121883.cve.json) [\[OSV json\]](./CVE-2026-121883.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:15:39.808Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Deserialization of Untrusted Data vulnerability in Apache Camel Netty component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-netty, when using Netty's object codec (ObjectDecoder) on a TCP consumer, NettyPayloadHelper unmarshalled incoming DefaultExchangeHolder objects without verifying whether transferExchange=true was enabled on the endpoint. An unauthenticated network attacker could transmit a crafted serialized DefaultExchangeHolder to take control of the resulting Exchange state, replacing its body, properties, variables, and headers (including Camel internal control headers) without passing through configured header filters.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-121883.html
+* https://issues.apache.org/jira/browse/CAMEL-26587
+* https://github.com/apache/camel/pull/29165
+* https://github.com/apache/camel/pull/29188
+* https://github.com/apache/camel/pull/29189
+
+
+### Credits
+* Zhixi "Jace" Sun, independent security researcher (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-JPA: String values of CamelJpaParameters header are evaluated as Simple expressions ## { #CVE-2026-121149 }
+
+CVE-2026-121149 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-121149) [\[CVE json\]](./CVE-2026-121149.cve.json) [\[OSV json\]](./CVE-2026-121149.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:15:07.522Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Apache Camel JPA component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-jpa, string values provided in the CamelJpaParameters header map are evaluated as Simple expressions by the JPA producer. When a route populates this header with values originating from an external message, those values are evaluated as expressions with the exchange in scope, potentially leading to unauthorized data access or method execution.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-121149.html
+* https://issues.apache.org/jira/browse/CAMEL-26533
+* https://github.com/apache/camel/pull/29084
+* https://github.com/apache/camel/pull/29089
+* https://github.com/apache/camel/pull/29088
+
+
+### Credits
+* Claus Ibsen (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Netty-HTTP endpoints that differ only in options share one producer, reusing another endpoint's TLS and header filter ## { #CVE-2026-120400 }
+
+CVE-2026-120400 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-120400) [\[CVE json\]](./CVE-2026-120400.cve.json) [\[OSV json\]](./CVE-2026-120400.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:14:22.615Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Resource to Wrong Sphere vulnerability in Apache Camel Netty HTTP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In camel-netty-http, endpoints that differed only in options shared a single producer when invoked through a ProducerTemplate or toD, because NettyHttpComponent.createEndpoint built a cache key that omitted the security-relevant options, so one endpoint could reuse another endpoint's TLS settings, hostname verification, trust store, client certificate and header filter instead of its own. The fixed releases include those options in the producer cache key so each endpoint uses its own security configuration.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-120400.html
+* https://issues.apache.org/jira/browse/CAMEL-26485
+* https://github.com/apache/camel/pull/29731
+* https://github.com/apache/camel/pull/29768
+* https://github.com/apache/camel/pull/29769
+
+
+### Credits
+* Claus Ibsen (finder)
+* Claus Ibsen (remediation developer)
+
+
+## Camel-Mina synchronous producer can return a previous request's reply to a later exchange when disconnectOnNoReply is false ## { #CVE-2026-120397 }
+
+CVE-2026-120397 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-120397) [\[CVE json\]](./CVE-2026-120397.cve.json) [\[OSV json\]](./CVE-2026-120397.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:14:00.905Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Data Element to Wrong Session vulnerability in Apache Camel Mina component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>A synchronous camel-mina producer (sync=true) keeps a single, uncorrelated response handler and latch per producer, and a sync producer is pooled and reused across exchanges. When the non-default disconnectOnNoReply=false is configured, a producer whose request has timed out keeps its session open and is reused by a later exchange, so a reply the remote peer delivers after the timeout can be accepted by that later exchange as its own successful result, returning one caller's reply to a different caller. The default configuration (disconnectOnNoReply=true) closes the timed-out session before reuse and is not affected.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-120397.html
+* https://issues.apache.org/jira/browse/CAMEL-26488
+* https://github.com/apache/camel/pull/28865
+* https://github.com/apache/camel/pull/28887
+* https://github.com/apache/camel/pull/28888
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-OAuth: Missing Audience and Authorized Party Validation for Access Tokens in ServletOAuth ## { #CVE-2026-119026 }
+
+CVE-2026-119026 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-119026) [\[CVE json\]](./CVE-2026-119026.cve.json) [\[OSV json\]](./CVE-2026-119026.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:13:45.090Z_
+
+### Affected
+
+* Apache Camel from 4.11.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Authentication vulnerability in Apache Camel OAuth component.</p><p>This issue affects Apache Camel: from 4.11.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-oauth component (from 4.11.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0), when using OAuthBearerTokenProcessor on the Jakarta Servlet backend (ServletOAuth), incoming access tokens were validated for signature and expiration, but audience (aud) and authorized party (azp) validation checks were bypassed. An actor possessing an access token minted by the identity provider for a different client or audience could present it to access routes protected by OAuthBearerTokenProcessor as the token's subject.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-119026.html
+* https://issues.apache.org/jira/browse/CAMEL-26404
+* https://github.com/apache/camel/pull/28689
+* https://github.com/apache/camel/pull/28700
+* https://github.com/apache/camel/pull/28701
+
+
+### Credits
+* Shahid Shaikh (bOkAt) (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-LRA: LRA Coordinator Start Response Allows SSRF on Join, Complete, and Compensate ## { #CVE-2026-117529 }
+
+CVE-2026-117529 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-117529) [\[CVE json\]](./CVE-2026-117529.cve.json) [\[OSV json\]](./CVE-2026-117529.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:13:25.367Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Server-Side Request Forgery (SSRF) vulnerability in Apache Camel LRA component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-lra component (before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0), when starting a new Long Running Action (LRA), the URL returned by the LRA coordinator was used directly to coordinate subsequent participant join, complete, and compensate actions without validating that the URL is hosted by the configured coordinator or one of the allowed coordinator URLs. If the coordinator is compromised or an intermediary alters the start response, Camel could be coerced into sending unsolicited HTTP PUT requests to arbitrary network endpoints (blind SSRF).</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-117529.html
+* https://issues.apache.org/jira/browse/CAMEL-26340
+* https://github.com/apache/camel/pull/28560
+* https://github.com/apache/camel/pull/28599
+* https://github.com/apache/camel/pull/28600
+
+
+### Credits
+* hataehoon (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-CometD Cross-Origin Ambient Credential Access via Default JSONP Transport ## { #CVE-2026-116629 }
+
+CVE-2026-116629 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116629) [\[CVE json\]](./CVE-2026-116629.cve.json) [\[OSV json\]](./CVE-2026-116629.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:13:12.756Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Origin Validation Error vulnerability in Apache Camel CometD component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-cometd, CometD's BayeuxServer was instantiated without restricting the allowed transports. Consequently, CometD's legacy JSONP transport (callback-polling) was enabled by default and could not be disabled via endpoint or component configuration. A cross-origin web page could issue GET requests via script tags with ambient browser credentials (such as cookies or TLS client certificates) and read the callback response. Users are advised to upgrade to 4.24.0, 4.22.3, or 4.18.6, where allowedTransports defaults to "websocket,long-polling", or configure allowedTransports explicitly.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-116629.html
+* https://issues.apache.org/jira/browse/CAMEL-26335
+* https://github.com/apache/camel/pull/28555
+* https://github.com/apache/camel/pull/28561
+* https://github.com/apache/camel/pull/28562
+
+
+### Credits
+* Federico Mariani (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Minio: Producer Silently Ignores Configured Server-Side Encryption Options ## { #CVE-2026-116628 }
+
+CVE-2026-116628 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116628) [\[CVE json\]](./CVE-2026-116628.cve.json) [\[OSV json\]](./CVE-2026-116628.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:12:55.406Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Missing Encryption of Sensitive Data vulnerability in Apache Camel Minio component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-minio component (all versions before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0), MinioProducer did not apply the configured serverSideEncryption or serverSideEncryptionCustomerKey endpoint options when performing putObject and copyObject operations. When routes were configured with server-side encryption options, objects were uploaded and copied to object storage without encryption at rest. For customer-provided encryption keys (SSE-C), objects could be retrieved without requiring the customer key.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-116628.html
+* https://issues.apache.org/jira/browse/CAMEL-26336
+* https://github.com/apache/camel/pull/28553
+* https://github.com/apache/camel/pull/28615
+* https://github.com/apache/camel/pull/28619
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Shiro: Cross-Policy Authentication Bypass via JVM-Global SecurityManager ## { #CVE-2026-116484 }
+
+CVE-2026-116484 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116484) [\[CVE json\]](./CVE-2026-116484.cve.json) [\[OSV json\]](./CVE-2026-116484.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:11:24.351Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Authentication vulnerability in Apache Camel Shiro component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-shiro (all versions before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0), INI-based ShiroSecurityPolicy constructors set their SecurityManager in JVM-global static state, and ShiroSecurityProcessor obtained the subject globally via SecurityUtils.getSubject() rather than from the route's policy. In applications configuring multiple Shiro policies with different realms in the same JVM, credentials valid only in one realm could authenticate on routes protected by another policy.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-116484.html
+* https://issues.apache.org/jira/browse/CAMEL-26323
+* https://github.com/apache/camel/pull/28522
+* https://github.com/apache/camel/pull/28570
+* https://github.com/apache/camel/pull/28569
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-OAuth: Session Identifier Logged at Default INFO Level and Not Rotated on Authentication ## { #CVE-2026-116379 }
+
+CVE-2026-116379 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116379) [\[CVE json\]](./CVE-2026-116379.cve.json) [\[OSV json\]](./CVE-2026-116379.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:11:06.325Z_
+
+### Affected
+
+* Apache Camel from 4.11.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Insertion of Sensitive Information into Log File vulnerability in Apache Camel OAuth component.</p><p>This issue affects Apache Camel: from 4.11.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-oauth component (from 4.11.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0), the default InMemorySessionStore logged newly created session identifiers at the default INFO level. Additionally, upon successful completion of the OAuth authorization code flow callback, the authenticated user profile was attached to the existing session without rotating the session identifier. An actor with read access to application logs could obtain the session identifier and present it in the session cookie to access protected routes as the authenticated user.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-116379.html
+* https://issues.apache.org/jira/browse/CAMEL-26319
+* https://github.com/apache/camel/pull/28512
+* https://github.com/apache/camel/pull/28621
+* https://github.com/apache/camel/pull/28616
+
+
+### Credits
+* hataehoon (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Stripe: Endpoints with Different Accounts Use API Key of Last Started Producer ## { #CVE-2026-116377 }
+
+CVE-2026-116377 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116377) [\[CVE json\]](./CVE-2026-116377.cve.json) [\[OSV json\]](./CVE-2026-116377.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:10:39.095Z_
+
+### Affected
+
+* Apache Camel from 4.17.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Resource to Wrong Sphere vulnerability in Apache Camel Stripe component.</p><p>This issue affects Apache Camel: from 4.17.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-stripe component (from 4.17.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0), StripeProducer configured the API key and API base URL by setting JVM-global Stripe SDK static properties instead of endpoint-scoped options. In an application with multiple Stripe endpoints configured for different accounts or base URLs in the same JVM, operations from one endpoint could be sent using another endpoint's API key or to another endpoint's custom API base.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-116377.html
+* https://issues.apache.org/jira/browse/CAMEL-26318
+* https://github.com/apache/camel/pull/28510
+* https://github.com/apache/camel/pull/28617
+* https://github.com/apache/camel/pull/28620
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Netty-HTTP Endpoint Security Options Mutate Component-Shared Security Configuration ## { #CVE-2026-115689 }
+
+CVE-2026-115689 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-115689) [\[CVE json\]](./CVE-2026-115689.cve.json) [\[OSV json\]](./CVE-2026-115689.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:10:03.451Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Authentication vulnerability in Apache Camel Netty HTTP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel camel-netty-http, when NettyHttpSecurityConfiguration is configured on the component, endpoints created by the component shared the same configuration instance. When an endpoint URI specified securityConfiguration.* options (such as disabling authentication for a public route), the component's shared security configuration object was mutated in place. As a result, other routes sharing the component's security configuration could have their authentication disabled or altered, allowing unauthorized callers to access protected endpoints without credentials.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-115689.html
+* https://issues.apache.org/jira/browse/CAMEL-26068
+* https://github.com/apache/camel/pull/28351
+* https://github.com/apache/camel/pull/28366
+* https://github.com/apache/camel/pull/28369
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Netty-HTTP Route Dispatch Across Host Listeners on Shared Port ## { #CVE-2026-115674 }
+
+CVE-2026-115674 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-115674) [\[CVE json\]](./CVE-2026-115674.cve.json) [\[OSV json\]](./CVE-2026-115674.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:09:47.883Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Access Control vulnerability in Apache Camel Netty HTTP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-netty-http maintains server listening sockets per host and port, but multiplexed request dispatch across consumers on the same port using a shared per-port handler. When an application configured multiple netty-http consumers on the same port bound to different host addresses (such as loopback and a public interface, or TLS and plain HTTP), requests received on one listener could be dispatched to consumers bound to another address. An external client could reach routes intended only for loopback interfaces, or access TLS-only routes over an unencrypted plaintext listener on the same port.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6. Upgrade to Apache Camel 4.24.0, 4.22.3, or 4.18.6. For deployments unable to upgrade immediately, avoid configuring multiple consumers on the same port with differing host bind addresses or conflicting TLS configurations in camel-netty-http.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-115674.html
+* https://issues.apache.org/jira/browse/CAMEL-26065
+* https://github.com/apache/camel/pull/28352
+* https://github.com/apache/camel/pull/28516
+* https://github.com/apache/camel/pull/28517
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Vert.x Components Silently Discard Custom Restrictive TrustManager Configurations ## { #CVE-2026-115278 }
+
+CVE-2026-115278 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-115278) [\[CVE json\]](./CVE-2026-115278.cve.json) [\[OSV json\]](./CVE-2026-115278.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:09:01.620Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Certificate Validation vulnerability in Apache Camel Vert.x components.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel Vert.x components (camel-vertx-common, camel-vertx-http, camel-vertx-websocket, camel-platform-http-vertx), when TLS is configured through SSLContextParameters using a standalone custom TrustManager (such as for certificate pinning or custom certificate validation policies), the Vert.x SSL adapter did not apply the custom TrustManager and fell back to the default trust configuration. As a result, certificates trusted by the fallback trust store could be accepted even if rejected by the configured TrustManager.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-115278.html
+* https://issues.apache.org/jira/browse/CAMEL-25964
+* https://github.com/apache/camel/pull/28305
+* https://github.com/apache/camel/pull/28345
+* https://github.com/apache/camel/pull/28346
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-AS2 Cross-Partner MDN Credential and Allow-List Confusion via Shared Per-Port Server Connection ## { #CVE-2026-114367 }
+
+CVE-2026-114367 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-114367) [\[CVE json\]](./CVE-2026-114367.cve.json) [\[OSV json\]](./CVE-2026-114367.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:08:32.667Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Resource to Wrong Sphere vulnerability in Apache Camel AS2 component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-as2 keeps one server connection per listening port and builds it from the first endpoint configured on that port. The signing and decrypting material was already selected per request path, but the credentials used to authenticate an asynchronous Message Disposition Notification (mdnUserName, mdnPassword, mdnAccessToken) and the asyncMdnAllowedHosts list were taken from that first endpoint for every consumer on the port. Where a deployment serves several trading partners on one port under different request paths, the receipt for a message sent to another partner's path was therefore delivered with the first partner's credentials, to a sender-chosen address constrained only by the first partner's allow-list, while the other consumer's own credentials and allow-list were ignored without any warning.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6. Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS releases stream should upgrade to 4.22.3; users on the 4.18.x LTS releases stream should upgrade to 4.18.6. AS2 consumers that share a port now deliver asynchronous MDNs with their own credentials and allowed-host list. For deployments that cannot upgrade immediately, run one listening port per trading partner (a separate Camel context in the same JVM shares the per-port server connection and does not isolate them), or configure the MDN credentials and asyncMdnAllowedHosts only on the first consumer of a port when every consumer on that port belongs to the same partner. The camel-4.14.x line reached end of life before this fix and does not receive it.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-114367.html
+* https://issues.apache.org/jira/browse/CAMEL-25918
+* https://github.com/apache/camel/pull/28274
+* https://github.com/apache/camel/pull/28347
+* https://github.com/apache/camel/pull/28348
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Google-Mail, -Drive, -Calendar, -Sheets: credential confusion - the component kept one API client built from the credentials of the first endpoint and served it to every endpoint ## { #CVE-2026-113632 }
+
+CVE-2026-113632 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-113632) [\[CVE json\]](./CVE-2026-113632.cve.json) [\[OSV json\]](./CVE-2026-113632.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:07:55.541Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Data Element to Wrong Session vulnerability in Apache Camel Google Mail, Google Drive, Google Calendar and Google Sheets components.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The google-mail, google-mail-stream, google-drive, google-calendar, google-calendar-stream, google-sheets and google-sheets-stream components created a single Google API client per component, from the credentials (clientId, clientSecret, refreshToken or accessToken, or serviceAccountKey with delegate) of the first endpoint that needed one, and handed that client to every other endpoint of the component regardless of the credentials configured on it. In an application whose routes use several Google accounts, every endpoint therefore acted as the first account: messages were read and sent in its mailbox, and files, events and spreadsheets were read and changed in it, without any log entry. An application that uses a single Google account is not affected.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-113632.html
+* https://issues.apache.org/jira/browse/CAMEL-25889
+* https://github.com/apache/camel/pull/28217
+* https://github.com/apache/camel/pull/28439
+* https://github.com/apache/camel/pull/28442
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-XSLT-Saxon: XML external entity processing - XsltSaxonAggregationStrategy built a Saxon TransformerFactory without external-access restrictions ## { #CVE-2026-112253 }
+
+CVE-2026-112253 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-112253) [\[CVE json\]](./CVE-2026-112253.cve.json) [\[OSV json\]](./CVE-2026-112253.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:07:42.991Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Restriction of XML External Entity Reference vulnerability in Apache Camel XSLT Saxon component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>Apache Camel's camel-xslt-saxon XsltSaxonAggregationStrategy built its Saxon TransformerFactory without the external-access restrictions Camel applies to its other XML transformers (FEATURE_SECURE_PROCESSING and the ACCESS_EXTERNAL_DTD and ACCESS_EXTERNAL_STYLESHEET limits), so a DTD or external entity contained in an already-Source message body being aggregated was resolved during the transformation. A message whose body was an XML Source and carried an external entity or DTD reference could therefore trigger XML External Entity (XXE) processing, such as reading local files or performing server-side requests, when it was aggregated through XsltSaxonAggregationStrategy. The fixed releases configure the Saxon TransformerFactory with the same secure-processing and external-access restrictions Camel applies to its other XML transformers.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-112253.html
+* https://issues.apache.org/jira/browse/CAMEL-25827
+* https://github.com/apache/camel/pull/28160
+* https://github.com/apache/camel/pull/28557
+* https://github.com/apache/camel/pull/28558
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Smooks XML External Entity Processing and File Disclosure via Message Bodies Already Converted to a Smooks Source (Incomplete Fix for CVE-2026-88901) ## { #CVE-2026-112194 }
+
+CVE-2026-112194 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-112194) [\[CVE json\]](./CVE-2026-112194.cve.json) [\[OSV json\]](./CVE-2026-112194.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:07:25.046Z_
+
+### Affected
+
+* Apache Camel from 4.7.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Restriction of XML External Entity Reference vulnerability in Apache Camel Smooks component.</p><p>This issue affects Apache Camel: from 4.7.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>Improper Restriction of XML External Entity Reference in the Smooks component (camel-smooks) of Apache Camel allows an attacker who supplies the XML message body to read local files, or to cause requests to hosts the document names, when the route passes that body to the Smooks component or SmooksProcessor already converted to a Smooks Source, such as a StringSource, StreamSource, ReaderSource, ByteSource or URLSource. The fix for CVE-2026-88901 parses the XML body with a hardened parser only when the body is not already a Smooks Source, so such a body is still parsed by the default Smooks XML reader, which resolves external entities, even when allowExternalEntities is left at its default of false; configurations that declare their own reader, such as EDI, CSV or JSON, are not affected. This issue affects Apache Camel: from 4.7.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0; users are recommended to upgrade to version 4.24.0, or to 4.22.3 or 4.18.6 on the LTS streams, which fix the issue.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-112194.html
+* https://issues.apache.org/jira/browse/CAMEL-25787
+* https://github.com/apache/camel/pull/28095
+* https://github.com/apache/camel/pull/28158
+* https://github.com/apache/camel/pull/28161
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Netty Information Disclosure via Unmuted Consumer Exceptions ## { #CVE-2026-111580 }
+
+CVE-2026-111580 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111580) [\[CVE json\]](./CVE-2026-111580.cve.json) [\[OSV json\]](./CVE-2026-111580.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:06:40.270Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.24.0
+
+
+### Description
+
+<p>Generation of Error Message Containing Sensitive Information vulnerability in Apache Camel Netty component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.24.0.</p><p>A synchronous Apache Camel camel-netty consumer (plain TCP or UDP) that failed to process an inbound message could place the internal processing exception in the reply returned to the remote client, disclosing internal exception type, message and related application detail across the consumer boundary when the consumer is configured with a textline or object-capable codec. A new muteException consumer option, enabled by default from Apache Camel 4.24.0, returns a generic error instead of the internal exception. This issue affects camel-netty from 4.0.0 before 4.24.0; users on earlier 4.x releases, including the 4.18.x and 4.22.x maintenance lines, should upgrade to 4.24.0.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-111580.html
+* https://issues.apache.org/jira/browse/CAMEL-25902
+* https://github.com/apache/camel/pull/28222
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-OpenSearch discloses configured credentials to cross-origin redirect targets ## { #CVE-2026-111558 }
+
+CVE-2026-111558 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111558) [\[CVE json\]](./CVE-2026-111558.cve.json) [\[OSV json\]](./CVE-2026-111558.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:06:29.841Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel OpenSearch component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-opensearch followed cross-origin redirects and re-sent the configured credentials to the redirect target, disclosing them to a host the operator did not configure. The fixed releases bind the credentials to the configured host and do not forward them on a cross-origin redirect.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-111558.html
+* https://issues.apache.org/jira/browse/CAMEL-25708
+* https://github.com/apache/camel/pull/27948
+* https://github.com/apache/camel/pull/28050
+* https://github.com/apache/camel/pull/28051
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Elasticsearch-Rest-Client discloses configured credentials to cross-origin redirect targets ## { #CVE-2026-111557 }
+
+CVE-2026-111557 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111557) [\[CVE json\]](./CVE-2026-111557.cve.json) [\[OSV json\]](./CVE-2026-111557.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:04:29.739Z_
+
+### Affected
+
+* Apache Camel from 4.3.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel Elasticsearch Rest Client component.</p><p>This issue affects Apache Camel: from 4.3.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-elasticsearch-rest-client followed cross-origin redirects and re-sent the configured credentials to the redirect target, disclosing them to a host the operator did not configure. The fixed releases bind the credentials to the configured host and do not forward them on a cross-origin redirect.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-111557.html
+* https://issues.apache.org/jira/browse/CAMEL-25707
+* https://github.com/apache/camel/pull/27949
+* https://github.com/apache/camel/pull/28050
+* https://github.com/apache/camel/pull/28051
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Elasticsearch discloses configured credentials to cross-origin redirect targets ## { #CVE-2026-111556 }
+
+CVE-2026-111556 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111556) [\[CVE json\]](./CVE-2026-111556.cve.json) [\[OSV json\]](./CVE-2026-111556.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:04:07.594Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel Elasticsearch component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-elasticsearch followed cross-origin redirects and re-sent the configured credentials to the redirect target, disclosing them to a host the operator did not configure. The fixed releases bind the credentials to the configured host and do not forward them to a cross-origin redirect target.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-111556.html
+* https://issues.apache.org/jira/browse/CAMEL-25706
+* https://github.com/apache/camel/pull/27946
+* https://github.com/apache/camel/pull/28050
+* https://github.com/apache/camel/pull/28051
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Undertow: the HTTP producer decoded percent-encoded characters in the request path and query, allowing CRLF injection into the requests it sent ## { #CVE-2026-111476 }
+
+CVE-2026-111476 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111476) [\[CVE json\]](./CVE-2026-111476.cve.json) [\[OSV json\]](./CVE-2026-111476.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:02:56.433Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Neutralization of CRLF Sequences ('CRLF Injection') vulnerability in Apache Camel Undertow component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The Apache Camel camel-undertow HTTP producer built the path and query of its outbound requests from the decoded form of the target URI, so percent-encoded characters supplied through the request path and query (or through REST query-parameter values) were decoded before Undertow's HTTP client wrote the outgoing request, which it does without validation. A remote client of a route that forwards to a camel-undertow producer could thereby influence the structure of the request the producer sent to the backend. The issue is fixed by rejecting request targets and header values that contain control characters.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-111476.html
+* https://issues.apache.org/jira/browse/CAMEL-25704
+* https://github.com/apache/camel/pull/27944
+* https://github.com/apache/camel/pull/28065
+* https://github.com/apache/camel/pull/28064
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Milo OPC UA Client Does Not Validate the OPC UA Server Certificate ## { #CVE-2026-110481 }
+
+CVE-2026-110481 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-110481) [\[CVE json\]](./CVE-2026-110481.cve.json) [\[OSV json\]](./CVE-2026-110481.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:02:28.163Z_
+
+### Affected
+
+* Apache Camel from 4.16.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Certificate Validation vulnerability in Apache Camel Milo component.</p><p>This issue affects Apache Camel: from 4.16.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The Apache Camel camel-milo OPC UA client - and the camel-milo browse consumer, which shares its configuration - did not install a certificate validator, so Eclipse Milo's default validator was used and the OPC UA server's certificate was not validated against a trust list even when a secure (non-None) OPC UA security policy was selected, and no configuration option was available to enable validation. The fixed releases validate the server certificate against a configured trust list (file-based trust list, an explicit validator bean, or an explicit insecure opt-in) and make a secured endpoint fail when no trust material is configured.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-110481.html
+* https://issues.apache.org/jira/browse/CAMEL-25645
+* https://github.com/apache/camel/pull/27824
+* https://github.com/apache/camel/pull/28053
+* https://github.com/apache/camel/pull/28054
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-SSH Host Key Verification Bypass via Substring Matching of known_hosts Entries ## { #CVE-2026-110480 }
+
+CVE-2026-110480 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-110480) [\[CVE json\]](./CVE-2026-110480.cve.json) [\[OSV json\]](./CVE-2026-110480.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:00:48.452Z_
+
+### Affected
+
+* Apache Camel from 2.20.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Incorrect Comparison and Authentication Bypass by Spoofing vulnerability in Apache Camel SSH component.</p><p>This issue affects Apache Camel: from 2.20.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel's camel-ssh component, the ResourceBasedSSHKeyVerifier used when a knownHostsResource is configured selected the server's trusted key by matching the connecting host against known_hosts entries with substring comparison and first-match-wins, instead of OpenSSH host-pattern semantics applied to the configured connection host. As a result the public key listed for a different but textually overlapping entry could be accepted when validating the server the client connects to, so host-key verification could confirm the wrong server's identity even with strict checking (failOnUnknownHost=true) enabled. This is fixed in 4.18.6, 4.22.3 and 4.24.0, which match the configured host with OpenSSH-compatible patterns (globbing, negation, hashed and revoked entries, all lines considered) and fail closed on an unreadable resource or entry.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-110480.html
+* https://issues.apache.org/jira/browse/CAMEL-25644
+* https://github.com/apache/camel/pull/27821
+* https://github.com/apache/camel/pull/28215
+* https://github.com/apache/camel/pull/28218
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-GraphQL follows cross-origin redirects and re-sends the configured credentials to the new origin ## { #CVE-2026-110477 }
+
+CVE-2026-110477 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-110477) [\[CVE json\]](./CVE-2026-110477.cve.json) [\[OSV json\]](./CVE-2026-110477.osv.json)
+
+
+
+_Last updated: 2026-12-03T12:00:05.436Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel GraphQL component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2, from 4.23.0 before 4.24.0.</p><p>camel-graphql sent the configured accessToken or basic credentials with every request, including a request to another origin that an HTTP redirect pointed to, disclosing them to an origin the operator did not configure. From 4.0.0 to 4.18.5 the component followed redirects by default; from 4.19.0 it follows them only when followRedirects is enabled on the http component it uses. The fixed releases send the credentials only to the scheme, host and port of httpUri.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.2. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-110477.html
+* https://issues.apache.org/jira/browse/CAMEL-25638
+* https://github.com/apache/camel/pull/27819
+* https://github.com/apache/camel/pull/27865
+* https://github.com/apache/camel/pull/27866
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-PQC: shared secret confusion between concurrent exchanges - one KeyGenerator instance, and for the hybrid operations one KeyAgreement instance, was shared across concurrent key encapsulation operations without synchronization ## { #CVE-2026-110471 }
+
+CVE-2026-110471 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-110471) [\[CVE json\]](./CVE-2026-110471.cve.json) [\[OSV json\]](./CVE-2026-110471.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:59:50.263Z_
+
+### Affected
+
+* Apache Camel from 4.12.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability in Apache Camel PQC component.</p><p>This issue affects Apache Camel: from 4.12.0 before 4.18.6, from 4.19.0 before 4.22.2, from 4.23.0 before 4.24.0.</p><p>The key encapsulation operations of the camel-pqc component, including the hybrid ones, and the PQC data format used a single javax.crypto.KeyGenerator instance, and the hybrid operations a single KeyAgreement instance, for every exchange without synchronizing access. A key encapsulation KeyGenerator is stateful and is not thread safe: it is initialised either to generate an encapsulation or to extract one, and then produces its result from that state. With concurrent exchanges sharing one instance, the initialisation of one operation and the generation of another interleave, so an operation can return the encapsulation and the secret key that belong to another exchange, which leaves data encrypted under a secret that another party holds, or it can fail. In the hybrid operations the classical key agreement keeps the combined secret unknown to the other party, so the outcome there is a failed exchange. The data format is affected in its default configuration, and so is a KeyGenerator registered as a bean, which is autowired into every pqc endpoint. Reaching it requires concurrent traffic through the same endpoint or data format, which is the ordinary condition for a Camel route under load.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.2. Users on the 4.18.x LTS release stream should upgrade to 4.18.6. The fixed releases use a new KeyGenerator (and, for the hybrid operations, a new KeyAgreement) for every operation when Camel creates the instance itself, and a configured instance is used by one exchange at a time. For deployments that cannot upgrade immediately, restrict the affected route to a single concurrent consumer so that no two exchanges use the instance at once.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-110471.html
+* https://issues.apache.org/jira/browse/CAMEL-25603
+* https://github.com/apache/camel/pull/27768
+* https://github.com/apache/camel/pull/27905
+* https://github.com/apache/camel/pull/27884
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Chunk expands untrusted message data as template code, disclosing other headers and variables ## { #CVE-2026-109146 }
+
+CVE-2026-109146 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-109146) [\[CVE json\]](./CVE-2026-109146.cve.json) [\[OSV json\]](./CVE-2026-109146.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:59:31.243Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Neutralization of Special Elements Used in a Template Engine vulnerability in Apache Camel Chunk component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2, from 4.23.0 before 4.24.0.</p><p>camel-chunk re-parsed untrusted message body and header content as Chunk template code, so template directives contained in attacker-controlled data were evaluated and could read other message headers and template variables. The fixed releases render the message data literally instead of re-parsing it as a template.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.2. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-109146.html
+* https://issues.apache.org/jira/browse/CAMEL-25585
+* https://github.com/apache/camel/pull/27721
+* https://github.com/apache/camel/pull/27868
+* https://github.com/apache/camel/pull/27873
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-LRA server-side request forgery through an untrusted Long-Running-Action header ## { #CVE-2026-109130 }
+
+CVE-2026-109130 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-109130) [\[CVE json\]](./CVE-2026-109130.cve.json) [\[OSV json\]](./CVE-2026-109130.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:57:11.385Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Server-Side Request Forgery (SSRF) vulnerability in Apache Camel LRA component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2, from 4.23.0 before 4.24.0.</p><p>In camel-lra, the Long-Running-Action header supplied with an incoming request was trusted to identify the LRA coordinator, so an untrusted header value could make the component join or contact an attacker-chosen coordinator URL, a server-side request forgery against hosts reachable from the Camel process. The fixed releases only join LRAs hosted by the configured LRA coordinator.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.2. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-109130.html
+* https://issues.apache.org/jira/browse/CAMEL-25584
+* https://github.com/apache/camel/pull/27725
+* https://github.com/apache/camel/pull/27769
+* https://github.com/apache/camel/pull/27772
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-LRA participant callbacks are unauthenticated, so a remote caller can trigger the compensation and completion steps ## { #CVE-2026-109128 }
+
+CVE-2026-109128 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-109128) [\[CVE json\]](./CVE-2026-109128.cve.json) [\[OSV json\]](./CVE-2026-109128.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:56:41.899Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Missing Authentication for Critical Function vulnerability in Apache Camel LRA component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2, from 4.23.0 before 4.24.0.</p><p>In camel-lra, the participant callbacks that the LRA coordinator invokes to compensate or complete a long-running action were not authenticated, so an unauthenticated caller who could reach the callback endpoints could invoke the registered compensation and completion steps of a long-running action directly, driving the participant's business logic without going through the coordinator. The fixed releases verify participant callbacks with an optional shared secret.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.2. Users on the 4.18.x LTS release stream should upgrade to 4.18.6. After upgrading, set the callbackSecret option of the LRA saga service (camel.lra.callbackSecret) so that the participant callbacks are signed and verified. The option is not set by default: without it the callbacks are still accepted unverified and a warning is logged at startup, so the participant endpoints must only be reachable by the LRA coordinator.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-109128.html
+* https://issues.apache.org/jira/browse/CAMEL-25578
+* https://github.com/apache/camel/pull/27719
+* https://github.com/apache/camel/pull/27804
+* https://github.com/apache/camel/pull/27811
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-OAuth login cross-site request forgery because the bearer token processor was stateful and bound token request parameters to the browser session ## { #CVE-2026-109120 }
+
+CVE-2026-109120 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-109120) [\[CVE json\]](./CVE-2026-109120.cve.json) [\[OSV json\]](./CVE-2026-109120.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:56:31.699Z_
+
+### Affected
+
+* Apache Camel from 4.11.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Cross-Site Request Forgery (CSRF) vulnerability in Apache Camel OAuth component.</p><p>This issue affects Apache Camel: from 4.11.0 before 4.18.6, from 4.19.0 before 4.22.2, from 4.23.0 before 4.24.0.</p><p>camel-oauth's OAuthBearerTokenProcessor was stateful and bound the bearer token request parameters it read to the browser session, so an attacker could cause bearer token request parameters to be bound to a victim's browser session, a login cross-site request forgery that let the victim operate under an identity the attacker influenced. The fixed releases make OAuthBearerTokenProcessor stateless and read the credentials per request instead of binding them to the session.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.2. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-109120.html
+* https://issues.apache.org/jira/browse/CAMEL-25568
+* https://github.com/apache/camel/pull/27718
+* https://github.com/apache/camel/pull/27782
+* https://github.com/apache/camel/pull/27783
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Telegram webhook accepts unauthenticated updates on a predictable default path ## { #CVE-2026-109112 }
+
+CVE-2026-109112 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-109112) [\[CVE json\]](./CVE-2026-109112.cve.json) [\[OSV json\]](./CVE-2026-109112.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:56:20.630Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Missing Authentication for Critical Function vulnerability in Apache Camel Telegram component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2, from 4.23.0 before 4.24.0.</p><p>When the Telegram bot token was configured on the camel-telegram component, the webhook consumer accepted updates on a predictable default path without verifying that they came from Telegram, so a party able to reach the path could post crafted updates that the route processed as genuine. The fixed releases verify the Telegram Bot API secret token on webhook updates.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.2. Users on the 4.18.x LTS release stream should upgrade to 4.18.6. When Camel registers the webhook at startup (webhookAutoRegister=true, the default), nothing else is needed. When the webhook is registered in another way, register it again with the secret token (see the webhookSecretToken option), otherwise the upgraded consumer rejects the updates.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-109112.html
+* https://issues.apache.org/jira/browse/CAMEL-25564
+* https://github.com/apache/camel/pull/27716
+* https://github.com/apache/camel/pull/27781
+* https://github.com/apache/camel/pull/27778
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Thrift: the SSL consumer does not fully apply the configured SSL settings, so the configured trust managers and the required client authentication are not enforced on the consumer ## { #CVE-2026-107505 }
+
+CVE-2026-107505 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-107505) [\[CVE json\]](./CVE-2026-107505.cve.json) [\[OSV json\]](./CVE-2026-107505.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:56:11.203Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Authentication vulnerability in Apache Camel Thrift component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The camel-thrift SSL consumer built its TLS listener from the key store alone, so the trust managers and the required-client-authentication setting that the operator configured through Camel's SSLContextParameters were not applied by the consumer. A consumer configured for mutual TLS therefore did not enforce the client-certificate requirement its configuration had set, and the protected key was opened with the key-store password rather than the key-manager key password. The fix rebuilds the server socket from the full SSLContextParameters so the configured trust managers and the need/want client-authentication setting are applied.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-107505.html
+* https://issues.apache.org/jira/browse/CAMEL-25461
+* https://github.com/apache/camel/pull/28154
+* https://github.com/apache/camel/pull/28226
+* https://github.com/apache/camel/pull/28236
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-A2A derives the task owner from a shared API key or a missing token subject, exposing tasks across callers ## { #CVE-2026-107489 }
+
+CVE-2026-107489 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-107489) [\[CVE json\]](./CVE-2026-107489.cve.json) [\[OSV json\]](./CVE-2026-107489.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:54:45.781Z_
+
+### Affected
+
+* Apache Camel from 4.21.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Authentication vulnerability in Apache Camel A2A component.</p><p>This issue affects Apache Camel: from 4.21.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>camel-a2a derived the task owner from a shared API key, or from a missing subject claim when the token had none, so tasks were not isolated per authenticated caller and one caller could see or act on another caller's tasks. The fixed releases derive the caller profile so tasks are scoped to the authenticated caller.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-107489.html
+* https://issues.apache.org/jira/browse/CAMEL-25458
+* https://github.com/apache/camel/pull/28155
+* https://github.com/apache/camel/pull/28221
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Thrift Information Disclosure via Unmuted Consumer Exceptions ## { #CVE-2026-107487 }
+
+CVE-2026-107487 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-107487) [\[CVE json\]](./CVE-2026-107487.cve.json) [\[OSV json\]](./CVE-2026-107487.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:54:29.390Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Generation of Error Message Containing Sensitive Information vulnerability in Apache Camel Thrift component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>The Apache Camel camel-thrift component runs a Thrift RPC server for its consumer. When processing of an inbound call failed, the consumer returned the route's own exception - including its internal message - to the remote (untrusted) client, disclosing internal application and Exchange state across the consumer's trust boundary. A new muteException consumer option, enabled by default, now answers an undeclared failure with a generic Thrift error while still returning exceptions that are declared in the service IDL, so clients written against the contract keep working.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-107487.html
+* https://issues.apache.org/jira/browse/CAMEL-25460
+* https://github.com/apache/camel/pull/28154
+* https://github.com/apache/camel/pull/28226
+* https://github.com/apache/camel/pull/28236
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Thrift: a consumer configured for the SSL negotiation type in the default asynchronous mode started a plaintext server, and the unsupported SASL negotiation type was silently treated as plaintext on both the consumer and the producer ## { #CVE-2026-107486 }
+
+CVE-2026-107486 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-107486) [\[CVE json\]](./CVE-2026-107486.cve.json) [\[OSV json\]](./CVE-2026-107486.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:53:53.869Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Cleartext Transmission of Sensitive Information vulnerability in Apache Camel Thrift component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In the camel-thrift component of Apache Camel, a consumer configured with the SSL negotiation type while left in the default asynchronous mode (synchronous=false) started its server without TLS, and the SASL negotiation type - documented as not implemented - was silently treated as plaintext on both the consumer and the producer. A transport that the operator had configured to be secure therefore ran in cleartext instead of the component refusing to start. The fix makes both configurations fail closed at startup.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-107486.html
+* https://issues.apache.org/jira/browse/CAMEL-25459
+* https://github.com/apache/camel/pull/28154
+* https://github.com/apache/camel/pull/28226
+* https://github.com/apache/camel/pull/28236
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## Camel-Platform-HTTP-Main management server access restrictions are not applied when it shares the HTTP server port ## { #CVE-2026-107485 }
+
+CVE-2026-107485 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-107485) [\[CVE json\]](./CVE-2026-107485.cve.json) [\[OSV json\]](./CVE-2026-107485.osv.json)
+
+
+
+_Last updated: 2026-12-03T11:53:42.639Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.3
+* Apache Camel from 4.23.0 before 4.24.0
+
+
+### Description
+
+<p>Improper Authentication vulnerability in Apache Camel Platform HTTP Main component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.3, from 4.23.0 before 4.24.0.</p><p>In Apache Camel's camel-platform-http-main, when the Camel Main application HTTP server and the management HTTP server are configured to share the same port, the management server's own access restrictions (host binding, context path, TLS, and authentication) are not applied to the shared server. As a result the management endpoints can be served under the broader application-server exposure instead of the operator's configured management boundary. This issue affects Apache Camel from 4.14.0; users should upgrade to 4.18.6, 4.22.3 or 4.24.0 depending on their release line.</p><p>Upgrade to Apache Camel 4.24.0, which fixes the issue. Users on the 4.22.x LTS release stream should upgrade to 4.22.3. Users on the 4.18.x LTS release stream should upgrade to 4.18.6.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-107485.html
+* https://issues.apache.org/jira/browse/CAMEL-25462
+* https://github.com/apache/camel/pull/28175
+* https://github.com/apache/camel/pull/28216
+* https://github.com/apache/camel/pull/28233
+
+
+### Credits
+* Shashank Mohan Jain (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## camel-netty-http matches security-constraint roles by substring instead of exact value ## { #CVE-2026-105968 }
+
+CVE-2026-105968 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-105968) [\[CVE json\]](./CVE-2026-105968.cve.json) [\[OSV json\]](./CVE-2026-105968.osv.json)
+
+
+
+_Last updated: 2026-12-02T09:16:00.628Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+
+
+### Description
+
+<p>Improper Authorization vulnerability in Apache Camel Netty HTTP component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2.</p><p>Camel-netty-http compared security-constraint roles using substring matching rather than exact comparison, so an authenticated user whose role name was a substring of a required role (for example a user holding "admin" against a constraint requiring "superadmin") could satisfy a constraint it should not, bypassing the intended authorization. The fixed releases match constraint roles by exact value.</p><p>Users are recommended to upgrade to 4.18.6 for the 4.18.x LTS releases stream, to 4.22.2 for the 4.22.x LTS releases stream, or to 4.23.0.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-105968.html
+* https://issues.apache.org/jira/browse/CAMEL-25376
+* https://github.com/apache/camel/pull/27432
+* https://github.com/apache/camel/pull/27441
+* https://github.com/apache/camel/pull/27481
+
+
+### Credits
+* Yuval Saggie and Mor Weinberger (powered by Echo Frontier) (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## camel-undertow does not enforce the security provider and allowed roles on WebSocket endpoints ## { #CVE-2026-105966 }
+
+CVE-2026-105966 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-105966) [\[CVE json\]](./CVE-2026-105966.cve.json) [\[OSV json\]](./CVE-2026-105966.osv.json)
+
+
+
+_Last updated: 2026-12-02T09:16:51.198Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+
+
+### Description
+
+<p>Missing Authorization vulnerability in Apache Camel Undertow component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2.</p><p>Camel-undertow did not enforce the configured securityProvider and allowedRoles on WebSocket endpoints, so a client could open a WebSocket consumer without passing the authentication and role checks that apply to the HTTP endpoints, reaching a route intended to be protected. The fixed releases run the security-constraint checks for WebSocket consumers as well.</p><p>Users are recommended to upgrade to 4.18.6 for the 4.18.x LTS releases stream, to 4.22.2 for the 4.22.x LTS releases stream, or to 4.23.0.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-105966.html
+* https://issues.apache.org/jira/browse/CAMEL-25375
+* https://github.com/apache/camel/pull/27435
+* https://github.com/apache/camel/pull/27489
+* https://github.com/apache/camel/pull/27492
+
+
+### Credits
+* Yuval Saggie and Mor Weinberger (powered by Echo Frontier) (finder)
+* Andrea Cosentino (remediation developer)
+
+
+## camel-spring-ws does not apply the HeaderFilterStrategy to outbound SOAP responses, disclosing Camel-internal headers to clients ## { #CVE-2026-103873 }
+
+CVE-2026-103873 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-103873) [\[CVE json\]](./CVE-2026-103873.cve.json) [\[OSV json\]](./CVE-2026-103873.osv.json)
+
+
+
+_Last updated: 2026-11-30T15:40:40.478Z_
+
+### Affected
+
+* Apache Camel from 4.0.0 before 4.18.6
+* Apache Camel from 4.19.0 before 4.22.2
+
+
+### Description
+
+<p>Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel Spring-Ws component.</p><p>This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2.</p><p>In camel-spring-ws, the configured HeaderFilterStrategy was not applied to outbound SOAP responses, so Camel-internal headers (names beginning with Camel, camel or org.apache.camel.) that were set on the exchange during routing were copied into the SOAP response returned to the remote client. A remote client could therefore observe internal routing state that should not leave the application. The fixed releases apply the outbound header filter to SOAP responses so that Camel-internal headers are not disclosed.</p><p>Users are recommended to upgrade to 4.18.6 for the 4.18.x LTS releases stream, to 4.22.2 for the 4.22.x LTS releases stream, or to 4.23.0. As a workaround, a removeHeaders EIP can be used before the response is produced to strip the Camel-internal headers.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-103873.html
+* https://issues.apache.org/jira/browse/CAMEL-25340
+* https://github.com/apache/camel/pull/27377
+* https://github.com/apache/camel/pull/27423
+* https://github.com/apache/camel/pull/27424
+
+
+### Credits
+* Andrea Cosentino (finder)
+* Andrea Cosentino (remediation developer)
+* Claude Security (tool)
+
+
 ## unvalidated Kubernetes resources applied from a project's kubernetes.yaml ## { #CVE-2026-103413 }
 
 CVE-2026-103413 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-103413) [\[CVE json\]](./CVE-2026-103413.cve.json) [\[OSV json\]](./CVE-2026-103413.osv.json)

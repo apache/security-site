@@ -18,6 +18,32 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Disabled accounts can obtain new login tokens ## { #CVE-2026-128981 }
+
+CVE-2026-128981 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-128981) [\[CVE json\]](./CVE-2026-128981.cve.json) [\[OSV json\]](./CVE-2026-128981.osv.json)
+
+
+
+_Last updated: 2026-11-18T08:50:11.643Z_
+
+### Affected
+
+* Apache SeaTunnel Web at 1.0.2
+
+
+### Description
+
+<p>** UNSUPPORTED WHEN ASSIGNED **&nbsp;</p><p>Improper Authentication in Apache SeaTunnel Web 1.0.2 allows a user whose account has been disabled to authenticate with valid credentials and obtain a new login token. The login query does not check the account status, so disabling an account does not prevent new logins or access to protected APIs using the newly issued token. This issue requires valid credentials for the disabled account; it is not a credential-free authentication bypass.</p><p>Apache SeaTunnel Web is no longer maintained. The affected 1.0.2 release does not contain the account-status check added to the main branch in pull request #264. There is no maintained fixed release. Users should discontinue use of this unsupported component.</p><p>NOTE: This vulnerability only affects products that are no longer supported by the maintainer.</p>
+
+### References
+* https://github.com/apache/seatunnel-web/pull/264
+* https://lists.apache.org/thread.html/p4r5hhzxzsoxx12bk588w8rvsb39n8om
+
+
+### Credits
+* Nurjaman Shaikh (finder)
+
+
 ## Unauthenticated insecure access ## { #CVE-2025-32896 }
 
 CVE-2025-32896 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2025-32896) [\[CVE json\]](./CVE-2025-32896.cve.json) [\[OSV json\]](./CVE-2025-32896.osv.json)

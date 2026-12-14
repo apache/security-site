@@ -24,7 +24,7 @@ CVE-2026-105945 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-105945) [\[CVE j
 
 
 
-_Last updated: 2026-10-21T18:18:24.232Z_
+_Last updated: 2026-12-01T14:28:12.666Z_
 
 ### Affected
 

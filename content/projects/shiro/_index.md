@@ -18,6 +18,32 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Authentication bypass in ActiveDirectoryRealm via empty username (incomplete fix for CVE-2014-0074) ## { #CVE-2026-137686 }
+
+CVE-2026-137686 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-137686) [\[CVE json\]](./CVE-2026-137686.cve.json) [\[OSV json\]](./CVE-2026-137686.osv.json)
+
+
+
+_Last updated: 2026-11-27T09:06:06.293Z_
+
+### Affected
+
+* Apache Shiro before 3.0.2
+
+
+### Description
+
+The fix for <a target="_blank" rel="nofollow" href="https://shiro.apache.org/security-reports.html#cve_2014_0074">CVE-2014-0074</a> was incomplete for <code>ActiveDirectoryRealm</code>, which still accepted an empty username and password as an anonymous LDAP bind. This allowed an unauthenticated user to log in with an empty principal.<br>This issue affects all Apache Shiro versions through 3.0.1, only when <code>ActiveDirectoryRealm</code> is used without <code>principalSuffix</code> and the directory server allows anonymous binds.<br><br>Mitigation: Upgrade to version 3.0.2 or later, which fixes the issue.<br>Alternatively, set <code>principalSuffix</code> on the realm, or disable anonymous binds on the directory server.
+
+### References
+* https://lists.apache.org/thread/b3vl39boc1yq9gm3cpt8pdwjhtz62770
+
+
+### Credits
+* Sungho Park (@gigio1023) (finder)
+* Lenny Primak <lenny@flowlogix.com> (remediation developer)
+
+
 ## DefaultLdapRealm accepts any password when authentication caching is enabled ## { #CVE-2026-129349 }
 
 CVE-2026-129349 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129349) [\[CVE json\]](./CVE-2026-129349.cve.json) [\[OSV json\]](./CVE-2026-129349.osv.json)

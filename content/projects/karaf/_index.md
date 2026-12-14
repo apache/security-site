@@ -13,6 +13,132 @@ Do you want to disclose a potential security issue for Apache Karaf? Send your r
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## config property-set can redirect configuration writes to reserved files (etc users.properties command JMX ACLs) via felix.fileinstall.filename manager-role user can gain admin ## { #CVE-2026-141271 }
+
+CVE-2026-141271 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-141271) [\[CVE json\]](./CVE-2026-141271.cve.json) [\[OSV json\]](./CVE-2026-141271.osv.json)
+
+
+
+_Last updated: 2026-12-02T17:49:28.760Z_
+
+### Affected
+
+* Apache Karaf from 4.2.7 before 4.4.13
+
+
+### Description
+
+When updating a configuration that has no backing file yet, the Karaf config service used the&nbsp;<code>felix.fileinstall.filename</code>&nbsp;property supplied by the caller to choose the file to write. The fix for CVE-2026-91012 restricted that file to the&nbsp;<code>${karaf.etc}</code>&nbsp;directory, but files reserved to administrators, such as etc/users.properties and the JMX and shell command ACLs, are located in that directory too. The configuration storage type could also be used to target such a file.<div><br></div><div>An authenticated user with the manager role, with access to the config shell commands or the config MBean, could overwrite these files and obtain the admin role.</div><div><br></div><div>This issue affects Apache Karaf from 4.2.7 before 4.4.13. Users who upgraded to 4.4.12 to address CVE-2026-91012 are still affected.</div><div><br></div><div>Users are recommended to upgrade to version 4.4.13 or 4.5.0, which fix the issue: a configuration can only be written to a configuration file named after its own PID or, for a factory configuration, its factory PID. An existing backing file must be a configuration file.</div><h3>Mitigation</h3><div>Users who can't upgrade should only grant the&nbsp;<code>manager</code>&nbsp;role to users trusted as administrators, or require the&nbsp;<code>admin</code>&nbsp;role for:</div><div><ul><li><code>edit</code>,&nbsp;<code>property-set</code>,&nbsp;<code>property-append</code>,&nbsp;<code>property-delete</code>&nbsp;and update in&nbsp;<code>etc/org.apache.karaf.command.acl.config.cfg</code></li><li><code>create</code>,&nbsp;<code>setProperty</code>,&nbsp;<code>appendProperty</code>,&nbsp;<code>deleteProperty</code>&nbsp;and update in&nbsp;<code>etc/jmx.acl.org.apache.karaf.config.cfg</code></li></ul><div>Network access to SSH and JMX should also be restricted.</div></div>
+
+### References
+* https://lists.apache.org/thread.html/82wcp3vtxtv8dw1z7g9xxstb7k96tgwg
+
+
+### Credits
+* Wanxin Yin (reporter)
+
+
+## Incorrect Authorization vulnerability in the config service ## { #CVE-2026-140880 }
+
+CVE-2026-140880 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-140880) [\[CVE json\]](./CVE-2026-140880.cve.json) [\[OSV json\]](./CVE-2026-140880.osv.json)
+
+
+
+_Last updated: 2026-12-01T11:16:50.408Z_
+
+### Affected
+
+* Apache Karaf before 4.4.13
+
+
+### Description
+
+The fix for CVE-2026-91012, released in Apache Karaf 4.4.12, restricts the file a new configuration is written to so that it stays inside&nbsp;<code>${karaf.etc}</code>. This is not sufficient, because files reserved to the&nbsp;<code>admin</code>&nbsp;role, such as&nbsp;<code>etc/users.properties</code>&nbsp;and the JMX and command ACL files, are also located in&nbsp;<code>${karaf.etc}</code>.<div><br></div><div><span>ConfigRepositoryImpl</span>, which backs the config MBean and the&nbsp;<code>config:*</code>&nbsp;shell commands, still derives the target file from caller-supplied input such as the&nbsp;<code>felix.fileinstall.filename</code>&nbsp;property. The shipped ACLs select the required role from the configuration PID, not from the file that is written. An authenticated user with the&nbsp;<code>manager</code>&nbsp;role can therefore use a PID they are allowed to edit to overwrite a reserved file, and gain the&nbsp;<code>admin</code>&nbsp;role.</div><div><br></div><div>Users are recommended to upgrade to version 4.4.13 or 4.5.0, which fix the issue. A new configuration can now only be written to a file named after its own PID or factory PID, with a configuration file extension.</div><h3>Mitigation</h3><div>Users who cannot upgrade should grant the&nbsp;<code>manager</code>&nbsp;role only to users trusted as much as admins. They can also require the&nbsp;<code>admin</code>&nbsp;role for&nbsp;<code>edit</code>,&nbsp;<code>update</code>&nbsp;and&nbsp;<code>property-*</code>&nbsp;in&nbsp;<code>etc/org.apache.karaf.command.acl.config.cfg</code>, and for&nbsp;<code>create</code>,&nbsp;<code>update</code>,&nbsp;<code>setProperty</code>,&nbsp;<code>appendProperty</code>&nbsp;and&nbsp;<code>deleteProperty</code>&nbsp;in&nbsp;<code>etc/jmx.acl.org.apache.karaf.config.cfg</code>.</div>
+
+### References
+* https://karaf.apache.org/security/cve-2026-91012.txt
+
+
+### Credits
+* buiih <bqhuyit1710@gmail.com> (reporter)
+
+
+## feature requirement-add installs bundles from restricted SSH shell ## { #CVE-2026-130808 }
+
+CVE-2026-130808 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-130808) [\[CVE json\]](./CVE-2026-130808.cve.json) [\[OSV json\]](./CVE-2026-130808.osv.json)
+
+
+
+_Last updated: 2026-11-24T16:59:33.094Z_
+
+### Affected
+
+* Apache Karaf through 4.4.12
+
+
+### Description
+
+In Apache Karaf, the default command ACL configuration for the&nbsp;<code>feature</code>&nbsp;scope (<code>etc/org.apache.karaf.command.acl.feature.cfg</code>, defined in&nbsp;<code>assemblies/features/standard/src/main/feature/feature.xml</code>&nbsp;and the child-instance template&nbsp;<code>instance/src/main/resources/org/apache/karaf/instance/resources/etc/org.apache.karaf.command.acl.feature.cfg</code>) restricts&nbsp;<code>feature:install</code>,&nbsp;<code>feature:uninstall</code>,&nbsp;<code>feature:start</code>, and&nbsp;<code>feature:stop</code>&nbsp;to users with the&nbsp;<code>admin</code>&nbsp;role, while leaving&nbsp;<code>feature:requirement-add</code>&nbsp;and f<code>eature:requirement-remove</code>&nbsp;without ACL entries.<div><br></div><div>Because Karaf's command guard (<code>SecuredSessionFactoryImpl</code>) allows commands with no matching ACL rule (<code>NO_MATCH</code>) to execute, an authenticated SSH user holding only the ssh and viewer roles can execute&nbsp;<code>feature:requirement-add bundle:&lt;uri&gt;</code>&nbsp;(or f<code>eature:&lt;name&gt;</code>).&nbsp;<code>RequirementAdd</code>&nbsp;forwards the requirement directly to&nbsp;<code>FeatureService.addRequirements()</code>, causing the resolver to download, install, and start an arbitrary bundle with the Karaf JVM process's full authority, bypassing the&nbsp;<code>admin</code>-only restrictions on&nbsp;<code>feature:install</code>&nbsp;and&nbsp;<code>bundle:install</code>. Similarly,&nbsp;<code>feature:requirement-remove</code>&nbsp;allows removing provisioning requirements and uninstalling features/bundles.</div><h3>Mitigation</h3><div>Users are recommended to upgrade to Apache Karaf 4.4.13 or 4.5.0.</div><div><br></div><div>For existing deployments or upgrades that preserve existing files in etc/, add the following rules to&nbsp;<code>etc/org.apache.karaf.command.acl.feature.cfg</code>&nbsp;(and any child instance&nbsp;<code>etc/org.apache.karaf.command.acl.feature.cfg</code>&nbsp;files):</div><div><br></div><div><code>requirement-add = admin&nbsp;</code></div><div><code>requirement-remove = admin</code></div>
+
+### References
+* https://lists.apache.org/thread/j7xm2w7yzwnqtzjbdv353d8bygdkspl7
+
+
+### Credits
+* hataehoon (reporter)
+
+
+## SFTP SCP file transfer on the SSH port bypasses the command ACL entirely ## { #CVE-2026-129959 }
+
+CVE-2026-129959 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129959) [\[CVE json\]](./CVE-2026-129959.cve.json) [\[OSV json\]](./CVE-2026-129959.osv.json)
+
+
+
+_Last updated: 2026-11-24T18:12:31.822Z_
+
+### Affected
+
+* Apache Karaf through 4.4.12
+
+
+### Description
+
+When&nbsp;<code>sftpEnabled=true</code>&nbsp;(the default configuration in&nbsp;<code>etc/org.apache.karaf.shell.cfg</code>), the SSH server exposes the&nbsp;<code>karaf.base</code>&nbsp;directory tree through the MINA SSHD SFTP subsystem and SCP command factory without verifying the authenticated user's roles beyond the initial&nbsp;<code>sshRole</code>&nbsp;login check. Consequently, an authenticated user with only low-privileged roles (such as&nbsp;<code>viewer</code>&nbsp;and&nbsp;<code>ssh</code>) can read sensitive configuration and key files (including&nbsp;<code>etc/users.properties</code>&nbsp;and&nbsp;<code>etc/host.key</code>) or write arbitrary bundles/configurations into monitored directories (such as&nbsp;<code>deploy/</code>&nbsp;or&nbsp;<code>etc/</code>), leading to privilege escalation and arbitrary code execution.<div><br></div><div>Apache Karaf&nbsp;<code>4.4.13</code>&nbsp;and&nbsp;<code>4.5.0</code>&nbsp;introduce the&nbsp;<code>sftpRole</code>&nbsp;configuration property in&nbsp;<code>org.apache.karaf.shell</code>&nbsp;(defaulting to&nbsp;<code>admin</code>) and enforce role-based access control on SFTP subsystem creation, SCP command execution, and virtual filesystem access.</div><h3>Mitigation / Workaround</h3><div>Users are recommended to upgrade to Apache Karaf&nbsp;<code>4.4.13</code>&nbsp;or&nbsp;<code>4.5.0</code>.</div><div><br></div><div>On earlier versions where SFTP/SCP access is not required, set&nbsp;<code>sftpEnabled=false</code>&nbsp;in&nbsp;<code>etc/org.apache.karaf.shell.cfg</code>&nbsp;and restart the SSH server bundle (or Karaf instance).</div>
+
+### References
+* https://lists.apache.org/thread/h5458p0jjn5o29hbymolrrlhcmkn053d
+
+
+### Credits
+* "wict0rious ." <wict0rious@outlook.com> (reporter)
+
+
+## feature:requirement-add / feature:requirement-remove command ACL bypass allows a viewer to install and run arbitrary code ## { #CVE-2026-124615 }
+
+CVE-2026-124615 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-124615) [\[CVE json\]](./CVE-2026-124615.cve.json) [\[OSV json\]](./CVE-2026-124615.osv.json)
+
+
+
+_Last updated: 2026-11-24T17:01:12.776Z_
+
+### Affected
+
+* Apache Karaf through 4.4.12
+
+
+### Description
+
+The shell command ACL for the feature scope (etc/org.apache.karaf.command.acl.feature.cfg) restricts feature:install, feature:uninstall, feature:start and feature:stop to the admin role, but had no entry for feature:requirement-add or feature:requirement-remove.<br><br>The provisioning resolver turns a requirement into the same install/start (or uninstall) action as feature:install / feature:uninstall: a bundle: requirement causes an arbitrary bundle to be downloaded and started, and a feature: requirement installs that feature. Because the two commands had no ACL, a user authenticated with only the viewer (and ssh) role could invoke them and cause Apache Karaf to download, install and start an attacker-chosen bundle, which then runs with the full authority of the Karaf process — thereby bypassing the admin-only authorization enforced on feature:install and bundle:install.<br><br>This is the same class of issue as the feature:repo-add -i / feature:repo-remove -u bypass, on sibling commands not covered by that earlier fix.<div><h3>Mitigation:</h3>Upgrade to Apache Karaf 4.4.12 or 4.5.0 (or later), which restrict feature:requirement-add and feature:requirement-remove to the admin role.<br><br>As an interim workaround on affected versions, add the following two lines to etc/org.apache.karaf.command.acl.feature.cfg; the change is picked up at runtime without a restart:<br><br><code>requirement-add = admin
+<br>requirement-remove = admin</code></div>
+
+### References
+* https://lists.apache.org/thread/trrzwgw5z0pzhk46cyvl6fvr7f6shgkz
+
+
+### Credits
+* a01066622184@gmail.com (reporter)
+
+
 ## Improper release of ClassLoader references via static ThreadLocal caching ## { #CVE-2026-92230 }
 
 CVE-2026-92230 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-92230) [\[CVE json\]](./CVE-2026-92230.cve.json) [\[OSV json\]](./CVE-2026-92230.osv.json)

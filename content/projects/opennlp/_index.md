@@ -18,6 +18,32 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Denial of service via inefficient regular expression in the coordinate name finder ## { #CVE-2026-120404 }
+
+CVE-2026-120404 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-120404) [\[CVE json\]](./CVE-2026-120404.cve.json) [\[OSV json\]](./CVE-2026-120404.osv.json)
+
+
+
+_Last updated: 2026-11-19T10:51:13.321Z_
+
+### Affected
+
+* Apache OpenNLP from 2.0.0 before 2.5.13
+* Apache OpenNLP from 3.0.0-M1 before 3.0.0
+
+
+### Description
+
+The built-in regular expression name finder for latitude and longitude coordinates uses a pattern that is vulnerable to excessive backtracking. An attacker who can supply text that an application analyzes with this name finder can cause high CPU consumption, leading to denial of service. Users are recommended to upgrade to version 2.5.13 or 3.0.0, which fix the issue.
+
+### References
+* https://lists.apache.org/thread/fz6hry1x6yo03qmd5l012t74krk3kr2l
+
+
+### Credits
+* Alex Palinkash / https://github.com/alex-sc (finder)
+
+
 ## ReDoS / stack exhaustion in RegexNameFinderFactory built-in EMAIL and URL patterns ## { #CVE-2026-82617 }
 
 CVE-2026-82617 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-82617) [\[CVE json\]](./CVE-2026-82617.cve.json) [\[OSV json\]](./CVE-2026-82617.osv.json)

@@ -18,6 +18,140 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Connection password logged during startup in iotdb-mcp-server ## { #CVE-2026-135747 }
+
+CVE-2026-135747 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135747) [\[CVE json\]](./CVE-2026-135747.cve.json) [\[OSV json\]](./CVE-2026-135747.osv.json)
+
+
+
+_Last updated: 2026-11-24T11:36:21.730Z_
+
+### Affected
+
+* Apache IoTDB MCP Server through 0.2.0
+
+
+### Description
+
+<p>Apache IoTDB MCP Server logs the IoTDB connection password in plaintext during startup, allowing anyone with access to the logs to obtain the credential.</p><p>This issue affects Apache IoTDB MCP Server: through 0.2.0.</p><p>Users are recommended to upgrade to version 0.3.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/4sljwhbj5lv3f3od90bjxsoztvlk49qz
+
+
+### Credits
+* Syed Anas Mohiuddin, Independent Researcher, Maintainer of mcp-safeguard (finder)
+
+
+## Authenticated REST clients can insert large payload to trigger heap-exhaustion DoS ## { #CVE-2026-60079 }
+
+CVE-2026-60079 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-60079) [\[CVE json\]](./CVE-2026-60079.cve.json) [\[OSV json\]](./CVE-2026-60079.osv.json)
+
+
+
+_Last updated: 2026-11-23T14:28:54.424Z_
+
+### Affected
+
+* Apache IoTDB from 0.13.0 through 2.0.11
+
+
+### Description
+
+<p>Allocation of resources without limits or throttling vulnerability in Apache IoTDB.&nbsp;Authenticated REST clients can insert large payload to trigger heap-exhaustion DoS.</p><p>This issue affects Apache IoTDB: from 0.13.0 through 2.0.11.</p><p>Users are recommended to upgrade to version 2.0.12, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/6vwjfv2v7606nyrqrzvps4q0yhdbjzs5
+
+
+### Credits
+* Ho1aAs (GitHub: @HolaAsuka) (finder)
+* movonow (GitHub: @movonow) (finder)
+* zhid889773 (GitHub: @zhid889773) (finder)
+* WA-888 (GitHub: @WA-888) (finder)
+* binghuangczc (Email: 572929574@qq.com) (finder)
+* errors11 (Github: @errors11) (finder)
+* Phoexina (Github: @Phoexina) (finder)
+* skydiver-jay (Github: @skydiver-jay) (finder)
+* V9d0g (Github: @V9d0g) (finder)
+* FlyFish (Email: 2811469022@qq.com) (finder)
+
+
+## Authenticated Grafana clients can bypass row-limit cap to trigger heap-exhaustion DoS ## { #CVE-2026-60078 }
+
+CVE-2026-60078 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-60078) [\[CVE json\]](./CVE-2026-60078.cve.json) [\[OSV json\]](./CVE-2026-60078.osv.json)
+
+
+
+_Last updated: 2026-11-23T14:32:26.140Z_
+
+### Affected
+
+* Apache IoTDB from 0.13.0 through 2.0.11
+
+
+### Description
+
+<p>Allocation of resources without limits or throttling vulnerability in Apache IoTDB.&nbsp;Authenticated Grafana clients can bypass row-limit cap to trigger heap-exhaustion DoS.</p><p>This issue affects Apache IoTDB: from 0.13.0 through 2.0.11.</p><p>Users are recommended to upgrade to version 2.0.12, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/577tf8nw6vddj7kkglyr72g3hxmhp6k8
+
+
+### Credits
+* Ho1aAs (GitHub: @HolaAsuka) (finder)
+
+
+## Authenticated REST clients can bypass row-limit cap to triggerheap-exhaustion DoS ## { #CVE-2026-60077 }
+
+CVE-2026-60077 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-60077) [\[CVE json\]](./CVE-2026-60077.cve.json) [\[OSV json\]](./CVE-2026-60077.osv.json)
+
+
+
+_Last updated: 2026-11-23T14:30:59.540Z_
+
+### Affected
+
+* Apache IoTDB from 0.13.0 before 2.0.12
+
+
+### Description
+
+<p>Allocation of resources without limits or throttling vulnerability in Apache IoTDB.&nbsp;Authenticated REST clients can bypass row-limit cap to triggerheap-exhaustion DoS.</p><p>This issue affects Apache IoTDB: from 0.13.0 before 2.0.12.</p><p>Users are recommended to upgrade to version 2.0.12, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/8w9vxgb230rcgq0sf4mqkb1l3d2mfb20
+
+
+### Credits
+* bugbunny.ai (finder)
+
+
+## Unbounded in-memory materialization in REST fastLastQuery cache-hit path enables heap-exhaustion DoS ## { #CVE-2026-60076 }
+
+CVE-2026-60076 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-60076) [\[CVE json\]](./CVE-2026-60076.cve.json) [\[OSV json\]](./CVE-2026-60076.osv.json)
+
+
+
+_Last updated: 2026-11-23T14:27:07.740Z_
+
+### Affected
+
+* Apache IoTDB from 2.0.5 before 2.0.12
+
+
+### Description
+
+<p>Allocation of resources without limits or throttling vulnerability in Apache IoTDB.&nbsp;Unbounded in-memory materialization in REST fastLastQuery cache-hit path enables heap-exhaustion DoS.</p><p>This issue affects Apache IoTDB: from 2.0.5 before 2.0.12.</p><p>Users are recommended to upgrade to version 2.0.12, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/z99pg99hfhq0zmlflmj6prfxk1yrpd0n
+
+
+### Credits
+* bugbunny.ai (finder)
+
+
 ## Remote code execution and Unauthenticated path traversal in legacy pipe sendFile RPC ## { #CVE-2026-59562 }
 
 CVE-2026-59562 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-59562) [\[CVE json\]](./CVE-2026-59562.cve.json) [\[OSV json\]](./CVE-2026-59562.osv.json)

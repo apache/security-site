@@ -129,7 +129,7 @@ CVE-2026-95616 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-95616) [\[CVE jso
 
 
 
-_Last updated: 2026-09-30T12:25:24.410Z_
+_Last updated: 2026-12-02T10:28:43.436Z_
 
 ### Affected
 

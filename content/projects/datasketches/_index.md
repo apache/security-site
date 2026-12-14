@@ -99,7 +99,7 @@ CVE-2026-103636 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-103636) [\[CVE j
 
 
 
-_Last updated: 2026-10-10T10:23:57.384Z_
+_Last updated: 2026-12-02T01:57:43.334Z_
 
 ### Affected
 
@@ -126,7 +126,7 @@ CVE-2026-103635 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-103635) [\[CVE j
 
 
 
-_Last updated: 2026-10-10T10:23:47.068Z_
+_Last updated: 2026-12-02T02:00:33.194Z_
 
 ### Affected
 
@@ -207,7 +207,7 @@ CVE-2026-103501 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-103501) [\[CVE j
 
 
 
-_Last updated: 2026-10-10T10:22:53.936Z_
+_Last updated: 2026-12-02T01:49:20.913Z_
 
 ### Affected
 

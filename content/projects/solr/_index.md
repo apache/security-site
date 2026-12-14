@@ -18,6 +18,101 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Ping health-check endpoint could trigger unintended functionality ## { #CVE-2026-86312 }
+
+CVE-2026-86312 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-86312) [\[CVE json\]](./CVE-2026-86312.cve.json) [\[OSV json\]](./CVE-2026-86312.osv.json)
+
+
+
+_Last updated: 2026-11-23T12:56:08.383Z_
+
+### Affected
+
+* Apache Solr from 9.0.0 before 9.11.0
+* Apache Solr from 10.0.0 before 10.1.0
+
+
+### Description
+
+Under some configurations a request to the ping endpoint could carry out more than a simple health check. In deployments that rely on Solr's rule-based authorization, a client granted only the low-privilege health permission could thereby trigger behavior that should require higher privileges; where the shipped security.json template leaves the health permission unauthenticated, no credentials are required at all.&nbsp;<div><br></div><div>This issue affects Apache Solr from 9.0.0 through the releases preceding the fixed versions. Users are recommended to upgrade to version 9.11.0 or 10.1.0, which resolve the issue.</div><div><br></div><div>You are affected if you run an affected version and allow the /admin/ping endpoint to be reached with only the health permission. This includes the default sample security configuration installed by the bin/solr CLI, where that endpoint is unauthenticated.</div><div>Users who cannot upgrade immediately should restrict access to the /admin/ping endpoint in their authorization configuration — for example by requiring a trusted role for that path — and ensure Solr is not reachable from untrusted clients or networks, as recommended for all Solr deployments.</div>
+
+### References
+* https://github.com/apache/solr/pull/4890
+* https://lists.apache.org/thread/23vlsohrl7vcckysqp9d094yplt4pjcv
+
+
+### Credits
+* Andrew Rukin (Arenadata) (finder)
+* Zhang Yilin (finder)
+* Calif.io, in collaboration with Anthropic (finder)
+
+
+## Zookeeper endpoint authorization bypass discloses security.json ## { #CVE-2026-53672 }
+
+CVE-2026-53672 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-53672) [\[CVE json\]](./CVE-2026-53672.cve.json) [\[OSV json\]](./CVE-2026-53672.osv.json)
+
+
+
+_Last updated: 2026-11-23T12:48:57.459Z_
+
+### Affected
+
+* Apache Solr from 8.11.1 before 9.11.0
+* Apache Solr at 10.0.0
+
+
+### Description
+
+A bug related to the Zookeeper HTTP endpoints in Apache Solr allows an authenticated attacker with zk-read permission to read /security.json, bypassing the security-read authorization check. This may cause unauthorized read of credential hashes and authorization configuration.<br><br>For this attack to be successful, the following must be true<br><ul><li>The system is secured with Solr's Basic Auth plugin</li><li>The attacker has gained direct network access to the Solr cluster</li><li>The attacker has obtained credentials for a user account with zk-read permission (which is recommended assigned to trusted admins only)</li></ul>Users are recommended to upgrade to 9.11.0, 10.1.0 or a newer release.<br><div>Users who cannot upgrade immediately are recommended to assign the zk-read permission only to users who they entrust reading security.json.</div>
+
+### References
+* https://lists.apache.org/thread/k87w77v8rlchpybfwlgo3f75qlpgnpwj
+
+
+### Credits
+* secuholic (finder)
+* William Wallace of Fjord LLC (finder)
+* rea1mindx, Wenqiaor1ing (finder)
+
+
+## Rule-Based Authorization 'READ' permission gives unexpected access ## { #CVE-2026-48963 }
+
+CVE-2026-48963 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-48963) [\[CVE json\]](./CVE-2026-48963.cve.json) [\[OSV json\]](./CVE-2026-48963.osv.json)
+
+
+
+_Last updated: 2026-12-05T09:18:54.952Z_
+
+### Affected
+
+* Apache Solr from 6.0.0 through 9.10.1
+* Apache Solr at 10.0.0
+
+
+### Description
+
+<p>Solr's RuleBasedAuthorizationPlugin associates the wrong permission with several endpoints in versions 6.0.0 through 9.10.1 (as well as 10.0.0). Because of this mis-association, in two specific cases "read"-permissioned users were able to access endpoints that performed write operations and should've been governed by other "higher" permissions.<br><br>Deployments may be impacted by this vulnerability if and only if:<br></p><ol><li>They use Solr's RuleBasedAuthorizationPlugin.</li><li>The configured permission list relies on the "read" predefined permission.</li><li>Roles exist with the "read" permission but without other higher permissions like "update" or "collection-admin-edit"<br></li></ol>Administrators can resolve this issue by upgrading to a Solr version outside of the affected range.&nbsp; Though it may not be feasible in many setups, mitigation is also possible without requiring an upgrade by reworking the permission-list to guard "read" access more selectively - giving it to a more selective fully-trusted set of users.&nbsp;<p></p>
+
+
+<p></p>
+
+### References
+* https://lists.apache.org/thread/q899sfm3ox0komg8ksjzz71r6f8dmc49
+
+
+### Credits
+* Wuhh (finder)
+* udolemi (S2W) (finder)
+* Andrew Rukin (Arenadata) (finder)
+* Fabian Fleischer (finder)
+* MopMonk-AI (finder)
+* n0mi1k Security (finder)
+* unayaha (finder)
+* Oluwaseun Esther Folorunsho (finder)
+* Charles Vosburgh (finder)
+* George Chen (finder)
+
+
 ## Enabling BasicAuth using bin/solr CLI configures additional insecure users ## { #CVE-2026-44825 }
 
 CVE-2026-44825 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-44825) [\[CVE json\]](./CVE-2026-44825.cve.json) [\[OSV json\]](./CVE-2026-44825.osv.json)

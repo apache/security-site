@@ -18,6 +18,842 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Incomplete Fix for Reflected Cross-site Scripting in URL Parameter Check Enables Script Injection ## { #CVE-2026-143960 }
+
+CVE-2026-143960 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-143960) [\[CVE json\]](./CVE-2026-143960.cve.json) [\[OSV json\]](./CVE-2026-143960.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:34:29.727Z_
+
+### Affected
+
+* Apache OFBiz from 24.09.03 before 24.09.08
+
+
+### Description
+
+Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') in the URL parameter check of the request control filter in Apache OFBiz 24.09.03 before 24.09.08 on all platforms allows a remote unauthenticated attacker to perform the reflected cross-site scripting that CVE-2025-61623 addressed, via a crafted link in which the parameter containing markup is followed by another parameter, because only the last parameter checked decided whether the request was rejected. Users are recommended to upgrade to version 24.09.08, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Pratham Kumar Taheem (reporter)
+
+
+## Direct Request in Order Confirmation Email Enables System Property Tampering and SMTP Credential Disclosure ## { #CVE-2026-137442 }
+
+CVE-2026-137442 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-137442) [\[CVE json\]](./CVE-2026-137442.cve.json) [\[OSV json\]](./CVE-2026-137442.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:45:07.587Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the order manager confirmation email request in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated back-office user with order manager view access to set arbitrary JVM system properties, send email with arbitrary sender and content through the configured mail server, and, when mail notifications are enabled, have the configured SMTP credentials sent to a host of their choosing, via the mail transport parameters of the sendconfirmationmail request. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Dr. DANG Le Dinh Trang, Department of Information Technology - LQDTU (reporter)
+
+
+## Use of Non-Canonical URL Paths in Password-Reset Sessions Enables Access to Restricted Views ## { #CVE-2026-136829 }
+
+CVE-2026-136829 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136829) [\[CVE json\]](./CVE-2026-136829.cve.json) [\[OSV json\]](./CVE-2026-136829.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:45:00.348Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Use of Non-Canonical URL Paths for Authorization Decisions in the password-reset session check in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an attacker holding a valid password-reset token for an account to render other views with that account's permissions, without changing its password, via a view name appended to the passwordChange, updatePassword or logout request path. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* EZO Labs Security (reporter)
+
+
+## Authorization Bypass Through User-Controlled Key in Work Effort Associations Enables Disclosure of Private Tasks ## { #CVE-2026-136828 }
+
+CVE-2026-136828 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136828) [\[CVE json\]](./CVE-2026-136828.cve.json) [\[OSV json\]](./CVE-2026-136828.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:44:41.168Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Authorization Bypass Through User-Controlled Key in the work effort association services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user with the work effort role permission to associate work efforts they do not own, and so expose other users' private tasks through a public iCalendar feed, via the workEffortIdFrom and workEffortIdTo parameters of the work effort association requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (reporter)
+
+
+## Direct Request in Manufacturing Production Run Services Enables Unauthorized Production Run Changes ## { #CVE-2026-136827 }
+
+CVE-2026-136827 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136827) [\[CVE json\]](./CVE-2026-136827.cve.json) [\[OSV json\]](./CVE-2026-136827.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:44:19.533Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the manufacturing production run services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote user with only manufacturing view access to create, update, schedule, cancel and run any production run, issue materials to it and declare its output, creating inventory, via direct requests to the production run services. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* goku (https://github.com/Ka7arotto) (reporter)
+
+
+## Direct Request in Order Requirement Services Enables Unauthorized Requirement Changes, Approval and Deletion ## { #CVE-2026-136826 }
+
+CVE-2026-136826 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136826) [\[CVE json\]](./CVE-2026-136826.cve.json) [\[OSV json\]](./CVE-2026-136826.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:44:09.418Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the order requirement services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote user with only order manager view access to update, approve or delete any requirement via direct requests to updateRequirement, approveRequirement and deleteRequirementAndRelated. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* goku (https://github.com/Ka7arotto) (reporter)
+
+
+## Direct Request in Customer Request Services Enables Unauthorized Status, Party and Note Changes ## { #CVE-2026-136820 }
+
+CVE-2026-136820 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136820) [\[CVE json\]](./CVE-2026-136820.cve.json) [\[OSV json\]](./CVE-2026-136820.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:44:00.837Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the customer request services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user with only order manager view access to change the status of any customer request, modify or remove its parties, and add notes and content to it via direct requests to setCustRequestStatus, the CustRequestParty services and the customer request note and content services. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Zhixi "Jace" Sun, independent security researcher (@manus-use) (reporter)
+* Truth (reporter)
+
+
+## Authorization Bypass Through User-Controlled Key in Payment Method Address Update Enables Tampering With Other Parties' Payment Methods ## { #CVE-2026-136819 }
+
+CVE-2026-136819 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136819) [\[CVE json\]](./CVE-2026-136819.cve.json) [\[OSV json\]](./CVE-2026-136819.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:43:17.066Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Authorization Bypass Through User-Controlled Key in the payment method address service in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user, including an ecommerce customer, to attach an address of their choosing to another party's stored payment method via the paymentMethodId parameter of the postal address creation requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Zhixi "Jace" Sun, independent security researcher (@manus-use) (reporter)
+
+
+## Missing Verification Step in PayPal Payment Notifications Enables Unauthenticated Order Approval and Payment Forging ## { #CVE-2026-136804 }
+
+CVE-2026-136804 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136804) [\[CVE json\]](./CVE-2026-136804.cve.json) [\[OSV json\]](./CVE-2026-136804.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:43:08.468Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Missing Critical Step in Authentication in the PayPal payment notification handler in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote unauthenticated attacker to approve unpaid orders and record forged payments for them via forged requests to the payPalNotify endpoint. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* whippet (VenusTech ADLab) (reporter)
+
+
+## Missing Authentication in WorldPay Payment Notifications Enables Unauthenticated Order Approval and Cancellation ## { #CVE-2026-136802 }
+
+CVE-2026-136802 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136802) [\[CVE json\]](./CVE-2026-136802.cve.json) [\[OSV json\]](./CVE-2026-136802.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:42:59.115Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Missing Authentication for Critical Function in the WorldPay payment notification handler in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote unauthenticated attacker to approve unpaid orders or cancel other customers' orders via forged requests to the worldPayNotify endpoint. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* whippet (VenusTech ADLab) (reporter)
+
+
+## Direct Request in Accounting Financial Account Authorizations Enables Unauthorized Release of Held Funds ## { #CVE-2026-135093 }
+
+CVE-2026-135093 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135093) [\[CVE json\]](./CVE-2026-135093.cve.json) [\[OSV json\]](./CVE-2026-135093.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:42:49.893Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the accounting financial account authorization service in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without accounting permissions to expire any financial account authorization, releasing funds held for pending payments, via the expireFinAccountAuth request. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Yu Deshui (于得水), (@qiushui_sky) (reporter)
+* Truth (reporter)
+
+
+## Direct Request in Accounting Financial Account Roles Enables Unauthorized Role Changes ## { #CVE-2026-135086 }
+
+CVE-2026-135086 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135086) [\[CVE json\]](./CVE-2026-135086.cve.json) [\[OSV json\]](./CVE-2026-135086.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:42:38.464Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the accounting financial account role services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without accounting update or delete permissions to modify, expire or delete the party roles of any financial account via the updateFinAccountRole and deleteFinAccountRole requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Yu Deshui (于得水), (@qiushui_sky) (reporter)
+* Truth (reporter)
+
+
+## Direct Request in Accounting Financial Account Type GL Mappings Enables Unauthorized GL Account Assignment ## { #CVE-2026-135085 }
+
+CVE-2026-135085 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135085) [\[CVE json\]](./CVE-2026-135085.cve.json) [\[OSV json\]](./CVE-2026-135085.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:42:03.683Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the accounting GL account mapping services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without general ledger permissions to assign GL accounts to financial account types and inventory variance reasons, affecting where the related postings are recorded, via the createFinAccountTypeGlAccount and createVarianceReasonGlAccount requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Truth (reporter)
+
+
+## Direct Request in Accounting Party GL Account Mappings Enables Unauthorized Changes to GL Postings ## { #CVE-2026-135077 }
+
+CVE-2026-135077 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135077) [\[CVE json\]](./CVE-2026-135077.cve.json) [\[OSV json\]](./CVE-2026-135077.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:41:55.439Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the accounting party GL account services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without general ledger permissions to create, update or delete the GL account mapping of any party, redirecting that party's financial postings, via the createPartyGlAccount, updatePartyGlAccount and deletePartyGlAccount requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Truth (reporter)
+
+
+## Direct Request in Catalog Image Management Enables Unauthorized Image Approval and Publication ## { #CVE-2026-135076 }
+
+CVE-2026-135076 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135076) [\[CVE json\]](./CVE-2026-135076.cve.json) [\[OSV json\]](./CVE-2026-135076.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:41:45.517Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the catalog image management services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user with only catalog view permission to approve pending product images and make their private data resources public via the updateStatusImageManagement and setImageDetail requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (finder)
+
+
+## Authorization Bypass Through User-Controlled Key in Order Checkout Enables Payment With Another Party's Stored Instruments ## { #CVE-2026-135074 }
+
+CVE-2026-135074 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135074) [\[CVE json\]](./CVE-2026-135074.cve.json) [\[OSV json\]](./CVE-2026-135074.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:41:36.953Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Authorization Bypass Through User-Controlled Key in order checkout in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user, including an ecommerce customer, to have their own order authorized against another party's stored payment method, financial account or billing account via the checkout payment id parameter. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (reporter)
+* Mansoor Ahmad (reporter)
+
+
+## Authorization Bypass Through User-Controlled Key in Ecommerce Content Views Enables Unauthenticated Content Disclosure ## { #CVE-2026-135072 }
+
+CVE-2026-135072 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135072) [\[CVE json\]](./CVE-2026-135072.cve.json) [\[OSV json\]](./CVE-2026-135072.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:41:27.199Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Authorization Bypass Through User-Controlled Key in the ecommerce forum and blog content views in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an unauthenticated remote attacker to read any content record, including unpublished content, via the content id parameter of the ViewForumMessage, ViewBlogArticle and ViewResponse requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Yu Deshui (于得水), (@qiushui_sky) (reporter)
+
+
+## Path Traversal in Catalog URL Filters Enables Unauthenticated WEB-INF File Disclosure ## { #CVE-2026-134928 }
+
+CVE-2026-134928 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-134928) [\[CVE json\]](./CVE-2026-134928.cve.json) [\[OSV json\]](./CVE-2026-134928.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:41:17.546Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in the catalog URL filters in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an unauthenticated remote attacker to read files under a web application's WEB-INF directory, such as its deployment descriptor and controller configuration, via path traversal sequences in the view index, view size, view sort or search string values of catalog product and category URLs. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Saurabh Badhwar (reporter)
+
+
+## Missing Critical Step in Authentication in Tomcat SSO Login Enables Account Takeover ## { #CVE-2026-133741 }
+
+CVE-2026-133741 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133741) [\[CVE json\]](./CVE-2026-133741.cve.json) [\[OSV json\]](./CVE-2026-133741.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:41:08.152Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Missing Critical Step in Authentication in LoginServices in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a user who is already authenticated by the servlet container, on installations that enable Tomcat single sign-on (security.login.tomcat.sso=true, off by default) behind a container realm, to log in to OFBiz as any other user, including an administrator, via the user name submitted to the login request. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (reporter)
+
+
+## Expression Language Injection in Product Feature Description Enables Remote Code Execution ## { #CVE-2026-133732 }
+
+CVE-2026-133732 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133732) [\[CVE json\]](./CVE-2026-133732.cve.json) [\[OSV json\]](./CVE-2026-133732.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:40:55.803Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') in the product feature services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with catalog view access to execute arbitrary code on the server via an expression stored in a product feature description, which is evaluated when a financial account product using that feature is ordered. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Yu Deshui (于得水), (@qiushui_sky) (reporter)
+
+
+## External Control of File Name or Path in MimeTypeHtmlTemplate Enables Local File Read and Template Execution ## { #CVE-2026-133731 }
+
+CVE-2026-133731 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133731) [\[CVE json\]](./CVE-2026-133731.cve.json) [\[OSV json\]](./CVE-2026-133731.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:40:42.979Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+External Control of File Name or Path in MimeTypeHtmlTemplate in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with Content Manager view access to read arbitrary local files, or with Content Manager create access to execute an uploaded FreeMarker template, via the HTML template location of a MIME type, which is used whenever any visitor, including an anonymous one, views content of that type. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Yu Deshui (于得水), (@qiushui_sky) (reporter)
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (reporter)
+
+
+## Eval Injection in Human Resources Training Approvals Enables Remote Code Execution ## { #CVE-2026-133711 }
+
+CVE-2026-133711 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133711) [\[CVE json\]](./CVE-2026-133711.cve.json) [\[OSV json\]](./CVE-2026-133711.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:40:31.848Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') in the Human Resources training approvals form in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with Human Resources view and create access to execute arbitrary code on the server via a training request whose approval status is evaluated as a Groovy condition when the training approvals list is displayed. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (reporter)
+
+
+## External Control of File Name or Path in SurveyWrapper Enables Server-Side Template Execution ## { #CVE-2026-133679 }
+
+CVE-2026-133679 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133679) [\[CVE json\]](./CVE-2026-133679.cve.json) [\[OSV json\]](./CVE-2026-133679.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:40:22.994Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.09
+
+
+### Description
+
+External Control of File Name or Path in SurveyWrapper in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with catalog create and content upload permissions to execute an uploaded FreeMarker template on the server, with write access to the entity layer that allows escalation to full administrator, via a file: survey template location on a product store survey that is rendered when any shopper adds the product to the cart. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (reporter)
+
+
+## External Control of File Name or Path in ScreenFactory Enables Remote Code Execution ## { #CVE-2026-133677 }
+
+CVE-2026-133677 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133677) [\[CVE json\]](./CVE-2026-133677.cve.json) [\[OSV json\]](./CVE-2026-133677.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:40:13.905Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+External Control of File Name or Path in ScreenFactory in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user who can upload a file, for example through the Content Manager, and who has view access to Order Manager or update access to Marketing, to execute arbitrary code on the server via a file: screen location passed to the order print, order email and marketing contact-list email services. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Binbin Xu of Tencent YUNDING LAB CodeBuddy Security (reporter)
+* Dr. DANG Le Dinh Trang, Department of Information Technology - LQDTU (reporter)
+
+
+## Direct Request in Service Credit Creation Enables Unauthorized Store Credit Issuance ## { #CVE-2026-129918 }
+
+CVE-2026-129918 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129918) [\[CVE json\]](./CVE-2026-129918.cve.json) [\[OSV json\]](./CVE-2026-129918.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:39:23.957Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the service credit feature of the Party Manager in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with view access to the party manager application to issue spendable store credit to any party via the createServiceCredit service. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Dibyendu Sikdar (https://github.com/dibsy) (reporter)
+
+
+## Path Traversal in Image Frame Feature Enables File Read and Write Outside the Image Directory ## { #CVE-2026-129917 }
+
+CVE-2026-129917 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129917) [\[CVE json\]](./CVE-2026-129917.cve.json) [\[OSV json\]](./CVE-2026-129917.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:38:57.410Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in the image frame feature of the Catalog Manager in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with view access to the catalog application to read image files from, and write generated image files to, locations outside the configured image directory via the productId and imageName parameters. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Dibyendu Sikdar (https://github.com/dibsy) (reporter)
+* Oren Ish Shalom of dhscanner (https://github.com/OrenGitHub) (reporter)
+* whippet (VenusTech ADLab) (reporter)
+
+
+## Direct Request in Payment Gateway Services Enables Unauthorized Payment Capture, Release and Refund ## { #CVE-2026-129910 }
+
+CVE-2026-129910 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129910) [\[CVE json\]](./CVE-2026-129910.cve.json) [\[OSV json\]](./CVE-2026-129910.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:38:19.338Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Direct Request ('Forced Browsing') in the payment gateway services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with view access to the accounting application to authorize, capture, release or refund the payments of arbitrary orders and invoices via direct requests to these services. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Dibyendu Sikdar (https://github.com/dibsy) (reporter)
+* goku (https://github.com/Ka7arotto) (reporter)
+* Dr. DANG Le Dinh Trang, Department of Information Technology - LQDTU (reporter)
+
+
+## Use of Incorrect Operator in WorkEffort Permission Check Enables Unauthorized Deletion ## { #CVE-2026-129901 }
+
+CVE-2026-129901 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129901) [\[CVE json\]](./CVE-2026-129901.cve.json) [\[OSV json\]](./CVE-2026-129901.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:38:05.043Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Use of Incorrect Operator in the WorkEffort delete permission check in Apache OFBiz&nbsp;24.09 before 24.09.09&nbsp;on all platforms allows an authenticated user with view access to the work effort application to delete arbitrary work efforts, including tasks, projects, calendar events and production runs, via the deleteWorkEffort service. Users are recommended to upgrade to version&nbsp;24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Dibyendu Sikdar (https://github.com/dibsy) (reporter)
+
+
+## Expression Language Injection in Portal Page Menus Enables Authenticated Remote Code Execution ## { #CVE-2026-129841 }
+
+CVE-2026-129841 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129841) [\[CVE json\]](./CVE-2026-129841.cve.json) [\[OSV json\]](./CVE-2026-129841.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:37:50.734Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') in portal page menu rendering in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with access to an application that lists portal pages in its menu, such as the example or myportal plugins, to execute arbitrary code on the server via a crafted portal page name. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Dharmendra Kumar (reporter)
+* whippet (VenusTech ADLab) (reporter)
+
+
+## Incorrect Privilege Assignment in Order Manager Returns Enables Unauthorized Modification of Return Adjustments ## { #CVE-2026-129828 }
+
+CVE-2026-129828 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129828) [\[CVE json\]](./CVE-2026-129828.cve.json) [\[OSV json\]](./CVE-2026-129828.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:37:40.384Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Incorrect Privilege Assignment in the Order Manager return services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated back-office user with only view access to the Order Manager to modify the amounts of return adjustments via the updateReturnItems request. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Zhixi "Jace" Sun, independent security researcher (@manus-use) (reporter)
+
+
+## Authorization Bypass in Timesheet Services Enables Tampering with Other Users' Time Entries ## { #CVE-2026-129819 }
+
+CVE-2026-129819 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129819) [\[CVE json\]](./CVE-2026-129819.cve.json) [\[OSV json\]](./CVE-2026-129819.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:37:30.983Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Authorization Bypass Through User-Controlled Key in the timesheet and time entry services of Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with low-privilege access to the WorkEffort application, or to the Project Manager or Scrum plugins, to modify or delete other parties' timesheets and time entries, which feed invoicing, via the updateTimesheet, createTimeEntry, updateTimeEntry and deleteTimeEntry requests. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Zhixi "Jace" Sun, independent security researcher (@manus-use) (reporter)
+
+
+## Incorrect Authorization Order in Catalog Image Uploads Enables Image Replacement by View-Only Users ## { #CVE-2026-129793 }
+
+CVE-2026-129793 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129793) [\[CVE json\]](./CVE-2026-129793.cve.json) [\[OSV json\]](./CVE-2026-129793.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:37:17.091Z_
+
+### Affected
+
+* Apache OFBiz before 24.09.09
+
+
+### Description
+
+Incorrect Behavior Order vulnerability in the catalog image upload screens in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with only catalog view permission to replace the images of products, product categories and product configuration items, and the image URLs stored on those records, via direct requests to the image upload pages. Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Pietro Foroni of HWG Sababa (reporter)
+
+
+## SQL Injection in Find Service Date Filter Enables Authenticated Database Access ## { #CVE-2026-129475 }
+
+CVE-2026-129475 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129475) [\[CVE json\]](./CVE-2026-129475.cve.json) [\[OSV json\]](./CVE-2026-129475.osv.json)
+
+
+
+_Last updated: 2026-12-03T19:37:04.151Z_
+
+### Affected
+
+* Apache OFBiz at 24.09.08
+
+
+### Description
+
+Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') in the entity engine date filter used by the performFind service in Apache OFBiz 24.09.08 on all platforms allows an authenticated user with access to a find or lookup screen to inject SQL into database queries via the fromDateName and thruDateName request parameters.<br>Users are recommended to upgrade to version 24.09.09, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/8s8jf9kgtncwdnoqdmyw4m2yhnrgog98
+
+
+### Credits
+* Alexandre Rolim (reporter)
+
+
 ## Janrain Engage Social Login Improperly Binds External Identities to Local Accounts ## { #CVE-2026-114277 }
 
 CVE-2026-114277 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-114277) [\[CVE json\]](./CVE-2026-114277.cve.json) [\[OSV json\]](./CVE-2026-114277.osv.json)
@@ -2513,3 +3349,58 @@ Apache OFBiz has unsafe deserialization prior to 17.12.06. An unauthenticated at
 
 ### Credits
 * Apache OFBiz would like to thank the first report from "r00t4dm at Cloud-Penetrating Arrow Lab and Longofo at Knownsec 404 Team" and the second report by MagicZero from SGLAB of Legendsec at Qi'anxin Group.
+
+
+## Stored cross-site scripting in blog article summary and content ## { #CVE-2016-6800 }
+
+CVE-2016-6800 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2016-6800) [\[CVE json\]](./CVE-2016-6800.cve.json) [\[OSV json\]](./CVE-2016-6800.osv.json)
+
+
+
+_Last updated: 2026-12-07T12:08:49.305Z_
+
+### Affected
+
+* Apache OFBiz from 11.04.01 through 11.04.06
+* Apache OFBiz from 12.04.01 through 12.04.06
+* Apache OFBiz from 13.07.01 through 13.07.03
+
+
+### Description
+
+<p>The default configuration of the Apache OFBiz framework offers a blog functionality. Different users are able to operate blogs which are related to specific parties. In the form field for the creation of new blog articles the user input of the summary field as well as the article field is not properly sanitized. It is possible to inject arbitrary JavaScript code in these form fields. This code gets executed from the browser of every user who is visiting this article. Mitigation: Upgrade to Apache OFBiz 16.11.01.</p>
+
+### References
+* https://lists.apache.org/thread/p3l301g8c36vb5svnk61o8w9s5ckjhbd
+* https://lists.apache.org/thread.html/28987cffe0237fa67eca9de8bbbc04a917ac8785342ad9e5a196c978%40%3Cuser.ofbiz.apache.org%3E
+
+
+### Credits
+* Robert Scholz, ERNW GmbH (finder)
+
+
+## Freemarker template injection via the externalLoginKey parameter leads to remote code execution ## { #CVE-2016-4462 }
+
+CVE-2016-4462 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2016-4462) [\[CVE json\]](./CVE-2016-4462.cve.json) [\[OSV json\]](./CVE-2016-4462.osv.json)
+
+
+
+_Last updated: 2026-12-07T12:08:34.879Z_
+
+### Affected
+
+* Apache OFBiz from 11.04.01 through 11.04.06
+* Apache OFBiz from 12.04.01 through 12.04.06
+* Apache OFBiz from 13.07.01 through 13.07.03
+
+
+### Description
+
+<p>By manipulating the URL parameter externalLoginKey, a malicious, logged in user could pass valid Freemarker directives to the Template Engine that are reflected on the webpage; a specially crafted Freemarker template could be used for remote code execution. Mitigation: Upgrade to Apache OFBiz 16.11.01</p>
+
+### References
+* https://lists.apache.org/thread/fkd4t81fbhjgpy5lggkor3ktg2wbk7t0
+
+
+### Credits
+* Rick Radewagen, ERNW GmbH (finder)
