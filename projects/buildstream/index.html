@@ -105,20 +105,54 @@
 <p>Do you want to disclose a potential security issue for Apache BuildStream? Send your report to the <a href="mailto:security@apache.org?subject=BuildStream">Apache Security Team</a>.</p>
 <h1 id="advisories">Advisories</h1>
 <p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-111600">symlink following via plugin API</h2>
+<p>CVE-2026-111600 <a href="https://cve.org/CVERecord?id=CVE-2026-111600">[CVE]</a> <a href="./CVE-2026-111600.cve.json">[CVE json]</a> <a href="./CVE-2026-111600.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T11:41:28.657Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache BuildStream through 2.8.1</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>UNIX symbolic link (symlink) following vulnerability in Apache BuildStream allows source plugins to inadvertently read or write files on the host, with the privileges of the user running BuildStream, via symlinks from malicious or compromised source archives or respositories, as part of source fetching.<br><br>The impact of this issue is mitigated by:</p><ul><li>BuildStream projects should only use trusted sources in their elements as otherwise the build output can also not be trusted</li><li>None of the source plugins in the buildstream, buildstream-plugins or buildstream-plugins-community repositories use the vulnerable&nbsp;`open_file`&nbsp;method</li></ul>This issue affects Apache BuildStream: through 2.8.1.<br><br>Users are recommended to upgrade to version 2.8.2, which fixes the issue.<p></p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/ogklnxxl2toqx75o7y0ccqxmt8lxkf01">https://lists.apache.org/thread.html/ogklnxxl2toqx75o7y0ccqxmt8lxkf01</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>CyberLeo (reporter)</li>
+</ul>
+<h2 id="CVE-2026-104813">path traversal via unvalidated CAS Directory</h2>
+<p>CVE-2026-104813 <a href="https://cve.org/CVERecord?id=CVE-2026-104813">[CVE]</a> <a href="./CVE-2026-104813.cve.json">[CVE json]</a> <a href="./CVE-2026-104813.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T11:41:00.616Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache BuildStream through 2.8.1</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>Improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Apache BuildStream allows malicious or compromised artifact or execution servers to write files on the host, with the privileges of the user running BuildStream, as part of `bst artifact checkout`.<br><br>The impact of this issue is mitigated by:</p><ul><li>BuildStream projects should only use trusted servers for remote cache and remote execution as otherwise the build output can also not be trusted</li></ul>This issue affects Apache BuildStream: through 2.8.1.<br>Users are recommended to upgrade to version 2.8.2, which fixes the issue.<p></p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7l4mswynvvf3z9jp43kyky2zh23y98tt">https://lists.apache.org/thread.html/7l4mswynvvf3z9jp43kyky2zh23y98tt</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>MopMonk AI (finder)</li>
+</ul>
 <h2 id="CVE-2026-82331">tar source extraction escape</h2>
 <p>CVE-2026-82331 <a href="https://cve.org/CVERecord?id=CVE-2026-82331">[CVE]</a> <a href="./CVE-2026-82331.cve.json">[CVE json]</a> <a href="./CVE-2026-82331.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2026-10-05T12:06:14.531Z</em></p>
-<h3 id="affected">Affected</h3>
+<h3 id="affected-2">Affected</h3>
 <ul>
 <li>Apache BuildStream through 2.8.0</li>
 </ul>
-<h3 id="description">Description</h3>
+<h3 id="description-2">Description</h3>
 <p>Improper link resolution before file access (&rsquo;link following&rsquo;) vulnerability in the <code>tar</code> source plugin of Apache BuildStream running on Python &lt; 3.12 allows malicious source tarballs to write files on the host, with the privileges of the user running BuildStream, via symlinks as part of source fetching.<br><div>The impact of this issue is mitigated by:</div>* BuildStream projects should only use trusted sources in their elements as otherwise the build output can also not be trusted<br>* Tracking a source tarball pins its SHA256 hash, which prevents MITM attacks of users that are fetching an already tracked project<br>* When running on Python &gt;= 3.12, BuildStream &gt;= 2.3.0 already makes use of the Python <code>tarfile</code> filter functionality, which blocks the symlink escape<br><br>Users are recommended to upgrade to version 2.8.1, which fixes this issue.</p>
-<h3 id="references">References</h3>
+<h3 id="references-2">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/9b342631x7bvtyg0pq7zgywtl2cmy34v">https://lists.apache.org/thread/9b342631x7bvtyg0pq7zgywtl2cmy34v</a></li>
 </ul>
-<h3 id="credits">Credits</h3>
+<h3 id="credits-2">Credits</h3>
 <ul>
 <li>Gjoko Krstic of Zero Science Lab (finder)</li>
 </ul>

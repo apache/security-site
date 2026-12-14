@@ -109,29 +109,73 @@
 </ul>
 <h1 id="advisories">Advisories</h1>
 <p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-126634">Public context personalization sanitizer does not apply filtered contents</h2>
+<p>CVE-2026-126634 <a href="https://cve.org/CVERecord?id=CVE-2026-126634">[CVE]</a> <a href="./CVE-2026-126634.cve.json">[CVE json]</a> <a href="./CVE-2026-126634.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-30T10:58:20.403Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache Unomi from 1.5.2 before 3.1.0</li>
+<li>Apache Unomi from 4.0.0-rc1 before 4.0.0</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>Incomplete List of Disallowed Inputs vulnerability in Apache Unomi.</p><p>This issue affects Apache Unomi: from 1.5.2 before 3.1.0, from 4.0.0-rc1 before 4.0.0.</p><p>Users are recommended to upgrade to version 3.1.0 or 4.0.0, which fix this issue.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/apache/unomi/pull/876">https://github.com/apache/unomi/pull/876</a></li>
+<li><a href="https://github.com/apache/unomi/pull/890">https://github.com/apache/unomi/pull/890</a></li>
+<li><a href="https://unomi.apache.org/security/cve-2026-126634.txt">https://unomi.apache.org/security/cve-2026-126634.txt</a></li>
+<li><a href="https://lists.apache.org/thread/7pl4cqk88hw6m3b7t7jgv3c978v3jmtn">https://lists.apache.org/thread/7pl4cqk88hw6m3b7t7jgv3c978v3jmtn</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>MopMonk (finder)</li>
+</ul>
+<h2 id="CVE-2026-126628">GraphQL WebSocket upgrade can complete without authentication</h2>
+<p>CVE-2026-126628 <a href="https://cve.org/CVERecord?id=CVE-2026-126628">[CVE]</a> <a href="./CVE-2026-126628.cve.json">[CVE json]</a> <a href="./CVE-2026-126628.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-30T10:58:01.250Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache Unomi from 2.0.0 before 3.1.0</li>
+<li>Apache Unomi from 4.0.0-rc1 before 4.0.0</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>Missing Authentication for Critical Function vulnerability in Apache Unomi.</p><p>This issue affects Apache Unomi: from 2.0.0 before 3.1.0, from 4.0.0-rc1 before 4.0.0. Only deployments with GraphQL enabled are affected; GraphQL is disabled by default.</p><p>Users are recommended to upgrade to version 3.1.0 or 4.0.0, which fix this issue.</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://github.com/apache/unomi/pull/843">https://github.com/apache/unomi/pull/843</a></li>
+<li><a href="https://github.com/apache/unomi/pull/844">https://github.com/apache/unomi/pull/844</a></li>
+<li><a href="https://unomi.apache.org/security/cve-2026-126628.txt">https://unomi.apache.org/security/cve-2026-126628.txt</a></li>
+<li><a href="https://github.com/meifukun">https://github.com/meifukun</a></li>
+<li><a href="https://lists.apache.org/thread/vt7z0ghyg6ohfwj995dgp6r0c9683bpm">https://lists.apache.org/thread/vt7z0ghyg6ohfwj995dgp6r0c9683bpm</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>meifukun (finder)</li>
+<li>n0mi1k (finder)</li>
+</ul>
 <h2 id="CVE-2021-31164">Apache Unomi log injection</h2>
 <p>CVE-2021-31164 <a href="https://cve.org/CVERecord?id=CVE-2021-31164">[CVE]</a> <a href="./CVE-2021-31164.cve.json">[CVE json]</a> <a href="./CVE-2021-31164.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2021-05-04T06:40:34.093Z</em></p>
-<h3 id="affected">Affected</h3>
+<h3 id="affected-2">Affected</h3>
 <ul>
 <li>Apache Unomi from Apache Unomi before 1.5.5</li>
 </ul>
-<h3 id="description">Description</h3>
+<h3 id="description-2">Description</h3>
 <p>Apache Unomi prior to version 1.5.5 allows CRLF log injection because of the lack of escaping in the log statements.</p>
-<h3 id="references">References</h3>
+<h3 id="references-2">References</h3>
 <ul>
 <li><a href="http://unomi.apache.org/security/cve-2021-31164">http://unomi.apache.org/security/cve-2021-31164</a></li>
 </ul>
 <h2 id="CVE-2020-13942">Remote Code Execution in Apache Unomi</h2>
 <p>CVE-2020-13942 <a href="https://cve.org/CVERecord?id=CVE-2020-13942">[CVE]</a> <a href="./CVE-2020-13942.cve.json">[CVE json]</a> <a href="./CVE-2020-13942.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2020-11-24T17:55:44.282Z</em></p>
-<h3 id="affected-1">Affected</h3>
+<h3 id="affected-3">Affected</h3>
 <ul>
 <li>Apache Unomi from unspecified before 1.5.2</li>
 </ul>
-<h3 id="description-1">Description</h3>
+<h3 id="description-3">Description</h3>
 <p>It is possible to inject malicious OGNL or MVEL scripts into the /context.json public endpoint. This was partially fixed in 1.5.1 but a new attack vector was found. In Apache Unomi version 1.5.2 scripts are now completely filtered from the input. It is highly recommended to upgrade to the latest available version of the 1.5.x release to fix this problem.</p>
-<h3 id="references-1">References</h3>
+<h3 id="references-3">References</h3>
 <ul>
 <li><a href="http://unomi.apache.org">http://unomi.apache.org</a>./security/cve-2020-13942.txt</li>
 </ul>

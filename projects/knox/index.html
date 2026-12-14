@@ -109,22 +109,124 @@
 </ul>
 <h1 id="advisories">Advisories</h1>
 <p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-134625">Path traversal in Admin API allows arbitrary file write</h2>
+<p>CVE-2026-134625 <a href="https://cve.org/CVERecord?id=CVE-2026-134625">[CVE]</a> <a href="./CVE-2026-134625.cve.json">[CVE json]</a> <a href="./CVE-2026-134625.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T11:39:02.682Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache Knox from 0.14.0 through 2.1.0</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>Improper limitation of a pathname to a restricted directory in the Apache Knox Admin API allows an authenticated Admin API user to write or overwrite arbitrary files writable by the Knox process. This works by supplying a URL-encoded path traversal sequence in a topology, provider configuration or descriptor name.<br><br>This issue affects Apache Knox from 0.14.0 through 2.1.0.<br><br>Users are recommended to upgrade to version 2.1.1 or 3.0.0, which fix the issue.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/0kn8kdjtknq618vcps98dvyp7dlzr7hc">https://lists.apache.org/thread/0kn8kdjtknq618vcps98dvyp7dlzr7hc</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>Trung Le (reporter)</li>
+</ul>
+<h2 id="CVE-2026-97633">LDAP injection in KnoxLdapRealm user search filter</h2>
+<p>CVE-2026-97633 <a href="https://cve.org/CVERecord?id=CVE-2026-97633">[CVE]</a> <a href="./CVE-2026-97633.cve.json">[CVE json]</a> <a href="./CVE-2026-97633.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T11:39:41.774Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache Knox from 0.5.0 through 2.1.0</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>Improper neutralization of special elements in an LDAP query in the Apache Knox Shiro LDAP realm (KnoxLdapRealm) allows an unauthenticated attacker to inject LDAP filter syntax through the login username when user search (userSearchAttributeName or userSearchFilter) is configured. As a result, Knox may authenticate the request against a different directory entry than the username identifies. This issue affects Apache Knox from 0.5.0 through 2.1.0. Users are recommended to upgrade to version 2.1.1 or 3.0.0, which fix the issue.</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/x377gjsfd156wscgn85txwcdcbzy0d2t">https://lists.apache.org/thread/x377gjsfd156wscgn85txwcdcbzy0d2t</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>n0mi1k (reporter)</li>
+</ul>
+<h2 id="CVE-2026-93920">Open redirect in KnoxSSO via userinfo in originalUrl</h2>
+<p>CVE-2026-93920 <a href="https://cve.org/CVERecord?id=CVE-2026-93920">[CVE]</a> <a href="./CVE-2026-93920.cve.json">[CVE json]</a> <a href="./CVE-2026-93920.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T11:38:40.998Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache Knox from 1.1.0 through 2.1.0</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<p>URL redirection to an untrusted site in the Apache Knox KnoxSSO service allows a remote attacker to redirect a user to an arbitrary external site after successful authentication. This works by placing userinfo in the originalUrl parameter (for example <a href="https://knox-host:8443%2f@attacker.example/)">https://knox-host:8443%2f@attacker.example/)</a>, which bypasses the redirect whitelist.<br><br>This issue affects Apache Knox from 1.1.0 through 2.1.0.<br><br>Users are recommended to upgrade to version 2.1.1 or 3.0.0, which fix the issue.</p>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/qrfyys7g04dc8td595858f8rryzk3ym2">https://lists.apache.org/thread/qrfyys7g04dc8td595858f8rryzk3ym2</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>nomi1k (reporter)</li>
+</ul>
+<h2 id="CVE-2026-93913">Missing authorization in KnoxToken enable/disable endpoints</h2>
+<p>CVE-2026-93913 <a href="https://cve.org/CVERecord?id=CVE-2026-93913">[CVE]</a> <a href="./CVE-2026-93913.cve.json">[CVE json]</a> <a href="./CVE-2026-93913.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T15:05:14.318Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache Knox from 1.6.0 through 2.1.0</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<p>Missing authorization in the Apache Knox KnoxToken service&rsquo;s enable and disable endpoints allows any authenticated user to enable or disable tokens belonging to other users, including re-enabling tokens an administrator has disabled.<br><br>This issue affects Apache Knox from 1.6.0 through 2.1.0.<br><br>Users are recommended to upgrade to version 2.1.1 or 3.0.0, which fix the issue.</p>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/foqowm9rw4sdrr9l06bp39s61699rcqg">https://lists.apache.org/thread/foqowm9rw4sdrr9l06bp39s61699rcqg</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>Andrew Rukin (arenadata) (finder)</li>
+</ul>
+<h2 id="CVE-2026-93874">Missing authorization in KnoxToken getUserTokens endpoint exposes other users&rsquo; token metadata</h2>
+<p>CVE-2026-93874 <a href="https://cve.org/CVERecord?id=CVE-2026-93874">[CVE]</a> <a href="./CVE-2026-93874.cve.json">[CVE json]</a> <a href="./CVE-2026-93874.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T15:39:24.094Z</em></p>
+<h3 id="affected-4">Affected</h3>
+<ul>
+<li>Apache Knox from 1.6.0 through 2.1.0</li>
+</ul>
+<h3 id="description-4">Description</h3>
+<div>Missing authorization in the Apache Knox KnoxToken service's getUserTokens endpoint allows any authenticated user to view token metadata belonging to other users. This issue affects Apache Knox from 1.6.0 through 2.1.0. Users are recommended to upgrade to version 2.1.1 or 3.0.0, which fix the issue.</div>
+<h3 id="references-4">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/8knpw3nngzj1nl608796p8d2r3vyby">https://lists.apache.org/thread/8knpw3nngzj1nl608796p8d2r3vyby</a></li>
+</ul>
+<h3 id="credits-4">Credits</h3>
+<ul>
+<li>n0mi1k (reporter)</li>
+</ul>
+<h2 id="CVE-2026-92295">Passcode token verification cache allows authentication as another user</h2>
+<p>CVE-2026-92295 <a href="https://cve.org/CVERecord?id=CVE-2026-92295">[CVE]</a> <a href="./CVE-2026-92295.cve.json">[CVE json]</a> <a href="./CVE-2026-92295.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T11:40:11.861Z</em></p>
+<h3 id="affected-5">Affected</h3>
+<ul>
+<li>Apache Knox from 1.6.0 through 2.1.0</li>
+</ul>
+<h3 id="description-5">Description</h3>
+<p>Improper authentication in the Apache Knox JWT federation provider allows an authenticated user holding a valid passcode token to authenticate as another user by pairing their own passcode with the other user&rsquo;s token ID. This issue affects Apache Knox from 1.6.0 through 2.1.0. Users are recommended to upgrade to version 2.1.1 or 3.0.0, which fix the issue.</p>
+<h3 id="references-5">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/sw02gt4jhrrmdny1tjogxqqhphx76b0n">https://lists.apache.org/thread/sw02gt4jhrrmdny1tjogxqqhphx76b0n</a></li>
+</ul>
+<h3 id="credits-5">Credits</h3>
+<ul>
+<li><a href="mailto:nomilksec@gmail.com">nomilksec@gmail.com</a> (reporter)</li>
+</ul>
 <h2 id="CVE-2021-42357">DOM based XSS Vulnerability in Apache Knox</h2>
 <p>CVE-2021-42357 <a href="https://cve.org/CVERecord?id=CVE-2021-42357">[CVE]</a> <a href="./CVE-2021-42357.cve.json">[CVE json]</a> <a href="./CVE-2021-42357.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2022-01-17T19:19:12.317Z</em></p>
-<h3 id="affected">Affected</h3>
+<h3 id="affected-6">Affected</h3>
 <ul>
 <li>Apache Knox from Apache Knox 1.x before 1.6.1</li>
 <li>Apache Knox from 0.12.0 before Apache Knox 0.x*</li>
 </ul>
-<h3 id="description">Description</h3>
+<h3 id="description-6">Description</h3>
 <p>When using Apache Knox SSO prior to 1.6.1, a request could be crafted to redirect a user to a malicious page due to improper URL parsing.
 A request that included a specially crafted request parameter could be used to redirect the user to a page controlled by an attacker. This URL would need to be presented to the user outside the normal request flow through a XSS or phishing campaign.</p>
-<h3 id="references">References</h3>
+<h3 id="references-6">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/b7v5dkpyqb51nw0lvz4cybhgrfhk1g7j">https://lists.apache.org/thread/b7v5dkpyqb51nw0lvz4cybhgrfhk1g7j</a></li>
 </ul>
-<h3 id="credits">Credits</h3>
+<h3 id="credits-6">Credits</h3>
 <ul>
 <li>Apache Knox would like to thank Kajetan Rostojek for this report</li>
 </ul>

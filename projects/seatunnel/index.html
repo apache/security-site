@@ -109,21 +109,39 @@
 </ul>
 <h1 id="advisories">Advisories</h1>
 <p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-128981">Disabled accounts can obtain new login tokens</h2>
+<p>CVE-2026-128981 <a href="https://cve.org/CVERecord?id=CVE-2026-128981">[CVE]</a> <a href="./CVE-2026-128981.cve.json">[CVE json]</a> <a href="./CVE-2026-128981.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-18T08:50:11.643Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache SeaTunnel Web at 1.0.2</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>** UNSUPPORTED WHEN ASSIGNED **&nbsp;</p><p>Improper Authentication in Apache SeaTunnel Web 1.0.2 allows a user whose account has been disabled to authenticate with valid credentials and obtain a new login token. The login query does not check the account status, so disabling an account does not prevent new logins or access to protected APIs using the newly issued token. This issue requires valid credentials for the disabled account; it is not a credential-free authentication bypass.</p><p>Apache SeaTunnel Web is no longer maintained. The affected 1.0.2 release does not contain the account-status check added to the main branch in pull request #264. There is no maintained fixed release. Users should discontinue use of this unsupported component.</p><p>NOTE: This vulnerability only affects products that are no longer supported by the maintainer.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/apache/seatunnel-web/pull/264">https://github.com/apache/seatunnel-web/pull/264</a></li>
+<li><a href="https://lists.apache.org/thread.html/p4r5hhzxzsoxx12bk588w8rvsb39n8om">https://lists.apache.org/thread.html/p4r5hhzxzsoxx12bk588w8rvsb39n8om</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>Nurjaman Shaikh (finder)</li>
+</ul>
 <h2 id="CVE-2025-32896">Unauthenticated insecure access</h2>
 <p>CVE-2025-32896 <a href="https://cve.org/CVERecord?id=CVE-2025-32896">[CVE]</a> <a href="./CVE-2025-32896.cve.json">[CVE json]</a> <a href="./CVE-2025-32896.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2025-06-19T08:34:42.552Z</em></p>
-<h3 id="affected">Affected</h3>
+<h3 id="affected-1">Affected</h3>
 <ul>
 <li>Apache SeaTunnel from 2.3.1 through 2.3.10</li>
 </ul>
-<h3 id="description">Description</h3>
+<h3 id="description-1">Description</h3>
 <h1 id="summarybrbrunauthorized-users-can-perform-arbitrary-file-read-and-deserializationbrattack-by-submit-job-using-restful-api-v1brbr-detailsbrunauthorized-users-can-access-hazelcastrestmapssubmit-job-to-submitbrjobbran-attacker-can-set-extra-params-in-mysql-url-to-perform-arbitrary-filebrread-and-deserialization-attackbrbrthis-issue-affects-apache-seatunnel-lt2310brbr-fixedbrbrusers-are-recommended-to-upgrade-to-version-2311-and-enable-restful-api-v2-amp-open-https-two-way-authentication--which-fixes-the-issue">Summary<br><br>Unauthorized users can perform Arbitrary File Read and Deserialization<br>attack by submit job using restful api-v1.<br><br># Details<br>Unauthorized users can access <code>/hazelcast/rest/maps/submit-job</code> to submit<br>job.<br>An attacker can set extra params in mysql url to perform Arbitrary File<br>Read and Deserialization attack.<br><br>This issue affects Apache SeaTunnel: &lt;=2.3.10<br><br># Fixed<br><br>Users are recommended to upgrade to version 2.3.11, and enable restful api-v2 &amp; open https two-way authentication , which fixes the issue.</h1>
-<h3 id="references">References</h3>
+<h3 id="references-1">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/qvh3zyt1jr25rgvw955rb8qjrnbxfro9">https://lists.apache.org/thread/qvh3zyt1jr25rgvw955rb8qjrnbxfro9</a></li>
 <li><a href="https://github.com/apache/seatunnel/pull/9010">https://github.com/apache/seatunnel/pull/9010</a></li>
 </ul>
-<h3 id="credits">Credits</h3>
+<h3 id="credits-1">Credits</h3>
 <ul>
 <li>Owen Amadeus (reporter)</li>
 <li>liyiwei (reporter)</li>
@@ -131,35 +149,35 @@
 <h2 id="CVE-2023-49198">Arbitrary file read vulnerability</h2>
 <p>CVE-2023-49198 <a href="https://cve.org/CVERecord?id=CVE-2023-49198">[CVE]</a> <a href="./CVE-2023-49198.cve.json">[CVE json]</a> <a href="./CVE-2023-49198.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2024-08-21T09:37:50.824Z</em></p>
-<h3 id="affected-1">Affected</h3>
+<h3 id="affected-2">Affected</h3>
 <ul>
 <li>Apache SeaTunnel Web at 1.0.0</li>
 </ul>
-<h3 id="description-1">Description</h3>
+<h3 id="description-2">Description</h3>
 <p>Mysql security vulnerability in Apache SeaTunnel.<br><br><tt><span style="background-color: rgb(255, 255, 255);">Attackers can read files on the MySQL server by modifying the information in the MySQL URL<br><br> allowLoadLocalInfile=true&amp;allowUrlInLocalInfile=true&amp;allowLoadLocalInfileInPath=/&amp;maxAllowedPacket=655360</span></tt><br><p>This issue affects Apache SeaTunnel: 1.0.0.</p><p>Users are recommended to upgrade to version [1.0.1], which fixes the issue.</p></p>
-<h3 id="references-1">References</h3>
+<h3 id="references-2">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/48j9f1nsn037mgzc4j9o51nwglb1s08h">https://lists.apache.org/thread/48j9f1nsn037mgzc4j9o51nwglb1s08h</a></li>
 </ul>
-<h3 id="credits-1">Credits</h3>
+<h3 id="credits-2">Credits</h3>
 <ul>
 <li>jiahua huang (reporter)</li>
 </ul>
 <h2 id="CVE-2023-48396">Authentication bypass</h2>
 <p>CVE-2023-48396 <a href="https://cve.org/CVERecord?id=CVE-2023-48396">[CVE]</a> <a href="./CVE-2023-48396.cve.json">[CVE json]</a> <a href="./CVE-2023-48396.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2024-07-30T08:15:30.810Z</em></p>
-<h3 id="affected-2">Affected</h3>
+<h3 id="affected-3">Affected</h3>
 <ul>
 <li>Apache SeaTunnel Web at 1.0.0</li>
 </ul>
-<h3 id="description-2">Description</h3>
+<h3 id="description-3">Description</h3>
 <p>Web Authentication vulnerability in Apache SeaTunnel. <span style="background-color: rgb(255, 255, 255);">Since the jwt key is hardcoded in the application, an attacker can forge
 any token to log in any user.<br><br></span>Attacker can get <span style="background-color: rgb(255, 255, 255);">secret key in <span style="background-color: rgb(255, 255, 255);">/seatunnel-server/seatunnel-app/src/main/resources/application.yml and then create a token.</span></span><br><p>This issue affects Apache SeaTunnel: 1.0.0.</p><p>Users are recommended to upgrade to version 1.0.1, which fixes the issue.</p></p>
-<h3 id="references-2">References</h3>
+<h3 id="references-3">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/1tdxfjksx0vb9gtyt77wlr6rdcy1qwmw">https://lists.apache.org/thread/1tdxfjksx0vb9gtyt77wlr6rdcy1qwmw</a></li>
 </ul>
-<h3 id="credits-2">Credits</h3>
+<h3 id="credits-3">Credits</h3>
 <ul>
 <li>jiahua huang / Joyh (reporter)</li>
 </ul>
