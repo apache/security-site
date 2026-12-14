@@ -15,6 +15,7 @@ You can read more about the security policy on:
 - [Apache Camel Kafka Connector security model](https://camel.apache.org/camel-kafka-connector/next/security-model.html)
 - [Apache Camel Kamelets security model](https://camel.apache.org/camel-kamelets/next/security-model.html)
 - [Apache Camel Karaf security model](https://github.com/apache/camel-karaf/blob/main/docs/modules/ROOT/pages/security-model.adoc)
+- [Apache Camel Kit security model](https://github.com/apache/camel-kit/blob/main/docs/security-model.md)
 - [Apache Camel Quarkus security model](https://camel.apache.org/camel-quarkus/next/user-guide/security-model.html)
 
 

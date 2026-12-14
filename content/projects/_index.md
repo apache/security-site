@@ -254,6 +254,7 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
     - [Apache Camel Kafka Connector security model](https://camel.apache.org/camel-kafka-connector/next/security-model.html)
     - [Apache Camel Kamelets security model](https://camel.apache.org/camel-kamelets/next/security-model.html)
     - [Apache Camel Karaf security model](https://github.com/apache/camel-karaf/blob/main/docs/modules/ROOT/pages/security-model.adoc)
+    - [Apache Camel Kit security model](https://github.com/apache/camel-kit/blob/main/docs/security-model.md)
     - [Apache Camel Quarkus security model](https://camel.apache.org/camel-quarkus/next/user-guide/security-model.html)
 - <img class="project-logo" src="https://www.apache.org/logos/res/carbondata/default.png" alt="" loading="lazy"> **Apache Carbondata**
   - **Security contact:**\
