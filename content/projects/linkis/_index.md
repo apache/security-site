@@ -212,7 +212,7 @@ CVE-2023-50740 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2023-50740) [\[CVE jso
 
 
 
-_Last updated: 2024-03-06T13:44:51.798Z_
+_Last updated: 2026-12-05T07:36:33.628Z_
 
 ### Affected
 
@@ -237,7 +237,7 @@ CVE-2023-49566 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2023-49566) [\[CVE jso
 
 
 
-_Last updated: 2024-07-15T07:56:41.397Z_
+_Last updated: 2026-12-05T07:33:25.257Z_
 
 ### Affected
 

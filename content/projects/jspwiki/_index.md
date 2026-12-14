@@ -18,6 +18,536 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## XSS in Markdown inline image rendering ## { #CVE-2026-125949 }
+
+CVE-2026-125949 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-125949) [\[CVE json\]](./CVE-2026-125949.cve.json) [\[OSV json\]](./CVE-2026-125949.osv.json)
+
+
+
+_Last updated: 2026-11-25T09:50:44.320Z_
+
+### Affected
+
+* Apache JSPWiki from 2.11.0 through 3.0.0
+
+
+### Description
+
+Cross Site Scripting (XSS) in the Markdown renderer of Apache JSPWiki 2.11.0 through 3.0.0 on all platforms, when the Markdown syntax is enabled, allows an attacker who can edit a page to execute javascript in the browser of a visitor of that page. The text and the url of an inline image were written into the attributes of the img element without encoding.<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue. A fix was also backported to 2.12.6
+
+### References
+* https://lists.apache.org/thread.html/2dbzm7d71c0xbr65997dk49r9wr6j3xn
+
+
+## XSS in ListLocksPlugin ## { #CVE-2026-125741 }
+
+CVE-2026-125741 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-125741) [\[CVE json\]](./CVE-2026-125741.cve.json) [\[OSV json\]](./CVE-2026-125741.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:13:32.178Z_
+
+### Affected
+
+* Apache JSPWiki from 2.10.2 through 3.0.0
+
+
+### Description
+
+<div>Cross Site Scripting (XSS) in ListLocksPlugin in Apache JSPWiki 2.10.2 through 3.0.0 on all platforms allows an attacker to execute javascript in the browser of a visitor of a page that uses the plugin.&nbsp;</div><div><br></div>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/430998fvf96qg8b4fyn81knv0cfl2orb
+
+
+### Credits
+* Ivan "Steph" Iushkevich (finder)
+
+
+## Reflected XSS in Group.jsp via legacy 210 skin ## { #CVE-2026-122121 }
+
+CVE-2026-122121 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-122121) [\[CVE json\]](./CVE-2026-122121.cve.json) [\[OSV json\]](./CVE-2026-122121.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:01:44.022Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.10.0 before 3.0.0
+
+
+### Description
+
+<div>Cross Site Scripting (XSS) in 2.10 Legacy Theming in Apache JSPWIKI version 2.10.0 through 3.0.0 on all platforms allows specially crafted filenames of uploaded attachments to potentially render unescaped html or javascript to the browser.</div><div><br></div>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/ncoj78ckl45olsvml5ndrr9fvc58jbto
+
+
+### Credits
+* Eshan Singh (R0X4R) https://github.com/R0X4R (finder)
+
+
+## CsrfProtectionFilter not applied in 3.0.0 ## { #CVE-2026-82359 }
+
+CVE-2026-82359 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-82359) [\[CVE json\]](./CVE-2026-82359.cve.json) [\[OSV json\]](./CVE-2026-82359.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:07:59.689Z_
+
+### Affected
+
+* Apache JSPWIKI at 3.0.0
+
+
+### Description
+
+Cross Site Request Forgery protections are improperly configured in jspwiki.war in Apache JSPWIKI 3.0.0 on all platforms allows attacker to bypass protections for CSRF. A work around exists for existing deployments.<br>Users are recommended to upgrade to version 3.0.1 which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/22kp8zg0pfbfzjzkbyrxbgckt1por1bl
+
+
+### Credits
+* n0mi1k (finder)
+
+
+## Session fixation in the login flow ## { #CVE-2026-78114 }
+
+CVE-2026-78114 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78114) [\[CVE json\]](./CVE-2026-78114.cve.json) [\[OSV json\]](./CVE-2026-78114.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:22:15.166Z_
+
+### Affected
+
+* Apache JSPWiki from 2.10.0 through 3.0.0
+
+
+### Description
+
+<p>Session Fixation in the login flow of Apache JSPWiki versions 2.10 through 3.0.0 on all platforms. The session identifier was not replaced when a user authenticated, so an attacker who could set a known session identifier in the browser of a victim could use the same identifier after the victim logged in.</p><p>Users are recommended to upgrade to version 3.0.1 (3.x) or 2.12.6 (2.x), which fix this issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/n43zhkpnphlksm12w7ndx4d87s7wdffv
+
+
+## Token exposure ## { #CVE-2026-78111 }
+
+CVE-2026-78111 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78111) [\[CVE json\]](./CVE-2026-78111.cve.json) [\[OSV json\]](./CVE-2026-78111.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:02:57.876Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.10.0 through 3.0.0
+
+
+### Description
+
+<div>Token Exposure in AttachmentTab.jsp in Apache JSPWIKI in the effected version on all platforms exposes the Cross Site Request Forgery protected token via the address bar.</div><div><br></div>Users are recommended to upgrade to version 3.0.1 which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/o9o3chszhj17gs5rd689dhc020dpsh46
+
+
+## Stored CSS injection ImagePlugin ## { #CVE-2026-78110 }
+
+CVE-2026-78110 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78110) [\[CVE json\]](./CVE-2026-78110.cve.json) [\[OSV json\]](./CVE-2026-78110.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:00:44.618Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.1.4 before 3.0.0
+
+
+### Description
+
+<div>Cascading Style Sheet injection in Image plugin in Apache JSPWIKI versions 2.1.4 through 3.0.0 on all platforms allows an authenticated attacker to edit an page and fool users into clickjacking/phishing attacks.</div><div><br></div>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/xdzbn4gd1zy3969o5hht52o513z1d9qq
+
+
+## Tika indexing causing resource exhaustion ## { #CVE-2026-78108 }
+
+CVE-2026-78108 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78108) [\[CVE json\]](./CVE-2026-78108.cve.json) [\[OSV json\]](./CVE-2026-78108.osv.json)
+
+
+
+_Last updated: 2026-11-25T09:59:45.629Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.11.0.M7 before 3.0.0
+
+
+### Description
+
+Resource Exhaustion in Tika Search provider in Apache JSPWIKI versions 2.11.0.M7 through 3.0.0 on all platforms allows attackers to upload specifically crafted attachments that expiolt a known issue with Tika that leads to resource (system memory) exhaustion, causing denial of service.<br>Users are recommended to either stop using the Tika provider in favor of another available provider or ti upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/46mxhmco5d64gk8qylrcvpp99dkbor57
+
+
+## WYSIWYG editors XSS ## { #CVE-2026-78105 }
+
+CVE-2026-78105 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78105) [\[CVE json\]](./CVE-2026-78105.cve.json) [\[OSV json\]](./CVE-2026-78105.osv.json)
+
+
+
+_Last updated: 2026-11-25T09:48:52.092Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.10.0 through 3.0.0
+
+
+### Description
+
+Cross Site Scripting/injection in WYSIWYG editor in Apache JSPWIKI from 2.10 through 3.0.0 on all platforms allows attacker to inject html or javascript outside of the textarea bounds used for rendering.<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/x9qc2k11q1yhf10zrcjkzbnn646dtyj9
+
+
+## Unsafe reflection causes Denial of Service ## { #CVE-2026-78102 }
+
+CVE-2026-78102 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78102) [\[CVE json\]](./CVE-2026-78102.cve.json) [\[OSV json\]](./CVE-2026-78102.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:15:50.257Z_
+
+### Affected
+
+* Apache JSPWiki from 1.6.1 through 3.0.0
+
+
+### Description
+
+Denial of Service in DefaultPluginManager in Apache JSPWIKI versions prior to the fixed version on all platforms allows an attacker to spawn multiple threads until resource exhaustion or to class load any class on the classpath and creating an instance of it.<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/2m3h6gq294w8x3lhcnvml9414k916oht
+
+
+### Credits
+* MopMonk-AI (finder)
+
+
+## CsrfProtectionFilter improperly implemented on specific pages ## { #CVE-2026-78099 }
+
+CVE-2026-78099 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78099) [\[CVE json\]](./CVE-2026-78099.cve.json) [\[OSV json\]](./CVE-2026-78099.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:18:50.098Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.11.0 through 3.0.0
+
+
+### Description
+
+Cross Site Request Forgery in multiple components in Apache JSPWIKI on the specified versions on all platforms allows an attacker to bypass CSRF protections under specific conditions and http methods.<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/krqnqr38j2b38dr2y0j236oyt0ldoc57
+
+
+## Page level ACL bypass ## { #CVE-2026-78098 }
+
+CVE-2026-78098 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78098) [\[CVE json\]](./CVE-2026-78098.cve.json) [\[OSV json\]](./CVE-2026-78098.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:20:40.594Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.5.54 through 3.0.0
+
+
+### Description
+
+Wiki page level access control list bypass in Apache JSPWIKI versions prior to 3.0.1 on all platforms allows an attacker to bypass page level access controls through a specifically crafted wiki page.<br>Users are recommended to upgrade to version 3.0.1 which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/w3nfhklgoxlg2nspvvwnmnb19sgvr4vq
+
+
+## Cross Site Scripting in PageTab ## { #CVE-2026-78096 }
+
+CVE-2026-78096 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78096) [\[CVE json\]](./CVE-2026-78096.cve.json) [\[OSV json\]](./CVE-2026-78096.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:26:34.684Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.10.0 through 3.0.0
+
+
+### Description
+
+<div>Cross Site Scripting/Injection in PageTab.jsp in Apache JSPWIKI versions 2.10 through 3.0.0 on all platforms allows an attacker to make a specially crafted wiki page and share a custom URL that bypasses html and javascript encoding techniques, enabling render and execution in the browser.</div><div><br></div>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/4hhd1z5rkvd237vfp1s34wj99vr0hvr8
+
+
+### Credits
+* CyanM0un (GitHub: CyanM0un) (finder)
+
+
+## XSS in Markdown PluginContent ## { #CVE-2026-78095 }
+
+CVE-2026-78095 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78095) [\[CVE json\]](./CVE-2026-78095.cve.json) [\[OSV json\]](./CVE-2026-78095.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:29:35.751Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.4.0 through 3.0.0
+
+
+### Description
+
+Cross Site Scripting in Markdown renderer in Apache JSPWIKI 2.4 through 3.0.0 on all platforms allows attacker to bypass html encoding techniques to potentially render raw html or javascript in the browser.<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/vwfnpv4wfoh7768g4bmdsng55bj8c1rv
+
+
+## XSS in SampleAjaxPlugin ## { #CVE-2026-78094 }
+
+CVE-2026-78094 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78094) [\[CVE json\]](./CVE-2026-78094.cve.json) [\[OSV json\]](./CVE-2026-78094.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:31:10.907Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.10.0 through 3.0.0
+
+
+### Description
+
+<div>Cross Site scripting/injection in SampleAjaxPlugin in Apache JSPWIKI on all versions prior to 3.0.1 on all platforms allows attacker to bypass page encoding, potentially rendering raw html or javascript on the page</div><div>Users are recommended to upgrade to version 3.0.1, which fixes this issue.</div>
+
+### References
+* https://lists.apache.org/thread.html/00x1lrqp3dy4xdb9465drqt7v040b0tl
+
+
+### Credits
+* Ivan "Steph" Iushkevich (finder)
+
+
+## XSS in WeblogPlugin ## { #CVE-2026-78093 }
+
+CVE-2026-78093 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78093) [\[CVE json\]](./CVE-2026-78093.cve.json) [\[OSV json\]](./CVE-2026-78093.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:34:05.752Z_
+
+### Affected
+
+* Apache JSPWIKI from 1.0.0 through 3.0.0
+
+
+### Description
+
+Cross Site Scripting/injection in WeblogPlugin in Apache JSPWIKI on all versions previous to 3.0.1 on all platforms allows an attack to bypass content encodingf mechanisms to render raw html or javascript onto the page.<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/qkor5jn3kwr3s9lzf7sr42cxppxhwh7q
+
+
+### Credits
+* mhsn.iranmanesh@gmail.com (finder)
+
+
+## XSS in AttachmentServlet ## { #CVE-2026-78092 }
+
+CVE-2026-78092 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78092) [\[CVE json\]](./CVE-2026-78092.cve.json) [\[OSV json\]](./CVE-2026-78092.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:36:06.265Z_
+
+### Affected
+
+* Apache JSPWIKI from 1.0.0 through 3.0.0
+
+
+### Description
+
+<div>Stored XSS/Cross Site Scripting/Injection in the attachment servlet in Apache JSPWIKI on all platforms, all previous versions allows an attacker to upload a malicious HTML file and then potentially have it rendered in browser due to lax rules of rendering inline vs a file download.</div><div><br></div>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/vbc918nl5md077l09sbgqf2mog85ry61
+
+
+## XSS in ReferringUndefinedPagesPlugin ## { #CVE-2026-78091 }
+
+CVE-2026-78091 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78091) [\[CVE json\]](./CVE-2026-78091.cve.json) [\[OSV json\]](./CVE-2026-78091.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:36:50.613Z_
+
+### Affected
+
+* Apache JSPWIKI from 2.10 through 3.0.0
+
+
+### Description
+
+Cross Site scripting/injection in ReferringUndefinedPagesPlugin in Apache JSPWIKI on all platforms allows specific fields in the plugin to render unescaped content to the browser.<br>Users are recommended to upgrade to version 3.0.1 which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/l9rj2675dy4bk1tzd6psq5trc5kylqt5
+
+
+## XSS InsertPage ## { #CVE-2026-78090 }
+
+CVE-2026-78090 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78090) [\[CVE json\]](./CVE-2026-78090.cve.json) [\[OSV json\]](./CVE-2026-78090.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:37:54.746Z_
+
+### Affected
+
+* Apache JSPWiki from 2.1.37 through 3.0.0
+
+
+### Description
+
+Cross Site Scripting/Injection in Apache JSPWIKI versions 2.X to 3.0.0 inclusive on all platforms allows an attacker to potentially render unescaped inputs to the browser when creating a new page.<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+
+
+### References
+* https://lists.apache.org/thread.html/7c73185f3jd9tdj65fsk71thojjd3o4d
+
+
+## XSS in SvnStyleDiffProvider ## { #CVE-2026-78089 }
+
+CVE-2026-78089 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-78089) [\[CVE json\]](./CVE-2026-78089.cve.json) [\[OSV json\]](./CVE-2026-78089.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:39:14.863Z_
+
+### Affected
+
+* Apache JSPWiki at 3.0.0
+
+
+### Description
+
+Injection/Cross Site Scripting potential in SvnStyleDiffProvider in Apache JSPWIKI 3.0.0 on all platforms allows improperly formatted content to render within the browser, potentially exposing javascript based exploits.&nbsp;<br>Users are recommended to upgrade to version 3.0.1, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/cgmvt5w74jjg3tw7oltn178zym8q57zr
+
+
+### Credits
+* CyanM0un (GitHub: CyanM0un) (finder)
+
+
+## Stored XSS via Image Plugin ## { #CVE-2026-71903 }
+
+CVE-2026-71903 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-71903) [\[CVE json\]](./CVE-2026-71903.cve.json) [\[OSV json\]](./CVE-2026-71903.osv.json)
+
+
+
+_Last updated: 2026-12-11T20:37:19.331Z_
+
+### Affected
+
+* Apache JSPWiki through 2.12.4
+
+
+### Description
+
+Cross Site Scripting (XSS) in JSPWIKI in versions 2.12.4 and older. allows attacker to execute javascript via injection using the image plugin.<br>Users are recommended to upgrade to version 2.12.5, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/c12o65gmqxp0qxcqknlymlrrmqtxpryv
+
+
+### Credits
+* Geo <cve@sageby.com> (finder)
+* Justin Ng from Cyber Security Agency of Singapore / Inland Reveue Authority of Singapore (finder)
+
+
+## XSS vulnerability (Group.jsp) ## { #CVE-2026-71902 }
+
+CVE-2026-71902 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-71902) [\[CVE json\]](./CVE-2026-71902.cve.json) [\[OSV json\]](./CVE-2026-71902.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:42:50.576Z_
+
+### Affected
+
+* Apache JSPWiki through 2.12.4
+
+
+### Description
+
+Cross Site Scripting (XSS) in Group.jsp in Apache JSPWIKI on versions older than 2.12.5 allows attacker to execute javascript via a specially crafted url<br>Users are recommended to upgrade to version 2.12.5, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/6hogo38zn83b4q4jm5y8yd8788c6gdvj
+
+
+### Credits
+* Keith Lee from Foregenix (finder)
+
+
+## XSS vulnerability on Edit.jsp ## { #CVE-2026-71501 }
+
+CVE-2026-71501 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-71501) [\[CVE json\]](./CVE-2026-71501.cve.json) [\[OSV json\]](./CVE-2026-71501.osv.json)
+
+
+
+_Last updated: 2026-11-25T10:44:38.339Z_
+
+### Affected
+
+* Apache JSPWiki through 2.12.4
+
+
+### Description
+
+<p>Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Apache JSPWiki.</p><p>This issue affects Apache JSPWiki: through 2.12.4.</p><p>Users are recommended to upgrade to version 2.12.5, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/dlzoopv20jl1try8l92q67ztcbsrjs1v
+
+
+### Credits
+* Keith Lee from Foregenix (finder)
+
+
 ## Markdown parser allows XSS injection in Markdown error processing ## { #CVE-2026-48910 }
 
 CVE-2026-48910 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-48910) [\[CVE json\]](./CVE-2026-48910.cve.json) [\[OSV json\]](./CVE-2026-48910.osv.json)

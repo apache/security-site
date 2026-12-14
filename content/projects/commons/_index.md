@@ -21,6 +21,36 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security pages linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Class2HTML emits unescaped unknown method attribute names in code reports ## { #CVE-2026-138277 }
+
+CVE-2026-138277 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-138277) [\[CVE json\]](./CVE-2026-138277.cve.json) [\[OSV json\]](./CVE-2026-138277.osv.json)
+
+
+
+_Last updated: 2026-11-30T22:22:49.840Z_
+
+### Affected
+
+* Apache Commons BCEL before 6.14.1
+* Apache Commons BCEL before 6.14.1
+* Apache Commons BCEL from 96ac0670cf9944d4912ab25ec885a4bea651443d before 713989aa74ab97e3b82901e5b9e333d20c9da4f3
+
+
+### Description
+
+<p>Improper neutralization of input during web page generation ('cross-site scripting') vulnerability in Apache Commons BCEL.</p><p>This only happens when you're using <code>Class2HTML</code> to generate webpages for possibly-attacker-controlled class files, where <code>CodeHTML</code> writes attacker-controlled unknown method attribute names into the generated HTML without escaping (stored XSS in reports). This issue is caused by an incomplete fix for <a href="https://www.cve.org/CVERecord?id=CVE-2026-105111">CVE-2026-105111</a>.</p><p>This issue affects Apache Commons BCEL: before 6.14.1.</p><p>Users are recommended to upgrade to version 6.14.1, which fixes the issue.</p>
+
+### References
+* https://github.com/apache/commons-bcel/commit/713989aa74ab97e3b82901e5b9e333d20c9da4f3
+* https://www.cve.org/CVERecord?id=CVE-2026-105111
+* https://lists.apache.org/thread.html/nd45lnplbs4mzfppqmypz3wf7gszh2w2
+
+
+### Credits
+* hataehoon (reporter)
+* Gary D. Gregory (remediation developer)
+
+
 ## NUL bytes in tree entry names cause Git/SWHID identifier collisions (GitIdentifiers class) ## { #CVE-2026-124077 }
 
 CVE-2026-124077 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-124077) [\[CVE json\]](./CVE-2026-124077.cve.json) [\[OSV json\]](./CVE-2026-124077.osv.json)

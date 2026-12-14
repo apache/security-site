@@ -18,6 +18,34 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Bloom filters written as plaintext when writing encrypted Parquet ## { #CVE-2026-125651 }
+
+CVE-2026-125651 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-125651) [\[CVE json\]](./CVE-2026-125651.cve.json) [\[OSV json\]](./CVE-2026-125651.osv.json)
+
+
+
+_Last updated: 2026-11-23T12:11:59.585Z_
+
+### Affected
+
+* Apache Arrow Rust from 60.0.0 through 60.1.0
+* Apache Arrow Rust from 59.0.0 through 59.3.2
+* Apache Arrow Rust from 58.0.0 through 58.4.1
+* Apache Arrow Rust from 55.0.0 through 57.3.2
+
+
+### Description
+
+<p>Cleartext storage in encrypted parquet file vulnerability in Apache Arrow Rust (`parquet` crate), from version 55.0.0 through to 57.3.2, 58.4.1, 59.3.2 and 60.1.0.</p><p>When writing an encrypted parquet file with a column with bloom filters, the header and bitsets of the bloom filter are written in plaintext in the final parquet.</p><p>Users are recommended to upgrade to versions 57.3.3, 58.4.2, 59.3.3 or 60.2.0 which fix the issue by raising an error when trying to write encrypted parquet files with bloom filters enabled, preventing such files from being written out.</p><p>Existing encrypted parquet files written with bloom filters are still vulnerable, and it is recommended to rewrite those files with bloom filters disabled if possible.</p>
+
+### References
+* https://lists.apache.org/thread.html/py6vgdkhdhczznqd2kmdjdf5x6pkwt3c
+
+
+### Credits
+* Yanzhi Xin - autoCAT6 (finder)
+
+
 ## Improper validation of RunEndEncoded arrays allows out of bounds reads ## { #CVE-2026-111959 }
 
 CVE-2026-111959 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111959) [\[CVE json\]](./CVE-2026-111959.cve.json) [\[OSV json\]](./CVE-2026-111959.osv.json)

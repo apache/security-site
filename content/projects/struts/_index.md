@@ -18,6 +18,279 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## HTTP method restriction declared on an action class is not enforced in Struts 6.9.0 ## { #CVE-2026-133649 }
+
+CVE-2026-133649 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133649) [\[CVE json\]](./CVE-2026-133649.cve.json) [\[OSV json\]](./CVE-2026-133649.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:14:13.082Z_
+
+### Affected
+
+* Apache Struts at 6.9.0
+
+
+### Description
+
+Incorrect authorization vulnerability in Apache Struts. Struts can restrict an action to a set of HTTP methods through annotations declared either on the action class or on the action method. In Struts 6.9.0 a restriction declared only on the action class is not enforced when the action configuration names the method to be invoked, so a request that uses a method the application intended to reject is accepted and the action runs. Applications that do not use these annotations are not affected. Neither are applications that declare the restriction on the invoked method, nor actions left to the default method. Struts 6.8.0 and earlier are not affected, and no release on the 7.x maintenance line is affected.<br><br>This issue affects Apache Struts: 6.9.0.<br><br>Users are recommended to upgrade to version 6.10.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-079
+
+
+### Credits
+* Gouri Sankar A (g0w6y) (finder)
+
+
+## HTTP method restriction declared on an action's default method is not enforced ## { #CVE-2026-133644 }
+
+CVE-2026-133644 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133644) [\[CVE json\]](./CVE-2026-133644.cve.json) [\[OSV json\]](./CVE-2026-133644.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:17:18.980Z_
+
+### Affected
+
+* Apache Struts from 6.2.0 through 6.13.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Incorrect authorization vulnerability in Apache Struts. An action can restrict which HTTP methods it accepts with the HTTP method annotations such as @HttpPost. When the annotation is placed on the action's default method and the action mapping does not name that method explicitly, the restriction is not enforced and the action can be invoked with any HTTP method. Applications that do not use these annotations are not affected. Actions that carry the annotation on the action class enforce the restriction as documented.<br><br>This issue affects Apache Struts: from 6.2.0 through 6.13.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 7.5.0, which fixes the issue. The 6.x maintenance line does not carry the fix; on 6.x, declare the restriction on the action class instead of on the method.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-088
+
+
+### Credits
+* Gouri Sankar A (g0w6y) (finder)
+
+
+## doubleselect tag writes a value into the page script without script escaping ## { #CVE-2026-133643 }
+
+CVE-2026-133643 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133643) [\[CVE json\]](./CVE-2026-133643.cve.json) [\[OSV json\]](./CVE-2026-133643.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:17:04.689Z_
+
+### Affected
+
+* Apache Struts from 2.1.8 through 2.3.37
+* Apache Struts from 2.5.0 through 2.5.33
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Improper neutralization of input during web page generation ('Cross-site Scripting') vulnerability in Apache Struts. If the application uses the doubleselect tag with the doubleMultiple attribute set, the value the tag preselects in its second list, for example a value submitted with the request and shown again on the form, is written into the script the tag generates without the escaping a script context requires. A crafted value can execute script in the page, and a Content Security Policy that relies on nonces does not prevent it. Applications that do not use the doubleselect tag, or use it without the doubleMultiple attribute, are not affected.<br><br>This issue affects Apache Struts: from 2.1.8 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-087
+
+
+### Credits
+* Aaron Elijah Mars (Aeon) (finder)
+* Yu Deshui (于得水), (@qiushui_sky) (reporter)
+
+
+## Action mapped from a path that differs from the one the servlet container authorized ## { #CVE-2026-133642 }
+
+CVE-2026-133642 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133642) [\[CVE json\]](./CVE-2026-133642.cve.json) [\[OSV json\]](./CVE-2026-133642.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:16:13.016Z_
+
+### Affected
+
+* Apache Struts from 2.1.2 through 2.3.37
+* Apache Struts from 2.5.0 through 2.5.33
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Interpretation conflict vulnerability in Apache Struts. When deciding which action a request invokes, Struts derived the path from the request as it was received rather than from the path the servlet container had already decoded and normalised. The two can differ, so a request can be authorized by the container, by a filter or by a reverse proxy under one path and executed by Struts as a different action. Where access to actions is restricted by URL pattern in front of Struts, such as a security-constraint, a URL-pattern filter or a proxy rule, that restriction can be bypassed. For the same reason, a request could be handled by Struts although its path matched struts.action.excludePattern. Applications that enforce authorization inside Struts, for example with an interceptor on the action, apply it to the action that actually runs and are not affected by the bypass.<br><br>This issue affects Apache Struts: from 2.1.2 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-086
+
+
+### Credits
+* Svyatoslav Berestovsky (finder)
+* Gouri Sankar A (g0w6y) (reporter)
+* Yu Deshui (于得水), (@qiushui_sky) (reporter)
+
+
+## Disproportionate expansion of BigDecimal request parameters in the number tag and localized messages ## { #CVE-2026-133641 }
+
+CVE-2026-133641 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133641) [\[CVE json\]](./CVE-2026-133641.cve.json) [\[OSV json\]](./CVE-2026-133641.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:15:51.669Z_
+
+### Affected
+
+* Apache Struts from 2.5.12 through 2.5.33
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Asymmetric resource consumption (amplification) vulnerability in Apache Struts. When a request parameter is bound to an arbitrary-precision decimal (java.math.BigDecimal) property that is then rendered through the number tag, or passed as an argument into a localized message, including the error message of a validator that rejects the value, the framework can build a string many orders of magnitude larger than the request that produced it. The string is built on the server whether or not it is sent to the client, allowing an unauthenticated remote attacker to exhaust server CPU and memory. Applications that do not bind request parameters to BigDecimal properties, or that neither render them with the number tag nor pass them into localized messages, are not affected. Properties of other numeric types are not affected.<br><br>This issue affects Apache Struts: from 2.5.12 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-085
+
+
+### Credits
+* Arun Manni (finder)
+
+
+## Incomplete fix for CVE-2026-104712: disproportionate response size when rendering BigDecimal request parameters ## { #CVE-2026-133640 }
+
+CVE-2026-133640 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133640) [\[CVE json\]](./CVE-2026-133640.cve.json) [\[OSV json\]](./CVE-2026-133640.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:15:30.024Z_
+
+### Affected
+
+* Apache Struts from 2.5.12 through 2.5.33
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Asymmetric resource consumption (amplification) vulnerability in Apache Struts. The fix released for CVE-2026-104712 in Struts 6.12.0 and 7.4.0 does not cover all affected values. When a request parameter is bound to an arbitrary-precision decimal (java.math.BigDecimal) property that is then rendered as text through the property tag or a form field, the framework can still produce a response many orders of magnitude larger than the request, allowing an unauthenticated remote attacker to exhaust server CPU and outbound network capacity with sustained low-volume traffic. Applications that do not bind request parameters to BigDecimal properties, or never render such a property as text through the property tag or a form field, are not affected. Properties of other numeric types are not affected.<br><br>This issue affects Apache Struts: from 2.5.12 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-084
+
+
+### Credits
+* Yu Deshui (于得水), (@qiushui_sky) (finder)
+
+
+## Javatemplates plugin writes additional tag attributes without HTML escaping ## { #CVE-2026-133639 }
+
+CVE-2026-133639 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133639) [\[CVE json\]](./CVE-2026-133639.cve.json) [\[OSV json\]](./CVE-2026-133639.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:15:11.170Z_
+
+### Affected
+
+* Apache Struts from 2.2.1 through 2.3.37
+* Apache Struts from 2.5.0 through 2.5.33
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Improper neutralization of input during web page generation ('Cross-site Scripting') vulnerability in Apache Struts. If the application uses the Javatemplates plugin, an additional attribute passed to a UI tag, that is an attribute which is not part of the tag's own attribute set and is written through to the rendered element, is placed into the page without HTML escaping. Where such an attribute carries a value derived from the request, a crafted request could inject markup or script into the rendered page. Applications rendering the UI tags with the default FreeMarker templates are not affected.<br><br>This issue affects Apache Struts: from 2.2.1 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-083
+
+
+### Credits
+* Claude and Ada Logics (finder)
+
+
+## Execute and Wait Interceptor lets the Token Interceptor accept a token the application did not issue ## { #CVE-2026-133638 }
+
+CVE-2026-133638 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133638) [\[CVE json\]](./CVE-2026-133638.cve.json) [\[OSV json\]](./CVE-2026-133638.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:14:53.052Z_
+
+### Affected
+
+* Apache Struts from 2.1.2 through 2.3.37
+* Apache Struts from 2.5.0 through 2.5.33
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Cross-site request forgery (CSRF) vulnerability in Apache Struts. If the application uses the Execute and Wait Interceptor, a request to such an action could cause the Token Interceptor and the Token Session Interceptor to accept a token the application never issued, so a cross-site request could defeat the protection these interceptors give against cross-site request forgery. Applications that do not use the Execute and Wait Interceptor, or that do not rely on the Token Interceptor or the Token Session Interceptor, are not affected.<br><br>This issue affects Apache Struts: from 2.1.2 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-082
+
+
+### Credits
+* Adam Korczynski of Ada Logics, for Anthropic (finder)
+
+
+## Validation message evaluated as an expression in the Bean Validation plugin ## { #CVE-2026-133637 }
+
+CVE-2026-133637 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133637) [\[CVE json\]](./CVE-2026-133637.cve.json) [\[OSV json\]](./CVE-2026-133637.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:14:38.644Z_
+
+### Affected
+
+* Apache Struts from 2.5.0 through 2.5.33
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Improper neutralization of special elements used in an expression language statement ('Expression Language Injection') vulnerability in Apache Struts. If the application uses the Bean Validation plugin, a validation message that places the submitted value into its text could be evaluated as an expression rather than shown as text, which may lead to remote code execution. This can happen with validation constraints whose standard message already includes the value being validated. Struts 7 is affected only when the OGNL allowlist is disabled; it is enabled by default. Applications that do not use the Bean Validation plugin are not affected.<br><br>This issue affects Apache Struts: from 2.5.0 through 2.5.33, from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-081
+
+
+### Credits
+* Adam Korczynski of Ada Logics, for Anthropic (finder)
+
+
+## Fetch Metadata Interceptor accepts cross-site requests its resource isolation policy rejects ## { #CVE-2026-133636 }
+
+CVE-2026-133636 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133636) [\[CVE json\]](./CVE-2026-133636.cve.json) [\[OSV json\]](./CVE-2026-133636.osv.json)
+
+
+
+_Last updated: 2026-11-30T11:14:27.722Z_
+
+### Affected
+
+* Apache Struts from 6.0.0 through 6.12.0
+* Apache Struts from 7.0.0 through 7.4.0
+
+
+### Description
+
+Origin validation error vulnerability in Apache Struts. The Fetch Metadata Interceptor, which is part of the default interceptor stack, did not enforce its documented resource isolation policy: some cross-site requests that the policy rejects were accepted and reached the action. An application relying on the interceptor as a defence against cross-site request forgery and cross-origin information leaks did not receive that protection. Applications that protect their state-changing actions independently of Fetch Metadata, and that do not serve sensitive data in responses that another site could load, are not affected in practice. Releases before 6.0.0 do not include the interceptor and are not affected.<br><br>This issue affects Apache Struts: from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.<br><br>Users are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.
+
+### References
+* https://cwiki.apache.org/confluence/display/WW/S2-080
+
+
+### Credits
+* Bryan Liang (finder)
+
+
 ## Shared message formatter exposes date and time values across concurrent requests ## { #CVE-2026-104714 }
 
 CVE-2026-104714 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-104714) [\[CVE json\]](./CVE-2026-104714.cve.json) [\[OSV json\]](./CVE-2026-104714.osv.json)

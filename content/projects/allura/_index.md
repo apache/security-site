@@ -18,6 +18,27 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## XSS in ticket tracker ## { #CVE-2026-135660 }
+
+CVE-2026-135660 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135660) [\[CVE json\]](./CVE-2026-135660.cve.json) [\[OSV json\]](./CVE-2026-135660.osv.json)
+
+
+
+_Last updated: 2026-11-24T11:31:08.605Z_
+
+### Affected
+
+* Apache Allura before 1.23.0
+
+
+### Description
+
+<p>Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Apache Allura's ticket tracking tool.</p><p>This issue affects Apache Allura: before 1.23.0.</p><p>Users are recommended to upgrade to version 1.23.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/4v50l6k8blgox9w56b9vs11cso7odwh6
+
+
 ## OAuth1 rebinding ## { #CVE-2026-118196 }
 
 CVE-2026-118196 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-118196) [\[CVE json\]](./CVE-2026-118196.cve.json) [\[OSV json\]](./CVE-2026-118196.osv.json)

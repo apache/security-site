@@ -706,7 +706,7 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=Iggy%20%28Incubating%29)
   - Advisories (experimental):\
-    none so far
+    [security.apache.org](/projects/iggy/)
   - Security model:
     - [Apache Iggy (Incubating) security model](https://github.com/apache/iggy/blob/master/SECURITY.md)
 - <img class="project-logo" src="https://www.apache.org/logos/res/ignite/default.png" alt="" loading="lazy"> **Apache Ignite**
@@ -724,13 +724,6 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
     [security.apache.org](/projects/impala/)
   - Security model:
     - [Apache Impala security model](https://github.com/apache/impala/security/policy)
-- <img class="project-logo" src="https://www.apache.org/logos/res/inlong/default.png" alt="" loading="lazy"> **Apache InLong**
-  - **Security contact:**\
-    [security@apache.org](mailto:security@apache.org?subject=InLong)
-  - Advisories (experimental):\
-    [security.apache.org](/projects/inlong/)
-  - Security model:
-    - [Apache InLong security model](https://inlong.apache.org/docs/next/security/)
 - <img class="project-logo" src="https://www.apache.org/logos/res/iotdb/default.png" alt="" loading="lazy"> **Apache IoTDB**
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=IoTDB)
@@ -827,7 +820,7 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=Kudu)
   - Advisories (experimental):\
-    none so far
+    [security.apache.org](/projects/kudu/)
   - Security model:
     - [Apache Kudu security model](https://github.com/apache/kudu/blob/master/THREAT_MODEL.md)
 - <img class="project-logo" src="https://www.apache.org/logos/res/kvrocks/default.png" alt="" loading="lazy"> **Apache Kvrocks**
@@ -936,7 +929,7 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=mod_perl)
   - Advisories (experimental):\
-    none so far
+    [security.apache.org](/projects/perl/)
 - <img class="project-logo" src="https://www.apache.org/logos/res/myfaces/default.png" alt="" loading="lazy"> **Apache MyFaces**
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=MyFaces)
@@ -1470,7 +1463,7 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=Texera%20%28Incubating%29)
   - Advisories (experimental):\
-    none so far
+    [security.apache.org](/projects/texera/)
   - Security model:
     - [Apache Texera (Incubating) security model](https://github.com/apache/texera/blob/main/SECURITY.md)
 - <img class="project-logo" src="https://www.apache.org/logos/res/tez/default.png" alt="" loading="lazy"> **Apache Tez**
@@ -1496,7 +1489,7 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=TinkerPop)
   - Advisories (experimental):\
-    none so far
+    [security.apache.org](/projects/tinkerpop/)
   - Security model:
     - [Apache TinkerPop security model](https://github.com/apache/tinkerpop/blob/master/THREAT_MODEL.md)
 - <img class="project-logo" src="https://www.apache.org/logos/res/tomcat/default.png" alt="" loading="lazy"> **Apache Tomcat**

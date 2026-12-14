@@ -18,6 +18,31 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## PropertyService.Query accepts a client-controlled limit without an upper bound. ## { #CVE-2026-86470 }
+
+CVE-2026-86470 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-86470) [\[CVE json\]](./CVE-2026-86470.cve.json) [\[OSV json\]](./CVE-2026-86470.osv.json)
+
+
+
+_Last updated: 2026-11-26T12:40:58.610Z_
+
+### Affected
+
+* Apache SkyWalking BanyanDB from 0.11.0 before 0.11.1
+
+
+### Description
+
+<p>Allocation of resources without limits or throttling vulnerability in Apache SkyWalking BanyanDB.</p><p>Uncontrolled resource consumption in Apache SkyWalking BanyanDB's query API allows a remote unauthenticated attacker to cause the server to exhaust memory and terminate. A query request can specify an arbitrarily large result limit and offset, which the server uses to pre-allocate result buffers without an upper bound; a single request may force an allocation of tens of gigabytes and cause the process to be killed</p><p>This issue affects Apache SkyWalking BanyanDB: from 0.11.0 before 0.11.1.</p><p>Users are recommended to upgrade to version 0.11.1, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread/q49v0tcrx0rpnvxxbk6w7c69yd87sh39
+
+
+### Credits
+* Bibek Jyoti Charah (reporter)
+
+
 ## Canopy does not enforce readonly-role restrictions on the /monitoring/* proxy ## { #CVE-2026-85499 }
 
 CVE-2026-85499 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-85499) [\[CVE json\]](./CVE-2026-85499.cve.json) [\[OSV json\]](./CVE-2026-85499.osv.json)

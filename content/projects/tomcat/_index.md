@@ -18,6 +18,269 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Cluster TLS-PSK configured to use TLS 1.3 does not validate peer ## { #CVE-2026-133325 }
+
+CVE-2026-133325 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133325) [\[CVE json\]](./CVE-2026-133325.cve.json) [\[OSV json\]](./CVE-2026-133325.osv.json)
+
+
+
+_Last updated: 2026-11-20T19:13:32.187Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.28 through 11.0.29
+* Apache Tomcat at 10.1.62
+* Apache Tomcat at 9.0.124
+
+
+### Description
+
+<p>Key exchange without entity authentication vulnerability in Apache Tomcat allowed an unauthenticated node to join a cluster when the cluster was secured with TLS 1.3 and TLS-PSK.</p><p>This issue affects Apache Tomcat: 11.0.28-11.0.29, 10.1.62, 9.0.124.</p><p>Users are recommended to switch to TLS 1.2 and TLS-PSK or upgrade to version 11.0.30, 10.1.63 or 9.0.125 (when released), which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/b53dmjwf81667pw1r27zxx8s6hw71bdn
+
+
+### Credits
+* Mike Read (GitHub: Michael-JRead) (finder)
+
+
+## ExpiresFilter removes existing Cache-Control: private header ## { #CVE-2026-121649 }
+
+CVE-2026-121649 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-121649) [\[CVE json\]](./CVE-2026-121649.cve.json) [\[OSV json\]](./CVE-2026-121649.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:39:39.649Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.0.M1 through 9.0.123
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.1 through 7.0.109
+
+
+### Description
+
+<p>Use of cache containing sensitive information vulnerability in Apache Tomcat's ExpiresFilter caused by the filter removing cache-control header fields set by the authentication layer.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.0.M1 through 9.0.123.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:&nbsp;</span>from 8.5.0 through 8.5.100, from 7.0.1 through 7.0.109.&nbsp;<span>Older unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124, which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/dtgwcln115k2tdjj2kxctlwq3584qgj8
+
+
+### Credits
+* Charlie Eriksen @ Aikido Security (finder)
+
+
+## CGIServlet drops chunked POST body and can hang worker thread ## { #CVE-2026-118436 }
+
+CVE-2026-118436 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-118436) [\[CVE json\]](./CVE-2026-118436.cve.json) [\[OSV json\]](./CVE-2026-118436.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:37:14.667Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.0.M1 through 9.0.123
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.0 through 7.0.109
+
+
+### Description
+
+<p>Allocation of resources without limits or throttling vulnerability in Apache Tomcat in the CGI Servlet when handling POST bodies can result in a DoS for some inputs.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.0.M1 through 9.0.123.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span><span>&nbsp;</span>from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109.&nbsp;<span>Other unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124, which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/0jkz4td743358k468vrgp3vwl028rmdc
+
+
+## Memory leak on HTTP upgrade leads to DoS ## { #CVE-2026-118233 }
+
+CVE-2026-118233 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-118233) [\[CVE json\]](./CVE-2026-118233.cve.json)
+
+_Last updated: 2026-11-19T21:36:32.944Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.41 through 9.0.123
+* Apache Tomcat from 8.5.61 through 8.5.100
+* Apache Tomcat before 8.5.61 unaffected
+
+
+### Description
+
+<p>Allocation of resources without limits or throttling vulnerability in Apache Tomcat during HTTP upgrade in some circumstances lead to possible DoS.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.41 through 9.0.123.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span><span>&nbsp;</span>from 8.5.61 through 8.5.100.&nbsp;<span>Other unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124, which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/3olz7x0b179fph4t4zdvslo1p5brghq3
+
+
+## RewriteValve [F]/[G]/[R] rule matches do not stop processing ## { #CVE-2026-118028 }
+
+CVE-2026-118028 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-118028) [\[CVE json\]](./CVE-2026-118028.cve.json)
+
+_Last updated: 2026-11-19T21:29:50.536Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M18 through 11.0.27
+* Apache Tomcat from 10.1.20 through 10.1.61
+* Apache Tomcat from 9.0.87 through 9.0.123
+* Apache Tomcat at 8.5.100
+* Apache Tomcat before 8.5.100 unaffected
+
+
+### Description
+
+<p>Execution After Redirect (EAR) vulnerability in Apache Tomcat in RedirectValve affecting flags [F], [G] and [R].</p><p>This issue affects Apache Tomcat: from 11.0.0-M18 through 11.0.27, from 10.1.20 through 10.1.61, from 9.0.87 through 9.0.123.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span>&nbsp;8.5.100.&nbsp;<span>Other unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62, 9.0.124, which fixes the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/jkny14sj62px2hswp7fjk1s5889m5d5r
+
+
+### Credits
+* Yuval Saggie and Mor Weinberger (powered by Echo Frontier) (finder)
+
+
+## Fix for CVE-2026-25854 was incomplete ## { #CVE-2026-117517 }
+
+CVE-2026-117517 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-117517) [\[CVE json\]](./CVE-2026-117517.cve.json) [\[OSV json\]](./CVE-2026-117517.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:28:53.736Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.19 through 11.0.27
+* Apache Tomcat from 10.1.53 through 10.1.61
+* Apache Tomcat from 9.0.116 through 9.0.123
+
+
+### Description
+
+<p>The fix for CVE-2026-25854 was incomplete.</p><p>This issue affects Apache Tomcat: from 11.0.19 through 11.0.27, from 10.1.53 through 10.1.61, from 9.0.116 through 9.0.123.</p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124, which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/jshmkv50msc5lgwwqzt2b98w3t2n2v7w
+
+
+### Credits
+* Yanbing Chen at Zhejiang Sci-Tech University (cyb@zstu.edu.cn) (finder)
+
+
+## HTTP/2 checks frame type before size leads to DoS ## { #CVE-2026-116830 }
+
+CVE-2026-116830 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116830) [\[CVE json\]](./CVE-2026-116830.cve.json) [\[OSV json\]](./CVE-2026-116830.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:27:37.933Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.20 through 9.0.123
+
+
+### Description
+
+<p>Missing release of resource after effective lifetime vulnerability in Apache Tomcat's HTTP/2 initial connection handling leads to DoS.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.20 through 9.0.123.</p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124, which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/dsnks241sjb4fl3v3kl86fg24m1yspk6
+
+
+## Memory leak with OWB integration leads to DoS ## { #CVE-2026-116600 }
+
+CVE-2026-116600 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116600) [\[CVE json\]](./CVE-2026-116600.cve.json) [\[OSV json\]](./CVE-2026-116600.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:26:25.576Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.22 through 9.0.123
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.43 through 7.0.109
+
+
+### Description
+
+<p>Missing release of memory after effective lifetime vulnerability in Apache Tomcat via WebSocket.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.22 through 9.0.123</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span><span>&nbsp;</span>from 8.5.0 through 8.5.100, from 7.0.43 through 7.0.109<span>.&nbsp;</span><span>Other unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.0.62 or 9.0.124, which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/3rmv2290wywfhosv5okqmbqc2m1nxjtl
+
+
+## Jakarta Authentication secureResponse AuthException sends unprotected HTTP 200 response ## { #CVE-2026-116561 }
+
+CVE-2026-116561 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-116561) [\[CVE json\]](./CVE-2026-116561.cve.json) [\[OSV json\]](./CVE-2026-116561.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:25:25.711Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.0.M1 through 9.0.123
+* Apache Tomcat from 8.5.0 through 8.5.100
+
+
+### Description
+
+<p>Improper cleanup on thrown exception vulnerability in Apache Tomcat meant that an HTTP 200 response was sent rather than an HTTP 500 response after a AuthException was thrown during Jakarta Authentication secureResponse().</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.0.M1 through 9.0.123.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span><span>&nbsp;</span>from 8.5.0 through 8.5.100.&nbsp;<span>Other unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.0.62 or 9.0.124, which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/9y0d1yx9k8ghhp6j74glfwytttf9ck2t
+
+
+### Credits
+* Moritz Theile (finder)
+
+
+## Incorrect security-role-ref with RequestDispatcher.forward() ## { #CVE-2026-106012 }
+
+CVE-2026-106012 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-106012) [\[CVE json\]](./CVE-2026-106012.cve.json) [\[OSV json\]](./CVE-2026-106012.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:24:16.639Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.0.M1 through 9.0.123
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.0 through 7.0.109
+
+
+### Description
+
+<p>Incorrect Authorization vulnerability in Apache Tomcat could occur during a request dispatch if the request depended on a security-role-ref provided by the dispatch target.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.0.M1 through 9.0.123.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span><span>&nbsp;</span>from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109.&nbsp;<span>Other unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124, which fixes the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/psblmhrl81jkcphf65pp3v5m1lpnyld6
+
+
+### Credits
+* Moritz Theile (finder)
+
+
 ## AJP response mix-up ## { #CVE-2026-103119 }
 
 CVE-2026-103119 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-103119) [\[CVE json\]](./CVE-2026-103119.cve.json) [\[OSV json\]](./CVE-2026-103119.osv.json)
@@ -93,6 +356,35 @@ _Last updated: 2026-10-21T06:31:51.744Z_
 
 ### Credits
 * Sai Sreewathsa Kovalluri, Shon Babu, and Kannan K of Innspark Solutions Private Limited (finder)
+
+
+## Multiple vulnerabilities in EncryptInterceptor ## { #CVE-2026-95517 }
+
+CVE-2026-95517 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-95517) [\[CVE json\]](./CVE-2026-95517.cve.json) [\[OSV json\]](./CVE-2026-95517.osv.json)
+
+
+
+_Last updated: 2026-11-19T21:23:20.683Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.27
+* Apache Tomcat from 10.1.0-M1 through 10.1.61
+* Apache Tomcat from 9.0.13 through 9.0.123
+* Apache Tomcat from 8.5.38 through 8.5.100
+* Apache Tomcat from 7.0.100 through 7.0.109
+
+
+### Description
+
+<p>Reliance on obfuscation or encryption of Security-Relevant inputs without integrity checking, Improper validation of integrity check value, Cleartext transmission of sensitive information vulnerability in the EncryptInterceptor of Apache Tomcat.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.13 through 9.0.123.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span><span>&nbsp;</span>from 8.5.38 through 8.5.100, from 7.0.100 through 7.0.109.&nbsp;<span>Other unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124 and switch to TLS-PSK to encrypt cluster communication, which fixes the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/xfm33r26trsr90v71wr9hcpv0gvt6l9m
+
+
+### Credits
+* Han Sang-Kyung (GitHub: HAN-BAMBO) (finder)
 
 
 ## Possible TLS 1.3 connection failures ## { #CVE-2026-93446 }

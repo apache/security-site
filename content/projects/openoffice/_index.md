@@ -18,6 +18,59 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Local file disclosure via SVG and HTML file:// references ## { #CVE-2026-90640 }
+
+CVE-2026-90640 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-90640) [\[CVE json\]](./CVE-2026-90640.cve.json) [\[OSV json\]](./CVE-2026-90640.osv.json)
+
+
+
+_Last updated: 2026-12-01T20:57:34.927Z_
+
+### Affected
+
+* Apache OpenOffice through 4.1.16
+
+
+### Description
+
+The SVG import filter in Apache OpenOffice versions through 4.1.16 allows a crafted document to read any local file without prompt, and include its contents when the document is saved or exported as PDF.<br>Users are recommended to upgrade to version 4.1.17, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread/jrqjmb9y9w4c36ns3m8xh98cs5o7zoxn
+* https://www.openoffice.org/security/cves/CVE-2026-90640.html
+
+
+### Credits
+* Kai Martin (KG3N Dynamics) (finder)
+
+
+## Out-of-bounds write in CFF - OpenType decoding ## { #CVE-2026-90638 }
+
+CVE-2026-90638 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-90638) [\[CVE json\]](./CVE-2026-90638.cve.json) [\[OSV json\]](./CVE-2026-90638.osv.json)
+
+
+
+_Last updated: 2026-11-30T19:48:10.105Z_
+
+### Affected
+
+* Apache OpenOffice through 4.1.16
+
+
+### Description
+
+<div>An uncontrolled memory access in the PDF export code of Apache OpenOffice versions through 4.1.16 allows a crafted CFF font to cause an out-of-bounds write, causing program crash or memory corruption.</div>Users are recommended to upgrade to version 4.1.17, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/qdxy5d4zbs402sbkfzpkyj2ng51q7tj3
+* https://www.openoffice.org/security/cves/CVE-2026-90638.html
+
+
+### Credits
+* Kai Martin (KG3N Dynamics) (finder)
+* Noam Hamnich from EXPONE (finder)
+
+
 ## Out-of-bounds write when importing encrypted PDF files ## { #CVE-2026-90634 }
 
 CVE-2026-90634 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-90634) [\[CVE json\]](./CVE-2026-90634.cve.json) [\[OSV json\]](./CVE-2026-90634.osv.json)
@@ -199,6 +252,32 @@ An uncontrolled memory access in the PDF import code of Apache OpenOffice versio
 
 ### Credits
 * Anthropic and Ada Logics (finder)
+
+
+## HyperSQL Arbitrary File Creation Vulnerability ## { #CVE-2026-90625 }
+
+CVE-2026-90625 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-90625) [\[CVE json\]](./CVE-2026-90625.cve.json) [\[OSV json\]](./CVE-2026-90625.osv.json)
+
+
+
+_Last updated: 2026-11-30T19:48:46.153Z_
+
+### Affected
+
+* Apache OpenOffice through 4.1.16
+
+
+### Description
+
+A missing control over program settings in the HSQLDB module of Apache OpenOffice versions through 4.1.16 allows a crafted database file to create arbitrary files with arbitrary contents.<br>Users are recommended to upgrade to version 4.1.17, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/99kjogblwjjfxns6vnzrnkrgx2lokjoj
+* https://www.openoffice.org/security/cves/CVE-2026-90625.html
+
+
+### Credits
+* truff working with TrendAI Zero Day Initiative (finder)
 
 
 ## PDF File Parsing Heap based Buffer-Overflow-Remote Code Execution Vulnerability ## { #CVE-2026-90624 }

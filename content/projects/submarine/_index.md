@@ -13,6 +13,31 @@ Do you want to disclose a potential security issue for Apache Submarine? Send yo
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## API authentication can be bypassed ## { #CVE-2026-129817 }
+
+CVE-2026-129817 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129817) [\[CVE json\]](./CVE-2026-129817.cve.json) [\[OSV json\]](./CVE-2026-129817.osv.json)
+
+
+
+_Last updated: 2026-11-27T14:46:57.084Z_
+
+### Affected
+
+* Apache Submarine before *
+
+
+### Description
+
+<p>** UNSUPPORTED WHEN ASSIGNED ** Improper Authentication vulnerability in Apache Submarine.</p><p>This issue affects Apache Submarine: all versions. Authorization rules on the API can be bypassed.</p><p>As this project is retired, we do not plan to release a version that fixes this issue. Users are recommended to find an alternative or restrict access to the instance to trusted users.</p><p>NOTE: This vulnerability only affects products that are no longer supported by the maintainer.</p>
+
+### References
+* https://lists.apache.org/thread.html/y4n0wx1lt849s9nrq6ylc4vf5hn38dgq
+
+
+### Credits
+* Gjoko Krstic (finder)
+
+
 ## authorization bypass ## { #CVE-2024-36265 }
 
 CVE-2024-36265 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2024-36265) [\[CVE json\]](./CVE-2024-36265.cve.json) [\[OSV json\]](./CVE-2024-36265.osv.json)

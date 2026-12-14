@@ -18,6 +18,35 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## CVE-2026-39304: Correction to affected versions ## { #CVE-2026-144427 }
+
+CVE-2026-144427 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-144427) [\[CVE json\]](./CVE-2026-144427.cve.json) [\[OSV json\]](./CVE-2026-144427.osv.json)
+
+
+
+_Last updated: 2026-12-04T21:12:34.724Z_
+
+### Affected
+
+* Apache ActiveMQ Client before 5.19.5
+* Apache ActiveMQ Client from 6.0.0 before 6.2.4
+* Apache ActiveMQ Broker before 5.19.5
+* Apache ActiveMQ Broker from 6.0.0 before 6.2.4
+* Apache ActiveMQ All before 5.19.5
+* Apache ActiveMQ All from 6.0.0 before 6.2.4
+* Apache ActiveMQ before 5.19.5
+* Apache ActiveMQ from 6.0.0 before 6.2.4
+
+
+### Description
+
+<p><span><b>Note:</b> CVE-2026-144427 corrects the affected versions in the original advisory </span><span>for CVE-2026-39304. That advisory incorrectly listed the affected Apache </span><span>ActiveMQ Classic 5.x versions as "before 5.19.4". Version 5.19.4 is </span><span>affected. The fix was released in 5.19.5, so the correct range is </span><span>"before 5.19.5". The affected 6.x range is unchanged.</span></p><p>Description from CVE-2026-39304&nbsp; (with updated version info):</p><p>Denial of Service via Out of Memory vulnerability in Apache ActiveMQ Client, Apache ActiveMQ Broker, Apache ActiveMQ.</p><p>ActiveMQ NIO SSL transports do not correctly handle TLSv1.3 handshake KeyUpdates triggered by clients. This makes it possible for a client to rapidly trigger updates which causes the broker to exhaust all its memory in the SSL engine leading to DoS.<br><br>Note: TLS versions before TLSv1.3 (such as TLSv1.2) are broken but are not vulnerable to OOM. Previous TLS versions require a full handshake renegotiation which causes a connection to hang but not OOM. This is fixed as well.<br></p><p>This issue affects Apache ActiveMQ Client: before 5.19.5, from 6.0.0 before 6.2.4; Apache ActiveMQ Broker: before 5.19.5, from 6.0.0 before 6.2.4; Apache ActiveMQ All: before 5.19.5, from 6.0.0 before 6.2.4; Apache ActiveMQ: before 5.19.5, from 6.0.0 before 6.2.4.</p><p>Users are recommended to upgrade to version 6.2.4 or 5.19.5, which fixes the issue.</p>
+
+### References
+* https://activemq.apache.org/security-advisories.data/CVE-2026-39304-announcement.txt
+* https://lists.apache.org/thread.html/17cwyoc2tp2p3zhykn4j4msnf0okvwmk
+
+
 ## ActiveMQ retains write access after live ACL revocation ## { #CVE-2026-111822 }
 
 CVE-2026-111822 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111822) [\[CVE json\]](./CVE-2026-111822.cve.json) [\[OSV json\]](./CVE-2026-111822.osv.json)
@@ -44,6 +73,30 @@ _Last updated: 2026-11-04T10:12:06.986Z_
 
 ### Credits
 * hataehoon (finder)
+
+
+## Oversized client identifier strings poison the KahaDB journal ## { #CVE-2026-111821 }
+
+CVE-2026-111821 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111821) [\[CVE json\]](./CVE-2026-111821.cve.json) [\[OSV json\]](./CVE-2026-111821.osv.json)
+
+
+
+_Last updated: 2026-11-17T14:12:53.119Z_
+
+### Affected
+
+* Apache ActiveMQ from 6.0.0 before 6.3.3
+* Apache ActiveMQ before 5.19.12
+* Apache ActiveMQ KahaDB from 6.0.0 before 6.3.3
+* Apache ActiveMQ KahaDB before 5.19.12
+
+
+### Description
+
+<p>Improper input validation vulnerability in Apache ActiveMQ, Apache ActiveMQ KahaDB.</p><p>A user can create a durable subscription with a clientId and subscription name that have a combined length &gt; 65,535 (while separately being shorter) on a broker using KahaDB which can cause the broker to shutdown and be unrecoverable.&nbsp;</p><p>This issue affects Apache ActiveMQ: from 6.0.0 before 6.3.3, before 5.19.12; Apache ActiveMQ KahaDB: from 6.0.0 before 6.3.3, before 5.19.12.</p><p>Users are recommended to upgrade to version 6.4.0, 6.3.3 or 5.19.12, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread/p8gxq66lmztkrls74wkz3xh9chqd0pwl
 
 
 ## Repeated rejected temporary destination consumer requests can lead to broker OOM ## { #CVE-2026-108949 }
@@ -825,7 +878,7 @@ CVE-2026-39304 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-39304) [\[CVE jso
 
 
 
-_Last updated: 2026-04-10T10:54:02.870Z_
+_Last updated: 2026-12-03T20:16:49.553Z_
 
 ### Affected
 

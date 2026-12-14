@@ -18,6 +18,185 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## SERVICE bypasses localhost-only administration controls ## { #CVE-2026-124324 }
+
+CVE-2026-124324 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-124324) [\[CVE json\]](./CVE-2026-124324.cve.json) [\[OSV json\]](./CVE-2026-124324.osv.json)
+
+
+
+_Last updated: 2026-11-24T18:47:50.208Z_
+
+### Affected
+
+* Apache Jena Fuseki through 6.2.0
+
+
+### Description
+
+<p>A vulnerability in Apache Jena Fuseki allows&nbsp;SERVICE operations to bypass restrictions on administration operations.</p><p>This issue affects Apache Jena Fuseki: from through 6.2.0.</p><p>Users are recommended to upgrade to version 6.3.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/810oqbb4t6kp9kngjdld9p5vn469c1lk
+
+
+### Credits
+* Abhishek Kushwaha (reporter)
+
+
+## Excess memory allocation from malicious Thrift data ## { #CVE-2026-120502 }
+
+CVE-2026-120502 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-120502) [\[CVE json\]](./CVE-2026-120502.cve.json) [\[OSV json\]](./CVE-2026-120502.osv.json)
+
+
+
+_Last updated: 2026-11-24T18:47:24.793Z_
+
+### Affected
+
+* Apache Jena through 6.2.0
+
+
+### Description
+
+<p>A vulnerability in Apache Jena can cause excess memory allocation from malicious Thrift data.</p><p>This issue affects Apache Jena: through 6.2.0.</p><p>Users are recommended to upgrade to version 6.3.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/fh6dpwv57lcct55bjs6yovhj5jrbwksj
+
+
+### Credits
+* Noriaki Iwasaki (finder)
+
+
+## Improper input validation in SPARQL expressions can lead to excessive CPU/memory usage ## { #CVE-2026-103333 }
+
+CVE-2026-103333 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-103333) [\[CVE json\]](./CVE-2026-103333.cve.json) [\[OSV json\]](./CVE-2026-103333.osv.json)
+
+
+
+_Last updated: 2026-11-24T11:20:09.490Z_
+
+### Affected
+
+* Apache Jena through 6.2.0
+
+
+### Description
+
+Improper input validation in some SPARQL functions available in Apache Jena ARQ allows users to submit SPARQL queries that cause excessive CPU and/or memory usage. &nbsp;This may be the result of intentionally malicious inputs in the query itself, or an expression applied over data that has been insufficiently validated/sanitised<br><br><div>Users are recommended to upgrade to version 6.3.0, which fixes this issue.</div>
+
+### References
+* https://lists.apache.org/thread.html/s239jhd4dbcfsw38ymv4603m2lycpl3g
+
+
+### Credits
+* The ASF (reporter)
+
+
+## SPARQL Property Path optimisation can lead to excessive memory consumption. ## { #CVE-2026-97893 }
+
+CVE-2026-97893 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-97893) [\[CVE json\]](./CVE-2026-97893.cve.json) [\[OSV json\]](./CVE-2026-97893.osv.json)
+
+
+
+_Last updated: 2026-11-24T11:04:56.973Z_
+
+### Affected
+
+* Apache Jena through 6.2.0
+
+
+### Description
+
+A Denial of Service (DoS) vulnerability exists in the ARQ SPARQL Query Optimiser in Apache Jena ARQ prior to version 6.3.0 that allows a SPARQL query to use that cause excessive memory usage.<div><div><br>Users are recommended to upgrade to version 6.3.0, which fixes this issue.</div></div><div><br></div><div>Users who are unable to upgrade immediately, especially those who operate a public facing SPARQL service/application backed by Apache Jena are recommended to configure the ARQ symbol&nbsp;<span>arq:optPathFlatten=false in their SPARQL execution context which disables the problematic optimisation.</span></div>
+
+### References
+* https://lists.apache.org/thread.html/5274tjc3dmntrcw88997lknlklmqopw8
+
+
+### Credits
+* The ASF (reporter)
+
+
+## Web requests using SPARQL Update can escape file restrictions for graph data ## { #CVE-2026-86156 }
+
+CVE-2026-86156 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-86156) [\[CVE json\]](./CVE-2026-86156.cve.json) [\[OSV json\]](./CVE-2026-86156.osv.json)
+
+
+
+_Last updated: 2026-11-24T18:46:38.738Z_
+
+### Affected
+
+* Apache Jena Fuseki through 6.2.0
+
+
+### Description
+
+<p>Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') can allow  SPARQL Update to access data from local server.</p><p><span>This issue affects Apache Jena Fuseki through 6.2.0.</span></p><p>Users are recommended to upgrade to version 6.3.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/d7ghmpo9whqh1lh8jztrzyxodjr3g7tm
+
+
+### Credits
+* Kyle /EY of China (finder)
+* MopMonk-AI (finder)
+* Frédéric Pidancier (GAEL Systems) (finder)
+* Huy Bùi (finder)
+
+
+## SHACL validation can cause SSRF in SHACL SPARQL targets ## { #CVE-2026-86155 }
+
+CVE-2026-86155 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-86155) [\[CVE json\]](./CVE-2026-86155.cve.json) [\[OSV json\]](./CVE-2026-86155.osv.json)
+
+
+
+_Last updated: 2026-11-24T18:45:20.177Z_
+
+### Affected
+
+* Apache Jena Fuseki through 6.2.0
+
+
+### Description
+
+<p>A vulnerability in Apache Jena Fuseki in the SHACL validation functionality cause server side request forgery (SSRF).</p><p>This issue affects Apache Jena Fuseki: through 6.2.0.</p><p>Users are recommended to upgrade to version 6.3.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/c26p602yxs8g5p6936o03ct7fwqvd90c
+
+
+### Credits
+* MopMonk-AI (finder)
+* Immanuel Tikhonov (finder)
+
+
+## Nested structures can lead to stack overflow in Turtle language syntax parsers ## { #CVE-2026-86154 }
+
+CVE-2026-86154 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-86154) [\[CVE json\]](./CVE-2026-86154.cve.json) [\[OSV json\]](./CVE-2026-86154.osv.json)
+
+
+
+_Last updated: 2026-11-24T18:44:45.951Z_
+
+### Affected
+
+* Apache Jena through 6.2.0
+
+
+### Description
+
+<p>A vulnerability in Apache Jena allows arbitrary stack usage when parsing RDF Turtle-family languages.</p><p>This issue affects Apache Jena: through 6.2.0.</p><p>Users are recommended to upgrade to version 6.3.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/60mhht6ox7wh9oxlyj53zx3g94mn09pk
+
+
+### Credits
+* n0milk (finder)
+
+
 ## Web requests using SPARQL Update can escape file restrictions ## { #CVE-2026-61372 }
 
 CVE-2026-61372 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-61372) [\[CVE json\]](./CVE-2026-61372.cve.json) [\[OSV json\]](./CVE-2026-61372.osv.json)

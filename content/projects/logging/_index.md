@@ -18,6 +18,97 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## AdoNetAppender loses an event whose text the database cannot store ## { #CVE-2026-129512 }
+
+CVE-2026-129512 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129512) [\[CVE json\]](./CVE-2026-129512.cve.json) [\[OSV json\]](./CVE-2026-129512.osv.json)
+
+
+
+_Last updated: 2026-11-17T22:14:57.108Z_
+
+### Affected
+
+* Apache log4net from 1.2.9 before 3.6.0
+* Apache log4net from 02e1e115435888485f2e28b414d267e39e799e07 before a996aa8d569c709ddf0a5b1011a4f06bac9ce21d
+
+
+### Description
+
+Improper Neutralization of Null Byte or NUL Character vulnerability in the AdoNetAppender of Apache log4net.<br><br>Text parameters were bound unchanged, so a NUL character or an unpaired UTF-16 surrogate reached the database as it was. A database that refuses such a value, such as PostgreSQL, rejected the insert and the event was lost; only the first such loss per appender was reported. A party whose data reaches a log message could suppress that event.<br><br>This issue affects Apache log4net: from 1.2.9 before 3.6.0.<br><br>Users are recommended to upgrade to version 3.6.0, which fixes the issue.
+
+### References
+* https://github.com/apache/logging-log4net/pull/355
+* https://github.com/apache/logging-log4net/commit/a996aa8d569c709ddf0a5b1011a4f06bac9ce21d
+* https://lists.apache.org/thread.html/jgrh2z1l8tyk33ds6jp5ck18f7wckbch
+
+
+### Credits
+* The Apache Software Foundation (finder)
+* Anthropic OSS Scanner (tool)
+* Jan Friedrich (remediation developer)
+
+
+## Best-fit encoding in FileAppender lets fullwidth text forge XML log events ## { #CVE-2026-129511 }
+
+CVE-2026-129511 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129511) [\[CVE json\]](./CVE-2026-129511.cve.json) [\[OSV json\]](./CVE-2026-129511.osv.json)
+
+
+
+_Last updated: 2026-11-17T22:14:21.352Z_
+
+### Affected
+
+* Apache log4net from 1.2.9 before 3.6.0
+* Apache log4net from 3.4.0 before 3.6.0
+* Apache log4net from 02e1e115435888485f2e28b414d267e39e799e07 before 735db80ab163ef08c54d2cc4d3d576b22b77f4bc
+
+
+### Description
+
+Improper Output Neutralization for Logs vulnerability in the FileAppender, RollingFileAppender, UdpAppender and SmtpAppender of Apache log4net.<br><br>Characters the configured encoding could not represent were converted by that encoding's best-fit fallback, which turns fullwidth characters such as U+FF1C, U+FF1E and U+FF02 into &lt;, &gt; and ". The conversion happened after XmlLayout or XmlLayoutSchemaLog4J had escaped the text, so a party whose data reaches a log message could forge complete log events in an XML log, for example a fake audit entry. On .NET Framework this needs no configuration where the ANSI code page is single-byte, since that is the default encoding; on .NET it needs a configured single-byte encoding such as ISO-8859-1. This is the best-fit conversion described by the WorstFit research.<br><br>This issue affects Apache log4net: from 1.2.9 before 3.6.0.<br><br>Users are recommended to upgrade to version 3.6.0, which fixes the issue.
+
+### References
+* https://github.com/apache/logging-log4net/pull/355
+* https://github.com/apache/logging-log4net/commit/735db80ab163ef08c54d2cc4d3d576b22b77f4bc
+* https://lists.apache.org/thread.html/v2oljwjcboxk0tvyy5v86o2fjlslx1zt
+
+
+### Credits
+* The Apache Software Foundation (finder)
+* Anthropic OSS Scanner (tool)
+* Jan Friedrich (remediation developer)
+
+
+## Culture-sensitive CDATA end search in XmlLayout hides later log events ## { #CVE-2026-129510 }
+
+CVE-2026-129510 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129510) [\[CVE json\]](./CVE-2026-129510.cve.json) [\[OSV json\]](./CVE-2026-129510.osv.json)
+
+
+
+_Last updated: 2026-11-17T22:13:43.204Z_
+
+### Affected
+
+* Apache log4net from 1.2.9 before 3.6.0
+* Apache log4net from 02e1e115435888485f2e28b414d267e39e799e07 before 80d955e8c8f1e9f094c2b3d1c142147ee8b8b805
+
+
+### Description
+
+Improper Output Neutralization for Logs vulnerability in the XmlLayout and XmlLayoutSchemaLog4J of Apache log4net.<br><br>Both layouts split a message holding the CDATA end marker into several CDATA sections, but searched for the marker with a culture-sensitive comparison. Ignorable characters or a combining mark around the marker made the search miss it, so the CDATA section stayed open. From 3.3.1 on, an XML parser then reads the following log events as part of that message; earlier versions leave the log file not well-formed. A party whose data reaches a log message could hide later log events from a consumer that parses the XML log.<br><br>This issue affects Apache log4net: from 1.2.9 before 3.6.0.<br><br>Users are recommended to upgrade to version 3.6.0, which fixes the issue.
+
+### References
+* https://github.com/apache/logging-log4net/pull/355
+* https://github.com/apache/logging-log4net/commit/80d955e8c8f1e9f094c2b3d1c142147ee8b8b805
+* https://lists.apache.org/thread.html/wdwlygr9v6wv24gh3w364syttqzkv88m
+
+
+### Credits
+* The Apache Software Foundation (finder)
+* Anthropic OSS Scanner (tool)
+* Jan Friedrich (remediation developer)
+
+
 ## RemoteSyslogAppender silently deletes non-ASCII content ## { #CVE-2026-105244 }
 
 CVE-2026-105244 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-105244) [\[CVE json\]](./CVE-2026-105244.cve.json) [\[OSV json\]](./CVE-2026-105244.osv.json)

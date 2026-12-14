@@ -13,6 +13,33 @@ Do you want to disclose a potential security issue for Apache Pinot? Send your r
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Controller local file disclosure during URI ingestion ## { #CVE-2026-134858 }
+
+CVE-2026-134858 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-134858) [\[CVE json\]](./CVE-2026-134858.cve.json) [\[OSV json\]](./CVE-2026-134858.osv.json)
+
+
+
+_Last updated: 2026-11-24T11:30:12.362Z_
+
+### Affected
+
+* Apache Pinot from 0.7.1 before 1.6.0
+
+
+### Description
+
+In Apache Pinot 0.7.1 through 1.5.1, a caller who can submit URI ingestion jobs can select local files readable by the controller process. If the file can be ingested using the destination table’s schema and input format, users with query access to that table can read its contents.<br><br>Upgrade to Apache Pinot 1.6.0 and keep controller.ingestFromURI.allowLocalFileSystem at its default value of false on every controller. Until you can upgrade, block the URI ingestion endpoint if it is unused or restrict it to trusted operators.
+
+### References
+* https://github.com/apache/pinot/pull/18660
+* https://github.com/apache/pinot/pull/19238
+* https://lists.apache.org/thread/wy2qgxxvzgb90c1z1c0704zf2py72zdz
+
+
+### Credits
+* pl4tyz working with TrendAI Zero Day Initiative (reporter)
+
+
 ## Incorrect authorization in the single-stage query engine allows reading unauthorized dimension tables via lookup() ## { #CVE-2026-73322 }
 
 CVE-2026-73322 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-73322) [\[CVE json\]](./CVE-2026-73322.cve.json) [\[OSV json\]](./CVE-2026-73322.osv.json)

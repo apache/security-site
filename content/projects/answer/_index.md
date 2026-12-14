@@ -143,6 +143,31 @@ _Last updated: 2026-10-19T09:34:09.974Z_
 * n0mi1k (reporter)
 
 
+## Disclosure of Comments on Non-Public Content Through Public Profiles ## { #CVE-2026-79613 }
+
+CVE-2026-79613 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-79613) [\[CVE json\]](./CVE-2026-79613.cve.json) [\[OSV json\]](./CVE-2026-79613.osv.json)
+
+
+
+_Last updated: 2026-11-17T14:15:34.091Z_
+
+### Affected
+
+* Apache Answer through 2.0.2
+
+
+### Description
+
+<p> vulnerability in Apache Answer.</p><p>This issue affects Apache Answer: through 2.0.2.</p><p>Unauthenticated attackers could access comments associated with non-public content through public user profiles.</p><p>Users are recommended to upgrade to version 2.0.3, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread/grsm88msk5psc4r5jy5fqmlb5g6p7797
+
+
+### Credits
+* n0mi1k (reporter)
+
+
 ## Exposure of Hidden Question Metadata Through Public Answer Profiles ## { #CVE-2026-76994 }
 
 CVE-2026-76994 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-76994) [\[CVE json\]](./CVE-2026-76994.cve.json) [\[OSV json\]](./CVE-2026-76994.osv.json)
