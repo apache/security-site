@@ -19,6 +19,1017 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security pages linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## ESI includes can be routed to unix-domain-socket origins through recv-port remap rules ## { #CVE-2026-150583 }
+
+CVE-2026-150583 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150583) [\[CVE json\]](./CVE-2026-150583.cve.json) [\[OSV json\]](./CVE-2026-150583.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:30:01.337Z_
+
+### Affected
+
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's ESI plugin can route an ordinary http include to a unix-domain-socket origin that a map_with_recv_port http+unix rule reserves for requests arriving on a unix-socket listener.</p><p>This issue affects Apache Traffic Server: from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Abraxas Labs (reporter)
+
+
+## ip_allow method ACLs can be bypassed with case variants, nonstandard methods and non-method tokens ## { #CVE-2026-150582 }
+
+CVE-2026-150582 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150582) [\[CVE json\]](./CVE-2026-150582.cve.json) [\[OSV json\]](./CVE-2026-150582.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:23:36.491Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's ip_allow method ACLs can be bypassed: denied methods sent in lower or mixed case, nonstandard methods under deny-only or deny-all rules, and well-known non-method tokens sent as the method can reach the origin despite the configured deny or allow list.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Abraxas Labs (reporter)
+* Vulness Security Team (reporter)
+
+
+## Cripts header erase during iteration skips the next header, letting header filters fail open ## { #CVE-2026-150581 }
+
+CVE-2026-150581 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150581) [\[CVE json\]](./CVE-2026-150581.cve.json) [\[OSV json\]](./CVE-2026-150581.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:29:52.311Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's Cripts header iterator skips the header after one that is erased during iteration, so a cript that strips a class of headers lets the second of two adjacent matching headers through.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Masaori Koshiba (reporter)
+* Leif Hedstrom (reporter)
+
+
+## An empty certificate compression setting leaves OpenSSL certificate compression enabled ## { #CVE-2026-150580 }
+
+CVE-2026-150580 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150580) [\[CVE json\]](./CVE-2026-150580.cve.json) [\[OSV json\]](./CVE-2026-150580.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:30:09.669Z_
+
+### Affected
+
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server built against OpenSSL 3.2 or later negotiates TLS certificate compression with origins and mTLS clients even when the certificate compression algorithm settings are empty, which the documentation describes as disabled.</p><p>This issue affects Apache Traffic Server: from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Bryan Call (reporter)
+
+
+## Redirect address classification treats some local and internal addresses as routable ## { #CVE-2026-150579 }
+
+CVE-2026-150579 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150579) [\[CVE json\]](./CVE-2026-150579.cve.json) [\[OSV json\]](./CVE-2026-150579.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:29:44.164Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's default redirect.actions policy treats some addresses that reach the local host or internal networks as routable, including 0.0.0.0/8 and IPv4-mapped IPv6 addresses such as ::ffff:127.0.0.1, so redirect following can reach internal services.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Abraxas Labs (reporter)
+
+
+## regex_remap lets a client-controlled capture change the origin host through URL userinfo ## { #CVE-2026-150578 }
+
+CVE-2026-150578 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150578) [\[CVE json\]](./CVE-2026-150578.cve.json) [\[OSV json\]](./CVE-2026-150578.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:29:36.316Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's regex_remap plugin lets a client redirect a request to an arbitrary host when a substitution places a capture directly after the origin host or port.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Abraxas Labs (reporter)
+* Yashashree Gund (reporter)
+
+
+## Duplicated Transfer-Encoding: chunked header lines enable request smuggling ## { #CVE-2026-150577 }
+
+CVE-2026-150577 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150577) [\[CVE json\]](./CVE-2026-150577.cve.json) [\[OSV json\]](./CVE-2026-150577.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:23:26.489Z_
+
+### Affected
+
+* Apache Traffic Server from 9.2.15 through 9.2.16
+* Apache Traffic Server from 10.1.4 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server treats a request with two Transfer-Encoding: chunked field lines as bodyless, so the body is parsed as further requests on the same connection.</p><p>This issue affects Apache Traffic Server: from 9.2.15 through 9.2.16, from 10.1.4 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Masaori Koshiba (reporter)
+
+
+## A paused TLS certificate hook makes client certificate verification use the global CA instead of the per-SNI CA ## { #CVE-2026-150551 }
+
+CVE-2026-150551 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150551) [\[CVE json\]](./CVE-2026-150551.cve.json) [\[OSV json\]](./CVE-2026-150551.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:29:28.582Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server verifies a client certificate against the global CA store instead of the per-SNI verify_client_ca_certs store when a plugin pauses the TLS certificate hook and the SNI uses a named ssl_multicert entry.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Mo Chen (reporter)
+
+
+## rate_limit IP reputation tables grow without bound when size is not set ## { #CVE-2026-150550 }
+
+CVE-2026-150550 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150550) [\[CVE json\]](./CVE-2026-150550.cve.json) [\[OSV json\]](./CVE-2026-150550.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:29:20.076Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's experimental rate_limit plugin lets remote clients grow memory without bound when an ip-rep section omits size.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Bryan Call (reporter)
+
+
+## stale_response decodes a client header into a 4-byte stack variable with no bound ## { #CVE-2026-150549 }
+
+CVE-2026-150549 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150549) [\[CVE json\]](./CVE-2026-150549.cve.json) [\[OSV json\]](./CVE-2026-150549.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:29:07.666Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's experimental stale_response plugin lets an unauthenticated client overflow a stack buffer in the proxy with a long X-CCExtensions-Intercept request header.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Alex Williams (Pellera Technologies) (reporter)
+* VulnCheck (coordinator)
+* The ASF (reporter)
+
+
+## ja4_fingerprint reads past the ClientHello ALPN extension using an attacker-supplied length ## { #CVE-2026-150548 }
+
+CVE-2026-150548 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150548) [\[CVE json\]](./CVE-2026-150548.cve.json) [\[OSV json\]](./CVE-2026-150548.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:28:59.357Z_
+
+### Affected
+
+* Apache Traffic Server from 10.1.0 through 10.1.5
+* Apache Traffic Server at 10.2.0
+
+
+### Description
+
+<p>Apache Traffic Server's experimental ja4_fingerprint plugin reads up to about 255 bytes past a TLS ClientHello buffer during the handshake, before any authentication.</p><p>This issue affects Apache Traffic Server: from 10.1.0 through 10.1.5, 10.2.0.</p><p>Users are recommended to upgrade to version 10.2.1, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* The ASF (reporter)
+
+
+## mp4 plugin overflows or over-reads a stack buffer when rewriting a long query ## { #CVE-2026-150547 }
+
+CVE-2026-150547 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150547) [\[CVE json\]](./CVE-2026-150547.cve.json) [\[OSV json\]](./CVE-2026-150547.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:28:49.936Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's experimental mp4 plugin overflows a stack buffer on 9.x, and reads past it into the rewritten request URL on 10.x, when a client sends a query string longer than about 1 KB.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+
+
+## ESI HTTP_HEADER variables expose client request headers to ESI markup ## { #CVE-2026-150546 }
+
+CVE-2026-150546 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150546) [\[CVE json\]](./CVE-2026-150546.cve.json) [\[OSV json\]](./CVE-2026-150546.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:28:41.611Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's ESI plugin lets ESI markup read a client's non-Cookie request headers through HTTP_HEADER variables and send them to another host in an include URL.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+
+
+## HTTP/2 skips the connection flow-control check while shrinking its receive window ## { #CVE-2026-150545 }
+
+CVE-2026-150545 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150545) [\[CVE json\]](./CVE-2026-150545.cve.json) [\[OSV json\]](./CVE-2026-150545.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:28:33.019Z_
+
+### Affected
+
+* Apache Traffic Server from 9.2.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server lets an HTTP/2 client send DATA beyond the advertised connection window when proxy.config.http2.initial_window_size_in is set below 65,535.</p><p>This issue affects Apache Traffic Server: from 9.2.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+
+
+## Outbound PROXY protocol uses a freed client transaction after the client aborts ## { #CVE-2026-150544 }
+
+CVE-2026-150544 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150544) [\[CVE json\]](./CVE-2026-150544.cve.json) [\[OSV json\]](./CVE-2026-150544.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:28:26.367Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server can use freed memory when a client aborts a request whose origin connection is being opened with outbound PROXY protocol enabled.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+
+
+## Remap ACLs fail open when the PLUGIN subject has no verified client address ## { #CVE-2026-150543 }
+
+CVE-2026-150543 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150543) [\[CVE json\]](./CVE-2026-150543.cve.json) [\[OSV json\]](./CVE-2026-150543.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:23:17.007Z_
+
+### Affected
+
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server skips IP-based remap ACL rules, allowing access to protected resources, when proxy.config.acl.subjects selects PLUGIN and no plugin has set a verified client address.</p><p>This issue affects Apache Traffic Server: from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+* Abraxas Labs (reporter)
+* The ASF (reporter)
+
+
+## Per-transaction outbound address overrides carry over to later requests on a keep-alive session ## { #CVE-2026-150542 }
+
+CVE-2026-150542 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150542) [\[CVE json\]](./CVE-2026-150542.cve.json) [\[OSV json\]](./CVE-2026-150542.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:28:19.423Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server at 10.2.0
+
+
+### Description
+
+<p>Apache Traffic Server can apply an outbound address or port that a plugin set for one request to later requests on the same HTTP/1 keep-alive client connection.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, 10.2.0.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.1, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+
+
+## cache_range_requests aborts the proxy on a malformed X-Crr-Ident header ## { #CVE-2026-150541 }
+
+CVE-2026-150541 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150541) [\[CVE json\]](./CVE-2026-150541.cve.json) [\[OSV json\]](./CVE-2026-150541.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:28:12.424Z_
+
+### Affected
+
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's cache_range_requests plugin lets a remote client crash the proxy with a malformed X-Crr-Ident request header.</p><p>This issue affects Apache Traffic Server: from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+* Irregular (GitHub: @Tomer-PL) (reporter)
+* Vulness Security Team (reporter)
+
+
+## redirect_use_orig_cache_key crashes the proxy on a followed redirect of a POST ## { #CVE-2026-150540 }
+
+CVE-2026-150540 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150540) [\[CVE json\]](./CVE-2026-150540.cve.json) [\[OSV json\]](./CVE-2026-150540.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:27:56.086Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server can crash when it follows an origin redirect for a POST request with proxy.config.http.redirect_use_orig_cache_key enabled.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+
+
+## Server session migration can dereference a cleared EventIO event loop ## { #CVE-2026-150539 }
+
+CVE-2026-150539 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150539) [\[CVE json\]](./CVE-2026-150539.cve.json) [\[OSV json\]](./CVE-2026-150539.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:27:40.920Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server can crash when a pooled server session migrates between threads, because EventIO dereferences an event loop that has already been cleared.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+
+
+## admin_lookup_records runs an unbounded caller-supplied regex against every record name ## { #CVE-2026-150538 }
+
+CVE-2026-150538 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150538) [\[CVE json\]](./CVE-2026-150538.cve.json) [\[OSV json\]](./CVE-2026-150538.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:27:31.611Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server lets a local client of the JSON-RPC socket stall the single-threaded RPC server with a crafted regular expression in an admin_lookup_records request.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* The ASF (reporter)
+
+
+## Outbound TLS verification falls back to the Common Name when a non-matching DNS SAN is present ## { #CVE-2026-150537 }
+
+CVE-2026-150537 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150537) [\[CVE json\]](./CVE-2026-150537.cve.json) [\[OSV json\]](./CVE-2026-150537.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:27:13.581Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server accepts an origin certificate whose DNS subjectAltName does not match the origin name if its Common Name matches.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Brian Lee (Georgia Tech SSLab) (reporter)
+* Youngjoon Kim (reporter)
+
+
+## Header names that collide with a well-known header's hash are treated as that header, enabling request smuggling ## { #CVE-2026-150536 }
+
+CVE-2026-150536 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150536) [\[CVE json\]](./CVE-2026-150536.cve.json) [\[OSV json\]](./CVE-2026-150536.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:23:07.466Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server treats a header name that collides with a well-known header's FNV-1a hash and length as that header, allowing request smuggling.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* Alex Williams (Pellera Technologies) (reporter)
+* VulnCheck (coordinator)
+* The ASF (reporter)
+* Irregular (GitHub: @Tomer-PL) (reporter)
+* Gabriele Bressan (reporter)
+* An anonymous researcher (reporter)
+
+
+## uri_signing selects the verification key from the unverified JWT issuer and does not pin the algorithm ## { #CVE-2026-150535 }
+
+CVE-2026-150535 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150535) [\[CVE json\]](./CVE-2026-150535.cve.json) [\[OSV json\]](./CVE-2026-150535.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:27:06.854Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's uri_signing plugin chooses the token verification key from the unverified issuer claim, which lets a holder of one configured issuer's key forge tokens for another.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+
+
+## stek_share plugin copies a peer-supplied length into a fixed 48-byte key buffer ## { #CVE-2026-150534 }
+
+CVE-2026-150534 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150534) [\[CVE json\]](./CVE-2026-150534.cve.json) [\[OSV json\]](./CVE-2026-150534.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:20:00.916Z_
+
+### Affected
+
+* Apache Traffic Server from 9.2.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's experimental stek_share plugin can overflow memory when an authenticated Raft peer sends a log entry or snapshot with an oversized length prefix.</p><p>This issue affects Apache Traffic Server: from 9.2.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* The ASF (reporter)
+
+
+## txn_box query-filter dereferences a null case when no comparison matches a query pair ## { #CVE-2026-150533 }
+
+CVE-2026-150533 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150533) [\[CVE json\]](./CVE-2026-150533.cve.json) [\[OSV json\]](./CVE-2026-150533.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:26:45.445Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's experimental txn_box plugin crashes on a request whose query string has a pair that no query-filter case matches.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+
+
+## prefetch plugin CMCD nor handling allows an unbounded stack write ## { #CVE-2026-150532 }
+
+CVE-2026-150532 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150532) [\[CVE json\]](./CVE-2026-150532.cve.json) [\[OSV json\]](./CVE-2026-150532.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:26:38.825Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's prefetch plugin, with --cmcd-nor enabled, writes past a stack buffer when a client sends a CMCD nor value of a single quote.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* Alex Williams (Pellera Technologies) (reporter)
+* VulnCheck (coordinator)
+* The ASF (reporter)
+
+
+## OCSP stapling writes the responder reply into a fixed stack buffer before checking its size ## { #CVE-2026-150531 }
+
+CVE-2026-150531 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150531) [\[CVE json\]](./CVE-2026-150531.cve.json) [\[OSV json\]](./CVE-2026-150531.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:26:31.384Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server can overflow a stack buffer when caching an oversized OCSP response with OCSP stapling enabled.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* SecBuddyF (with Hy4 @HY-CyberTeam) of Tencent (@KeenSecurityLab) (reporter)
+* The ASF (reporter)
+* Vulness Security Team (reporter)
+
+
+## Access log field for the client TLS SNI allows CR/LF log injection ## { #CVE-2026-150530 }
+
+CVE-2026-150530 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150530) [\[CVE json\]](./CVE-2026-150530.cve.json) [\[OSV json\]](./CVE-2026-150530.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:26:09.032Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server writes the client TLS SNI to the access log without escaping, which allows forged or split log records.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Masakazu Kitajo (reporter)
+
+
+## Cripts path segment edit underflows the stored path size and aborts traffic_server ## { #CVE-2026-150529 }
+
+CVE-2026-150529 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150529) [\[CVE json\]](./CVE-2026-150529.cve.json) [\[OSV json\]](./CVE-2026-150529.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:25:26.433Z_
+
+### Affected
+
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's Cripts framework aborts traffic_server when a cript edits a path segment after reading the path, because the stored path size wraps.</p><p>This issue affects Apache Traffic Server: from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Masaori Koshiba (reporter)
+* Leif Hedstrom (reporter)
+
+
+## Cripts framework crashes traffic_server on a stale remap pointer, an out-of-range path write and a header assignment ## { #CVE-2026-150528 }
+
+CVE-2026-150528 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150528) [\[CVE json\]](./CVE-2026-150528.cve.json) [\[OSV json\]](./CVE-2026-150528.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:25:19.547Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's Cripts framework can crash traffic_server when a cript reads remap objects after remap, writes a path segment past the end, or assigns one header to another.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Abraxas Labs (reporter)
+* Masaori Koshiba (reporter)
+* Leif Hedstrom (reporter)
+
+
+## cachekey canonical prefix appends the host unencoded, allowing cache key collisions ## { #CVE-2026-150527 }
+
+CVE-2026-150527 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150527) [\[CVE json\]](./CVE-2026-150527.cve.json) [\[OSV json\]](./CVE-2026-150527.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:25:10.785Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's cachekey plugin lets a client cause cache key collisions across hosts and paths by sending a Host header with percent-encoded delimiters when the canonical prefix is in use.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+* Bryan Call (reporter)
+
+
+## authproxy plugin forwards client-supplied identity headers to the origin ## { #CVE-2026-150526 }
+
+CVE-2026-150526 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150526) [\[CVE json\]](./CVE-2026-150526.cve.json) [\[OSV json\]](./CVE-2026-150526.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:25:00.896Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's authproxy plugin lets an authenticated client forge the identity headers it forwards to the origin.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Abraxas Labs (reporter)
+* The ASF (reporter)
+
+
+## authproxy plugin skips authorization for internal requests ## { #CVE-2026-150525 }
+
+CVE-2026-150525 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150525) [\[CVE json\]](./CVE-2026-150525.cve.json) [\[OSV json\]](./CVE-2026-150525.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:24:43.097Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's authproxy plugin serves protected content without authorization when the request is an internal transaction, such as a plugin subrequest.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* The ASF (reporter)
+
+
+## ESI plugin mishandles packed parse nodes read from the cache ## { #CVE-2026-150524 }
+
+CVE-2026-150524 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150524) [\[CVE json\]](./CVE-2026-150524.cve.json) [\[OSV json\]](./CVE-2026-150524.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:24:23.828Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's ESI plugin trusts unchecked length prefixes and performs misaligned stores when it packs and unpacks cached ESI parse nodes, which can cause out-of-bounds reads or crash the process.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+* The ASF (reporter)
+* TainAn Bill (reporter)
+
+
+## wasm plugin has a use-after-free, a VM locking race and a null dereference ## { #CVE-2026-150523 }
+
+CVE-2026-150523 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150523) [\[CVE json\]](./CVE-2026-150523.cve.json) [\[OSV json\]](./CVE-2026-150523.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:23:54.501Z_
+
+### Affected
+
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's experimental wasm plugin can free a borrowed server certificate, enter a shared guest VM without its lock from a body transform, and dereference a null SSL handle on plaintext connections.</p><p>This issue affects Apache Traffic Server: from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Apache Community (reporter)
+
+
+## lua plugin has an out-of-bounds read, a VM locking race and a format-string flaw ## { #CVE-2026-150522 }
+
+CVE-2026-150522 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150522) [\[CVE json\]](./CVE-2026-150522.cve.json) [\[OSV json\]](./CVE-2026-150522.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:23:45.776Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's lua plugin can read past a URL buffer in ts.fetch, resume a coroutine without the Lua VM lock in ts.host_lookup, and pass logged strings as a printf format in ts.log.object_write.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Omkhar Arasaratnam (reporter)
+* Apache Community (reporter)
+
+
 ## Nullptr dereference in net_write_io on a POST half-close with chunked response ## { #CVE-2026-112381 }
 
 CVE-2026-112381 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-112381) [\[CVE json\]](./CVE-2026-112381.cve.json) [\[OSV json\]](./CVE-2026-112381.osv.json)
@@ -497,6 +1508,61 @@ _Last updated: 2026-09-29T16:43:09.773Z_
 ### Credits
 * Omkhar Arasaratnam (reporter)
 * Apache Community (reporter)
+
+
+## Access log field for the PROXY protocol authority allows CR/LF log injection ## { #CVE-2026-63717 }
+
+CVE-2026-63717 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-63717) [\[CVE json\]](./CVE-2026-63717.cve.json) [\[OSV json\]](./CVE-2026-63717.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:25:46.453Z_
+
+### Affected
+
+* Apache Traffic Server from 10.1.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server writes the PROXY protocol v2 AUTHORITY TLV to the access log without escaping, which allows forged or split log records.</p><p>This issue affects Apache Traffic Server: from 10.1.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Add Content (reporter)
+
+
+## Host and address parsing sizes stack buffers from input length and reads past the port text ## { #CVE-2026-63715 }
+
+CVE-2026-63715 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-63715) [\[CVE json\]](./CVE-2026-63715.cve.json) [\[OSV json\]](./CVE-2026-63715.osv.json)
+
+
+
+_Last updated: 2026-12-17T12:26:23.404Z_
+
+### Affected
+
+* Apache Traffic Server from 9.0.0 through 9.2.16
+* Apache Traffic Server from 10.0.0 through 10.1.5
+* Apache Traffic Server from 10.2.0 through 10.2.1
+
+
+### Description
+
+<p>Apache Traffic Server's host and IP address parsing can exhaust a worker thread's stack with an oversized Host when header size limits are raised, and reads past the end of an address string when parsing its port.</p><p>This issue affects Apache Traffic Server: from 9.0.0 through 9.2.16, from 10.0.0 through 10.1.5, from 10.2.0 through 10.2.1.</p><p>Users are recommended to upgrade to version 9.2.17 or 10.2.2, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3
+
+
+### Credits
+* Feng Ning (Innora Security Research) (reporter)
+* Apache Community (reporter)
+* The ASF (reporter)
 
 
 ## DoS vulnerability in HTTP/2 via stalled flow-control conditions ## { #CVE-2026-59173 }

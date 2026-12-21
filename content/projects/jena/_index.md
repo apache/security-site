@@ -18,6 +18,57 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Possible bypass of guard for admin paths ## { #CVE-2026-150752 }
+
+CVE-2026-150752 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150752) [\[CVE json\]](./CVE-2026-150752.cve.json) [\[OSV json\]](./CVE-2026-150752.osv.json)
+
+
+
+_Last updated: 2026-12-17T13:11:46.820Z_
+
+### Affected
+
+* Apache Jena Fuseki through 6.3.0
+
+
+### Description
+
+<p><span>A vulnerability in Apache Jena Fuseki allows&nbsp;SERVICE operations to bypass restrictions on administration operations.</span></p><p><span>This issue affects Apache Jena Fuseki: through 6.3.0.</span></p><p>Users are recommended to upgrade to version 6.4.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread/o60t2v6ch0pklh9shrrzm70lm8wn51vv
+
+
+### Credits
+* duck4nh (finder)
+
+
+## SHACL SERVICE check bypass in Fuseki 6.3.0 ## { #CVE-2026-150738 }
+
+CVE-2026-150738 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-150738) [\[CVE json\]](./CVE-2026-150738.cve.json) [\[OSV json\]](./CVE-2026-150738.osv.json)
+
+
+
+_Last updated: 2026-12-17T13:12:36.380Z_
+
+### Affected
+
+* Apache Jena Fuseki through 6.3.0
+
+
+### Description
+
+<p>Server-Side request forgery (SSRF) vulnerability in Apache Jena Fuseki.</p><p>This issue affects Apache Jena Fuseki, versions through 6.3.0.</p><p>Users are recommended to upgrade to version 6.4.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread/40lkwbcq6fhjm7jlmjp0qwzox1ftj83m
+
+
+### Credits
+* zx (Jace) (finder)
+* duck4nh (finder)
+
+
 ## SERVICE bypasses localhost-only administration controls ## { #CVE-2026-124324 }
 
 CVE-2026-124324 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-124324) [\[CVE json\]](./CVE-2026-124324.cve.json) [\[OSV json\]](./CVE-2026-124324.osv.json)

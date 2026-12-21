@@ -18,6 +18,130 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Crafted file can make Tesseract OCR read other image files on the host ## { #CVE-2026-149058 }
+
+CVE-2026-149058 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-149058) [\[CVE json\]](./CVE-2026-149058.cve.json) [\[OSV json\]](./CVE-2026-149058.osv.json)
+
+
+
+_Last updated: 2026-12-14T11:23:03.642Z_
+
+### Affected
+
+* Apache Tika from 2.0.0-ALPHA before 3.4.0
+* Apache Tika from 4.0.0-alpha-1 before 4.3.0
+* Apache Tika from 1.7 through 1.28.5
+
+
+### Description
+
+External Control of File Name or Path in the Tesseract OCR parser in Apache Tika 1.7 through 3.3.3 and 4.0.0-alpha-1 through 4.2.0 <br>  on all platforms allows an attacker who can supply a file to obtain the recognized text of other image files readable by the Tika <br>  process, and to learn whether a given path exists, via a crafted file that is not an image. Tika passed such files to the tesseract<br>  program, which treats input it does not recognize as an image as a list of image file paths and runs OCR on each. The crafted file<br>  may be embedded in another document. Only files that Tesseract can decode as images are exposed, and only installations where <br>  Tesseract is installed and OCR is enabled are affected.<br><br>  Users are recommended to upgrade to version 3.4.0 or 4.3.0, which fixes this issue. Users who cannot upgrade can turn OCR off or <br>  run Tika where Tesseract is not installed.<br>
+
+### References
+* https://lists.apache.org/thread.html/zxbcoqtk1sfgm8pc7tydztmjj9plltwq
+
+
+### Credits
+* ashkite (finder)
+
+
+## tika-server chunked uploads exceed maxRequestSizeBytes on disk ## { #CVE-2026-149053 }
+
+CVE-2026-149053 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-149053) [\[CVE json\]](./CVE-2026-149053.cve.json) [\[OSV json\]](./CVE-2026-149053.osv.json)
+
+
+
+_Last updated: 2026-12-14T11:21:43.094Z_
+
+### Affected
+
+* Apache Tika from 4.0.0 before 4.2.0
+
+
+### Description
+
+Allocation of Resources Without Limits or Throttling in tika-server in Apache Tika 4.0.0 through 4.1.0 on all platforms allows a <br>  client to consume temporary disk space beyond the configured maxRequestSizeBytes limit via a request body sent with chunked <br>  transfer encoding. The server rejected the over-limit request, but the remainder of the body was still read and written to <br>  temporary storage.<br><br>  Clients of tika-server are expected to be trusted; this issue is accepted because a limit set by the operator was not applied.<br><br>  Users are recommended to upgrade to version 4.2.0, which fixes this issue. Users who cannot upgrade can enforce a request-size <br>  limit at a reverse proxy.
+
+### References
+* https://lists.apache.org/thread.html/kldhcss3o6q1vgdx40nydyyof4p5ogwv
+
+
+### Credits
+* HaTaeHoon (@dpfkdlemtp) (finder)
+
+
+## Package-depth and expansion-ratio limits not enforced in RecursiveParserWrapper ## { #CVE-2026-149050 }
+
+CVE-2026-149050 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-149050) [\[CVE json\]](./CVE-2026-149050.cve.json) [\[OSV json\]](./CVE-2026-149050.osv.json)
+
+
+
+_Last updated: 2026-12-14T11:20:43.548Z_
+
+### Affected
+
+* Apache Tika from 3.0.0-BETA2 before 3.4.0
+* Apache Tika from 4.0.0-alpha-1 before 4.2.0
+
+
+### Description
+
+Allocation of Resources Without Limits or Throttling in RecursiveParserWrapper in Apache Tika 3.0.0-BETA2 through 3.3.3 and <br>  4.0.0-alpha-1 through 4.1.0 on all platforms allows an attacker who can supply a file to exceed the documented limits on <br>  nested-package depth and output expansion ratio via a crafted file parsed through the /rmeta endpoint of tika-server or tika-app <br>  -J. The limits were applied on other parse paths but not on this one.<br><br>  Apache Tika does not treat resource exhaustion inside a single parse as a vulnerability in general; this issue is accepted because <br>  a documented limit was not applied.<br><br>  Users are recommended to upgrade to version 3.4.0 or 4.2.0, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/d10qj099pvj57r4ol8xqhfprw81md55x
+
+
+### Credits
+* Girish Konda (finder)
+
+
+## tika-server validates client certificates against the JVM default trust store when none is configured ## { #CVE-2026-149049 }
+
+CVE-2026-149049 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-149049) [\[CVE json\]](./CVE-2026-149049.cve.json) [\[OSV json\]](./CVE-2026-149049.osv.json)
+
+
+
+_Last updated: 2026-12-14T11:18:42.738Z_
+
+### Affected
+
+* Apache Tika from 4.0.0-alpha-1 before 4.0.0
+
+
+### Description
+
+Improper Certificate Validation in tika-server in Apache Tika 4.0.0-alpha-1 and 4.0.0-beta-1 on all platforms allows a client <br>  holding a certificate issued by any public certificate authority to authenticate to the server via a configuration in which <br>  clientAuthenticationRequired is true and the trust store is missing or incompletely configured. In that configuration the server <br>  started and validated client certificates against the JVM's default trust store. Apache Tika 3.x is not affected.<br><br>  Users are recommended to upgrade to version 4.0.0, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread.html/yptg2twrvcs716fr2tth3t0gp8m4xnob
+
+
+## tika-grpc does not enforce client-certificate requirement when trust collection is missing ## { #CVE-2026-148997 }
+
+CVE-2026-148997 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-148997) [\[CVE json\]](./CVE-2026-148997.cve.json) [\[OSV json\]](./CVE-2026-148997.osv.json)
+
+
+
+_Last updated: 2026-12-14T11:17:26.943Z_
+
+### Affected
+
+* Apache Tika from 3.0.0-BETA2 before 4.0.0
+
+
+### Description
+
+Missing Authentication for Critical Function in tika-grpc in Apache Tika 3.0.0-BETA2 through 3.3.2, 4.0.0-alpha-1 and 4.0.0-beta-1 <br>  on all platforms allows a client with network access to call the gRPC service without a client certificate via a server started <br>  with --client-auth-required but without a readable --trust-cert-collection file, or with --client-auth-required but without <br>  --secure.<br><br>  Users are recommended to upgrade to version 3.3.3 or 4.0.0, which fixes this issue. Users who cannot upgrade should confirm that <br>  both --secure and a valid --trust-cert-collection are set.
+
+### References
+* https://lists.apache.org/thread.html/883tzhxmym0x7pmdyck03flgh9vr1w91
+
+
+### Credits
+* Priyank Nigam Affiliation: Microsoft Security Engineering (finder)
+
+
 ## unpack endpoint in tika-server allows configuration with unsecureFeatures=false ## { #CVE-2026-66756 }
 
 CVE-2026-66756 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-66756) [\[CVE json\]](./CVE-2026-66756.cve.json) [\[OSV json\]](./CVE-2026-66756.osv.json)

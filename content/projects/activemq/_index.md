@@ -780,7 +780,7 @@ CVE-2026-41043 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-41043) [\[CVE jso
 
 
 
-_Last updated: 2026-06-26T22:01:21.682Z_
+_Last updated: 2026-12-14T15:55:40.835Z_
 
 ### Affected
 

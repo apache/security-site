@@ -99,6 +99,93 @@ In the Apache Airflow FAB auth manager, logout did not end the server-side sessi
 * Kevin Yang (remediation developer)
 
 
+## Execution API: deferred-task trigger kwargs stored unencrypted in the metadata database ## { #CVE-2026-146862 }
+
+CVE-2026-146862 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-146862) [\[CVE json\]](./CVE-2026-146862.cve.json) [\[OSV json\]](./CVE-2026-146862.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:54:09.478Z_
+
+### Affected
+
+* Apache Airflow from 3.0.0 before 3.4.1
+
+
+### Description
+
+Since Airflow 3.0, the trigger kwargs of deferred tasks were written to the metadata database in plaintext instead of being Fernet-encrypted as documented. Anyone who could read the metadata database without holding the Fernet key, such as a read-only database user or someone with access to a replica, backup or dump, could read secrets that tasks passed to their triggers. In 3.4.1, existing plaintext rows are encrypted when a triggerer picks them up or when `airflow rotate-fernet-key` is run, but backups and dumps taken before the upgrade still contain plaintext kwargs. Users are advised to upgrade to Apache Airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77614
+* https://lists.apache.org/thread/x710gyg4ydf59s1ckf9v0wkfro2lktq1
+
+
+### Credits
+* Jed Cunningham (finder)
+* Ash Berlin-Taylor (finder)
+* Jed Cunningham (remediation developer)
+
+
+## DagWarnings API leaks code from co-located Dags the user cannot read ## { #CVE-2026-146861 }
+
+CVE-2026-146861 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-146861) [\[CVE json\]](./CVE-2026-146861.cve.json) [\[OSV json\]](./CVE-2026-146861.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:51:59.939Z_
+
+### Affected
+
+* Apache Airflow from 3.2.0 before 3.4.1
+
+
+### Description
+
+When several Dags are defined in one Dag file, the "runtime varying value" Dag warning quotes the source of every flagged call in that file and is stored on every Dag the file produces. GET /api/v2/dagWarnings returned that text to any user who could read one Dag in the file and read Dag warnings, disclosing code (such as commands, SQL, bucket or host names) of other Dags in the same file that the user had no permission to read. This requires a flagged DAG(...), operator or task-decorator call with a runtime-varying argument (for example datetime.now()) and the default [dag_processor] dag_version_inflation_check_level = warning. Users are advised to upgrade to Apache Airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/76457
+* https://lists.apache.org/thread/0znk83mb3gyz2pl2tw0cjwpqvl19snzs
+
+
+### Credits
+* Claude Security Scans (tool)
+* Pierre Jeambrun (remediation developer)
+
+
+## Connections test endpoint reuses stored credentials with a caller-supplied extra or schema ## { #CVE-2026-146860 }
+
+CVE-2026-146860 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-146860) [\[CVE json\]](./CVE-2026-146860.cve.json) [\[OSV json\]](./CVE-2026-146860.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:54:36.264Z_
+
+### Affected
+
+* Apache Airflow from 3.1.7 before 3.4.1
+
+
+### Description
+
+When connection testing is enabled ([core] test_connection, disabled by default), a user allowed to test Connections but not to read their stored secrets could call POST /api/v2/connections/test for an existing Connection with a modified extra, or with a schema containing a URL authority. Airflow reused the stored password and extra secrets for the test, disclosing them to the caller or sending them to a host the caller chose. This is an incomplete fix of the earlier host/port check, which did not cover the schema, connection type, login or extra fields. Users are advised to upgrade to Apache Airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/76453
+* https://github.com/apache/airflow/pull/76458
+* https://github.com/apache/airflow/pull/78046
+* https://lists.apache.org/thread/lyhs2168vo72lo3jf6f87h6nhwgpv6fr
+
+
+### Credits
+* Evan Ricafort (@evanricafort) of Invalid Web Security (finder)
+* Zachariah Mithani (@zachariah-mithani, AploSec) (finder)
+* Asaf Shamir (GitHub: TheCyberMessi) (finder)
+* Ravi Gohel (@ravigohel142996) (finder)
+* Pierre Jeambrun (remediation developer)
+
+
 ## FAB auth manager: get_authorized_assets returns all assets to users without Assets read ## { #CVE-2026-141403 }
 
 CVE-2026-141403 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-141403) [\[CVE json\]](./CVE-2026-141403.cve.json) [\[OSV json\]](./CVE-2026-141403.osv.json)
@@ -210,6 +297,117 @@ In the Apache Airflow FAB auth manager (apache-airflow-providers-fab), changing 
 * Kevin Yang (remediation developer)
 
 
+## Logout: revoked API token accepted again when revocation cleanup runs inside the expiry leeway ## { #CVE-2026-140279 }
+
+CVE-2026-140279 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-140279) [\[CVE json\]](./CVE-2026-140279.cve.json) [\[OSV json\]](./CVE-2026-140279.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:53:45.777Z_
+
+### Affected
+
+* Apache Airflow before 3.4.1
+
+
+### Description
+
+In Apache Airflow, when the periodic revoked-token cleanup ran within `[api_auth] jwt_leeway` (default 10 seconds) of a logged-out token's expiry, the API accepted that token again. Anyone holding a copy of a user's token after logout could use it to get a new token without signing in. Users are advised to upgrade to Apache Airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77793
+* https://lists.apache.org/thread/1pxlt3n4pnm07y7mdyx2xz5qcrv38hnx
+
+
+### Credits
+* Andrew Rukin (Arenadata) (finder)
+* Pierre Jeambrun (remediation developer)
+
+
+## Logout revokes only one of several same-named _token cookies ## { #CVE-2026-140278 }
+
+CVE-2026-140278 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-140278) [\[CVE json\]](./CVE-2026-140278.cve.json) [\[OSV json\]](./CVE-2026-140278.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:53:15.496Z_
+
+### Affected
+
+* Apache Airflow before 3.4.1
+
+
+### Description
+
+In Apache Airflow, logout revoked only one of several same-named `_token` cookies set at different paths (for example after a deployment moved from / to a subpath). An attacker who already held the other token kept API access after the user logged out, until that token expired. This is an incomplete fix of CVE-2026-86473: users who applied the fix for CVE-2026-86473 should also apply this one. Users are advised to upgrade to Apache Airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77796
+* https://www.cve.org/CVERecord?id=CVE-2026-86473
+* https://lists.apache.org/thread/hnmx110ns6pmj6oz11ln5lk8dgdl43x6
+
+
+### Credits
+* Andrew Rukin (Arenadata) (finder)
+* Pierre Jeambrun (remediation developer)
+
+
+## HITL detail API returns task instances without Task Instance read ## { #CVE-2026-140277 }
+
+CVE-2026-140277 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-140277) [\[CVE json\]](./CVE-2026-140277.cve.json) [\[OSV json\]](./CVE-2026-140277.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:52:54.086Z_
+
+### Affected
+
+* Apache Airflow from 3.1.0 before 3.4.1
+
+
+### Description
+
+In Apache Airflow, the Human-in-the-loop (HITL) detail API endpoints checked only the HITL detail permission and not Task Instance read, so an authenticated user allowed to read HITL details for a Dag could obtain details of task instances they were not permitted to read. This is an incomplete fix of CVE-2026-38743: users who applied the fix for CVE-2026-38743 should also apply this one. Users are advised to upgrade to Apache Airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77794
+* https://www.cve.org/CVERecord?id=CVE-2026-38743
+* https://lists.apache.org/thread/mtwv8v8zdv7xzn27sp3jd4xwnc078mvh
+
+
+### Credits
+* Claude Security Scans (tool)
+* Pierre Jeambrun (remediation developer)
+
+
+## is_safe_url open redirect bypass via scheme-prefixed triple-slash and double-encoded backslash ## { #CVE-2026-137659 }
+
+CVE-2026-137659 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-137659) [\[CVE json\]](./CVE-2026-137659.cve.json) [\[OSV json\]](./CVE-2026-137659.osv.json)
+
+
+
+_Last updated: 2026-12-14T15:59:02.149Z_
+
+### Affected
+
+* Apache Airflow from 3.0.0 before 3.4.1
+
+
+### Description
+
+The fix for CVE-2026-40961 in Apache Airflow was incomplete. is_safe_url, which checks the post-login redirect target, still accepted scheme-prefixed triple-slash targets (http:///host) and double-encoded backslash targets, and the login endpoints then redirected to the original, unvalidated value. An unauthenticated attacker could send a crafted Airflow login link that redirects a user to an attacker-controlled site right after they log in. Users who already upgraded for CVE-2026-40961 must also apply this fix: upgrade to apache-airflow-core 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77797
+* https://lists.apache.org/thread/4vy2hnhbscptpho3zj283yl4z0nsnq6c
+* https://www.cve.org/CVERecord?id=CVE-2026-40961
+
+
+### Credits
+* 20hyo (finder)
+* Pierre Jeambrun (remediation developer)
+
+
 ## S3ToAzureBlobStorageOperator disables S3 TLS verification by default ## { #CVE-2026-129509 }
 
 CVE-2026-129509 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129509) [\[CVE json\]](./CVE-2026-129509.cve.json) [\[OSV json\]](./CVE-2026-129509.osv.json)
@@ -235,6 +433,37 @@ In the Apache Airflow Microsoft Azure provider 10.2.0 through 15.3.0, `S3ToAzure
 ### Credits
 * Claude Security Scans (tool)
 * Jarek Potiuk (remediation developer)
+
+
+## API: GET /backfills authorizes on the body dag_id but lists backfills for the query dag_id ## { #CVE-2026-129508 }
+
+CVE-2026-129508 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-129508) [\[CVE json\]](./CVE-2026-129508.cve.json) [\[OSV json\]](./CVE-2026-129508.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:51:26.954Z_
+
+### Affected
+
+* Apache Airflow from 3.0.0 before 3.4.1
+
+
+### Description
+
+In Apache Airflow, the list backfills API endpoint checked permissions against the Dag named in the request body but returned the backfills of the Dag named in the query string. An authenticated user who could read the runs of any one Dag could read other Dags' backfills, including their run configuration. Users are advised to upgrade to Apache Airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/77795
+* https://lists.apache.org/thread/7yrnqkdkz6k3wg539r9b677m2g6zvc3z
+
+
+### Credits
+* Antonio Alonso-Stepanov (finder)
+* Royce Lu (finder)
+* Jay Chen (finder)
+* Bo Qu (finder)
+* Alex Palinkash (finder)
+* Pierre Jeambrun (remediation developer)
 
 
 ## Code execution on the worker via Jinja in TaskFlow decorator arguments ## { #CVE-2026-120353 }
@@ -636,6 +865,37 @@ The `example_dag_decorator` example Dag shipped with Apache Airflow validated an
 ### Credits
 * Andrew Rukin (Arenadata) (finder)
 * Jarek Potiuk (remediation developer)
+
+
+## Incomplete redaction allowlist exposes provider-declared Connection extras via the connections API ## { #CVE-2026-101030 }
+
+CVE-2026-101030 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-101030) [\[CVE json\]](./CVE-2026-101030.cve.json) [\[OSV json\]](./CVE-2026-101030.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:46:20.757Z_
+
+### Affected
+
+* Apache Airflow before 3.4.1
+
+
+### Description
+
+The Apache Airflow connections API masked secrets in Connection `extra` fields by matching field names against a fixed list, which did not cover several credential fields that providers declare as secrets (for example `kube_config`, `keytab`, `certificate`, `oauth`, `routing_key` and `write_key`). A user with permission to read connections could retrieve these credentials in cleartext through the connections API, although Airflow 3 treats connection credentials as write-only. This is a further incomplete fix for CVE-2026-25219 and CVE-2026-45192; users who upgraded for those must upgrade again. Users are advised to upgrade to apache-airflow 3.4.1 or later.
+
+### References
+* https://github.com/apache/airflow/pull/73797
+* https://github.com/apache/airflow/pull/76815
+* https://www.cve.org/CVERecord?id=CVE-2026-25219
+* https://www.cve.org/CVERecord?id=CVE-2026-45192
+* https://lists.apache.org/thread/30qxbro94gx5nd0o2fmv6boyzghjgs7z
+
+
+### Credits
+* JelyFishhhhhh (finder)
+* Aditay Kumar (Aditya Sunny) (finder)
+* JelyFishhhhhh (remediation developer)
 
 
 ## HashiCorp Vault secrets backend: team-scope guard bypass via user-controlled key ## { #CVE-2026-97636 }

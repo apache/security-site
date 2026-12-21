@@ -18,6 +18,56 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Reflected Cross-site Scripting in Order Search via the hideFields Parameter ## { #CVE-2026-144932 }
+
+CVE-2026-144932 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-144932) [\[CVE json\]](./CVE-2026-144932.cve.json) [\[OSV json\]](./CVE-2026-144932.osv.json)
+
+
+
+_Last updated: 2026-12-14T13:07:46.176Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.08
+
+
+### Description
+
+Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') in the order search screen of the Order Manager in Apache OFBiz 24.09 before 24.09.08 on all platforms allows a remote attacker to execute arbitrary JavaScript in the browser of a back-office user with order view access, via the hideFields request parameter, which is reflected without encoding into a javascript: link that the victim activates. Users are recommended to upgrade to version 24.09.08, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread/m3l0qlyljch7kg80z6bq75gmyrjmfosk
+
+
+### Credits
+* Minh Giang (@itscysamu) and Nicholas Zubrisky (@NZubrisky) of TrendAI Zero Day Initiative (reporter)
+
+
+## Missing Authorization in Web Analytics Configuration Enables Stored Cross-site Scripting ## { #CVE-2026-144929 }
+
+CVE-2026-144929 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-144929) [\[CVE json\]](./CVE-2026-144929.cve.json) [\[OSV json\]](./CVE-2026-144929.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:55:13.341Z_
+
+### Affected
+
+* Apache OFBiz from 24.09 before 24.09.08
+
+
+### Description
+
+Missing Authorization in the web analytics configuration services in Apache OFBiz 24.09 before 24.09.08 on all platforms allows a remote authenticated back-office user with only view access to the Content application to store JavaScript that runs in the browser of every user who opens a back-office page, including administrators, via the create and update web analytics configuration requests, which did not enforce an update permission. Users are recommended to upgrade to version 24.09.08, which fixes this issue.
+
+### References
+* https://lists.apache.org/thread/c90jox361clpz0z04tlb6cyfhdqgllqr
+
+
+### Credits
+* M4ple (reporter)
+
+
 ## Incomplete Fix for Reflected Cross-site Scripting in URL Parameter Check Enables Script Injection ## { #CVE-2026-143960 }
 
 CVE-2026-143960 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-143960) [\[CVE json\]](./CVE-2026-143960.cve.json) [\[OSV json\]](./CVE-2026-143960.osv.json)

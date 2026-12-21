@@ -18,6 +18,383 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## TLS-mode cluster accepts unauthenticated channel messages over UDP ## { #CVE-2026-140028 }
+
+CVE-2026-140028 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-140028) [\[CVE json\]](./CVE-2026-140028.cve.json) [\[OSV json\]](./CVE-2026-140028.osv.json)
+
+
+
+_Last updated: 2026-12-15T17:06:12.251Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.28 through 11.0.29
+* Apache Tomcat at 10.1.62
+* Apache Tomcat at 9.0.124
+
+
+### Description
+
+<p>Improper enforcement of message integrity during transmission in a communication channel vulnerability in Apache Tomcat allowed unencrypted cluster messages to be processed when TLS encryption and multicast membership was configured.</p><p>This issue affects Apache Tomcat: from 11.0.28 through 11.0.29, 10.1.62, 9.0.124.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/qgqsmm0hrdg9mlz15mw934r7db201py8
+
+
+### Credits
+* Rongen Wang and Haobo Huang of NitroHex Security LLC (finder)
+
+
+## Trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses exact-path and extension constraints ## { #CVE-2026-138046 }
+
+CVE-2026-138046 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-138046) [\[CVE json\]](./CVE-2026-138046.cve.json)
+
+_Last updated: 2026-12-15T17:51:15.164Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.1 through 11.0.29
+* Apache Tomcat from 10.1.32 through 10.1.62
+* Apache Tomcat from 9.0.97 through 9.0.124
+* Apache Tomcat through 8.5.100 unaffected
+
+
+### Description
+
+<p>Authentication bypass using an alternate path or channel vulnerability in Apache Tomcat processing requests with a&nbsp;trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses exact-path and extension constraints.</p><p>This issue affects Apache Tomcat: from 11.0.1 through 11.0.29, from 10.1.32 through 10.1.62, from 9.0.97 through 9.0.124.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/rmkwp7pmbqxsl9ocp031g36c4f2ktnvw
+
+
+### Credits
+* OpenSec Intelligence (finder)
+
+
+## HTTP/2 streams reset while queued for execution are never dequeued ## { #CVE-2026-137918 }
+
+CVE-2026-137918 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-137918) [\[CVE json\]](./CVE-2026-137918.cve.json)
+
+_Last updated: 2026-12-15T17:54:12.987Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0-M14 through 9.0.124
+* Apache Tomcat from 8.5.9 through 8.5.100
+* Apache Tomcat through 7.0.109 unaffected
+
+
+### Description
+
+<p>Missing release of memory after effective lifetime vulnerability in Apache Tomcat.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0-M14 through 9.0.124, from 8.5.9 through 8.5.100.</p><p>Users are recommended to upgrade to version 11.0.30. 10.1.63, 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/7tz0h068kck2brfmjf8zlhwcxnoyp16y
+
+
+### Credits
+* OpenSec Intelligence (finder)
+
+
+## Context path normalization cubic CPU consumption ## { #CVE-2026-137599 }
+
+CVE-2026-137599 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-137599) [\[CVE json\]](./CVE-2026-137599.cve.json) [\[OSV json\]](./CVE-2026-137599.osv.json)
+
+
+
+_Last updated: 2026-12-15T17:53:13.736Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0.M1 through 9.0.124
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.58 through 7.0.109
+
+
+### Description
+
+<p>Inefficient Algorithmic Complexity vulnerability in Apache Tomact when normalizing the context path after a call to AsyncContext.dispatch() could trigger a DoS.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124,.</p><p>The following versions were EOL at the time the CVE was created but are 
+known to be affected:&nbsp;from 8.5.0 through 8.5.100, from 7.0.58 through 7.0.109.&nbsp;<span>Older unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/9sxgll3gpmxs94dt11cznt8vl9n7wbt4
+
+
+## AsyncContext.dispatch() connection leak ## { #CVE-2026-137115 }
+
+CVE-2026-137115 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-137115) [\[CVE json\]](./CVE-2026-137115.cve.json) [\[OSV json\]](./CVE-2026-137115.osv.json)
+
+
+
+_Last updated: 2026-12-15T17:52:10.661Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0.M22 through 9.0.124
+* Apache Tomcat from 8.5.16 through 8.5.100
+* Apache Tomcat from 7.0.0 through 7.0.109
+
+
+### Description
+
+<p>Missing release of memory after effective lifetime vulnerability in Apache Tomcat caused by incorrect processing of the request URL during an asynchronous dispatch.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M22 through 9.0.124.</p><p><span>The following versions were EOL at the time the CVE was created but are 
+known to be affected:</span>&nbsp;from 8.5.16 through 8.5.100, from 7.0.0 through 7.0.109.&nbsp;Older unsupported versions may also be affected.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/bjbjxfxwvkmxo5x6yctn3234x6bnkwpk
+
+
+## HTTP/2 stream close during async processing can lead to request/response mix-up ## { #CVE-2026-136989 }
+
+CVE-2026-136989 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136989) [\[CVE json\]](./CVE-2026-136989.cve.json) [\[OSV json\]](./CVE-2026-136989.osv.json)
+
+
+
+_Last updated: 2026-12-15T17:00:01.056Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M23 through 11.0.29
+* Apache Tomcat from 10.1.27 through 10.1.62
+* Apache Tomcat from 9.0.92 through 9.0.124
+
+
+### Description
+
+<p>Incorrect object recycling and re-use vulnerability in Apache Tomcat when an&nbsp;HTTP/2 stream is closed during async processing can lead to request/response mix-up.</p><p>This issue affects Apache Tomcat: from 11.0.0-M23 through 11.0.29, from 10.1.27 through 10.1.62, from 9.0.92 through 9.0.124.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/gwthv2l8fj3k6d47nxyyqvpsscstxhch
+
+
+### Credits
+* Mike Read (GitHub: Michael-JRead) (finder)
+
+
+## WebSocket permessage-deflate LZ77 window de-sync ## { #CVE-2026-136824 }
+
+CVE-2026-136824 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136824) [\[CVE json\]](./CVE-2026-136824.cve.json) [\[OSV json\]](./CVE-2026-136824.osv.json)
+
+
+
+_Last updated: 2026-12-15T17:01:13.821Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0.M1 through 9.0.124
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.56 through 7.0.109
+
+
+### Description
+
+<p>(Incomplete Internal State Distinction) vulnerability in Apache Tomcat when processing WebSocket messages using permessage-deflate and a message is received for which the application has not configured a handler.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.</p><p>The following versions were EOL at the time the CVE was created but are 
+known to be affected: from 8.5.0 through 8.5.100, from 7.0.56 through 7.0.109.&nbsp;Older unsupported versions may also be affected.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/9h2rs79qtfkqwj4sbxw5fph06rq7wljq
+
+
+### Credits
+* Mike Read (GitHub: Michael-JRead) (finder)
+
+
+## HTTP request smuggling due to processing of bare LF ## { #CVE-2026-136767 }
+
+CVE-2026-136767 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136767) [\[CVE json\]](./CVE-2026-136767.cve.json)
+
+_Last updated: 2026-12-15T16:56:03.162Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M20 through 11.0.29
+* Apache Tomcat from 10.1.24 through 10.1.62
+* Apache Tomcat from 9.0.89 through 9.0.124
+* Apache Tomcat through 8.5.100 unaffected
+
+
+### Description
+
+<p>Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat due to processing a bare LF.</p><p>This issue affects Apache Tomcat: from 11.0.0-M20 through 11.0.29, from 10.1.24 through 10.1.62, from 9.0.89 through 9.0.124.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63, 90.125, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/wdnj1fkyhhsocj5y1723xfskk0o39qyo
+
+
+### Credits
+* Mike Read (GitHub: Michael-JRead) (finder)
+
+
+## WebDAV special paths not fully protected for COPY or MOVE ## { #CVE-2026-136450 }
+
+CVE-2026-136450 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136450) [\[CVE json\]](./CVE-2026-136450.cve.json) [\[OSV json\]](./CVE-2026-136450.osv.json)
+
+
+
+_Last updated: 2026-12-15T16:57:31.949Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0.M1 through 9.0.124
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.0 through 7.0.109
+
+
+### Description
+
+<p>Insertion of sensitive information into Externally-Accessible file or directory vulnerability in Apache Tomcat due to missing checks in WebDAV COPY and MOVE.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:&nbsp;</span>from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109.&nbsp;<span>Older unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/hort7k4p3bmcg8c9tdrt946pcv9mt53c
+
+
+### Credits
+* Calif.io in collaboration with Anthropic (finder)
+
+
+## Remote*Valve invalidAuthenticationWhenDeny no longer triggers authentication ## { #CVE-2026-135902 }
+
+CVE-2026-135902 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135902) [\[CVE json\]](./CVE-2026-135902.cve.json)
+
+_Last updated: 2026-12-15T16:58:46.359Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M5 through 10.1.62
+* Apache Tomcat from 8.5.71 through 8.5.100
+* Apache Tomcat through 7.0.109 unaffected
+* Apache Tomcat from 9.0.0.M1 through 9.0.124
+
+
+### Description
+
+<p>Incorrect implementation of authentication algorithm vulnerability in Apache Tomcat allowed authentication bypass when invalidAuthenticationWhenDeny was configured on a request filter valve.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M5 through 10.1.62, from 9.0.0.M1 through 9.0.124.</p><p>The following versions were EOL at the time the CVE was created but are 
+known to be affected:
+from 8.5.71 through 8.5.100.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/towho7hhzlo7r3k758jt3cdvwm1h4r7p
+
+
+### Credits
+* kkobugits (finder)
+
+
+## AJP request smuggling ## { #CVE-2026-135329 }
+
+CVE-2026-135329 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135329) [\[CVE json\]](./CVE-2026-135329.cve.json) [\[OSV json\]](./CVE-2026-135329.osv.json)
+
+
+
+_Last updated: 2026-12-15T16:54:01.810Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0.M1 through 9.0.124
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.55 through 7.0.109
+
+
+### Description
+
+<p>Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat's AJP connector.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.2.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:&nbsp;</span>from 8.5.0 through 8.5.100, from 7.0.55 through 7.0.109. Older unsupported versions may also be affected.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/hlkg9dzkl2vj8tjlcm7c61bykpfk77r2
+
+
+### Credits
+* kkobugits (finder)
+
+
+## AJP response mix-up ## { #CVE-2026-135281 }
+
+CVE-2026-135281 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135281) [\[CVE json\]](./CVE-2026-135281.cve.json)
+
+_Last updated: 2026-12-15T16:52:33.097Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0.M1 through 9.0.124
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat through 7.0.109 unaffected
+
+
+### Description
+
+<p>Buffer under-read vulnerability in Apache Tomcat meant that a large non-blocking write could result in the response body being split between the current request and the next request received on that connection leading most likely to failure of the second request and possibly leakage of data from the first response to the second.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:&nbsp;</span>from 8.5.0 through 8.5.100.&nbsp;<span>Older unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 and 9.0.125, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/y54j4rdgj7gknsz5jh8r9kkjc758vyqd
+
+
+### Credits
+* Rizwan Bedekar, https://github.com/r-bedekar (finder)
+
+
+## No timeout while waiting for h2c connection preface leads to DoS ## { #CVE-2026-135103 }
+
+CVE-2026-135103 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135103) [\[CVE json\]](./CVE-2026-135103.cve.json)
+
+_Last updated: 2026-12-15T16:50:24.238Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.20 through 9.0.124
+* Apache Tomcat through 8.5.100 unaffected
+
+
+### Description
+
+<p>Uncontrolled Resource Consumption vulnerability in Apache Tomcat during parsing of h2c connection preface can lead to a DoS.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.20 through 9.0.124.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/m3zfvg73h3s9sofy50mgzrm7kk0jtyld
+
+
+## HTTP/2 stream error during async processing leaks the StreamProcessor leading to DoS ## { #CVE-2026-133868 }
+
+CVE-2026-133868 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133868) [\[CVE json\]](./CVE-2026-133868.cve.json)
+
+_Last updated: 2026-12-15T16:46:20.522Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M26 through 11.0.29
+* Apache Tomcat from 10.1.30 through 10.1.62
+* Apache Tomcat from 9.0.95 through 9.0.124
+* Apache Tomcat through 8.5.100 unaffected
+
+
+### Description
+
+<p>Missing release of memory after effective lifetime vulnerability in Apache Tomcat.</p><p>This issue affects Apache Tomcat: from 11.0.0-M26 through 11.0.29, from 10.1.30 through 10.1.62, 9.0.95 through 9.0.124.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/ds5j824dswo71f7cqcwjy9ydrtd4hc02
+
+
+### Credits
+* kkobugits (finder)
+
+
 ## Cluster TLS-PSK configured to use TLS 1.3 does not validate peer ## { #CVE-2026-133325 }
 
 CVE-2026-133325 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-133325) [\[CVE json\]](./CVE-2026-133325.cve.json) [\[OSV json\]](./CVE-2026-133325.osv.json)
@@ -43,6 +420,32 @@ _Last updated: 2026-11-20T19:13:32.187Z_
 
 ### Credits
 * Mike Read (GitHub: Michael-JRead) (finder)
+
+
+## HTTP/2 sendfile write timeout leaves the connection open ## { #CVE-2026-132614 }
+
+CVE-2026-132614 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-132614) [\[CVE json\]](./CVE-2026-132614.cve.json)
+
+_Last updated: 2026-12-15T16:49:06.100Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.19 through 9.0.124
+* Apache Tomcat through 8.5.100 unaffected
+
+
+### Description
+
+<p>Missing release of resource after effective lifetime vulnerability in Apache Tomcat enables DoS via connection exhaustion when HTTP/2 sendfile is used.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.19 through 9.0.124.&nbsp;</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.</p>
+
+### References
+* https://lists.apache.org/thread.html/fxp0qgv78d2ww3xj7l9ynjjycycx7s0y
+
+
+### Credits
+* kkobugits (GitHub: https://github.com/kkobugits) (finder)
 
 
 ## ExpiresFilter removes existing Cache-Control: private header ## { #CVE-2026-121649 }
@@ -72,6 +475,35 @@ _Last updated: 2026-11-19T21:39:39.649Z_
 
 ### Credits
 * Charlie Eriksen @ Aikido Security (finder)
+
+
+## LockOutRealm bypass via leading and/or trailing space ## { #CVE-2026-118580 }
+
+CVE-2026-118580 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-118580) [\[CVE json\]](./CVE-2026-118580.cve.json) [\[OSV json\]](./CVE-2026-118580.osv.json)
+
+
+
+_Last updated: 2026-12-15T16:44:18.092Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.0-M1 through 11.0.29
+* Apache Tomcat from 10.1.0-M1 through 10.1.62
+* Apache Tomcat from 9.0.0.M1 through 9.0.124
+* Apache Tomcat from 8.5.0 through 8.5.100
+* Apache Tomcat from 7.0.0 through 7.0.109
+
+
+### Description
+
+<p>Improper neutralization of whitespace vulnerability in Apache Tomcat allowed the LockoutRealm to be bypassed.</p><p>This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.</p><p><span>The following versions were EOL at the time the CVE was created but are known to be affected:</span><span>&nbsp;</span>from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109.&nbsp;<span>Older unsupported versions may also be affected.</span></p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.<br>Note: Tomcat 11.0.28 was not released</p>
+
+### References
+* https://lists.apache.org/thread.html/xbrmv3lpwjkc3tfyvr7b22zqztxnpfz6
+
+
+### Credits
+* Mike Read (GitHub: Michael-JRead) (finder)
 
 
 ## CGIServlet drops chunked POST body and can hang worker thread ## { #CVE-2026-118436 }
@@ -385,6 +817,34 @@ _Last updated: 2026-11-19T21:23:20.683Z_
 
 ### Credits
 * Han Sang-Kyung (GitHub: HAN-BAMBO) (finder)
+
+
+## Absolute domain name bypass of strict SNI validation ## { #CVE-2026-94232 }
+
+CVE-2026-94232 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-94232) [\[CVE json\]](./CVE-2026-94232.cve.json) [\[OSV json\]](./CVE-2026-94232.osv.json)
+
+
+
+_Last updated: 2026-12-15T16:42:52.664Z_
+
+### Affected
+
+* Apache Tomcat from 11.0.25 through 11.0.29
+* Apache Tomcat from 10.1.58 through 10.1.62
+* Apache Tomcat from 9.0.121 through 9.0.124
+
+
+### Description
+
+<p>Improper input validation vulnerability in Apache Tomcat due to incomplete fix for CVE-2026-65637.</p><p>This issue affects Apache Tomcat: from 11.0.25 through 11.0.29, from 10.1.58 through 10.1.62, from 9.0.121 through 9.0.124.</p><p>Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.<br></p>
+
+### References
+* https://lists.apache.org/thread.html/w09fr7bl10hbmd08x0vw5xhvcn3y5khg
+
+
+### Credits
+* Opr4 (finder)
+* Mike Read (GitHub: Michael-JRead) (finder)
 
 
 ## Possible TLS 1.3 connection failures ## { #CVE-2026-93446 }

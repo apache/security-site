@@ -18,6 +18,42 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Remote code execution by users with read access via MSQ query context ## { #CVE-2026-111799 }
+
+CVE-2026-111799 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111799) [\[CVE json\]](./CVE-2026-111799.cve.json) [\[OSV json\]](./CVE-2026-111799.osv.json)
+
+
+
+_Last updated: 2026-12-21T08:47:48.464Z_
+
+### Affected
+
+* Apache Druid from 37.0.0 through 38.0.0
+
+
+### Description
+
+<pre>External Control of System or Configuration Setting in the multi-stage query (MSQ) task engine in Apache Druid 37.0.0 through 38.0.0 allows an authenticated user with read access to a datasource to execute arbitrary code as the Druid process user via query context parameters that the task runner applies as JVM options and system properties when launching MSQ worker tasks.
+
+Upgrade to Druid 39.0.0 or later if you are running an impacted version and allow clients to set query context parameters freely.
+
+Short term mitigation if you are not able to upgrade immediately:
+
+We recommend you upgrade to Druid 39+, but if you can't upgrade right away, you can temporarily mitigate by turning on query context authorization and allowlist only the context parameters your users need. Add the following to the common runtime properties (at least on Brokers):
+
+druid.auth.authorizeQueryContextParams=true
+druid.auth.unsecuredContextKeys=...
+
+Change the unsecuredContextKeys list to fit your workload. Do not add druid.indexer.runner.javaOpts, druid.indexer.runner.javaOptsArray, or any key starting with druid.indexer.fork.property. With this setting on, a user who supplies a context key that isn't on the list must have WRITE permission on a QUERY_CONTEXT resource matching that key, or the query is rejected.
+
+After you enable it, check that no untrusted user or role has QUERY_CONTEXT permission with a wildcard resource name (for example .*). Such a grant lets that user set any context key, so they would still be exposed.
+
+Use the allowlist (unsecuredContextKeys), not druid.auth.securedContextKeys. The secured list only matches exact key names, so it can't block the druid.indexer.fork.property.* prefix.<br><br><br>Action Item Summary<br><ul><li>Upgrade to Druid 39.0.0 or later</li></ul></pre>
+
+### References
+* https://lists.apache.org/thread.html/dmhpq4bh2lkg5qv3hs5pzxtfnpvwg5k8
+
+
 ## Authentication Bypass via LDAP Anonymous Bind ## { #CVE-2026-23906 }
 
 CVE-2026-23906 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-23906) [\[CVE json\]](./CVE-2026-23906.cve.json) [\[OSV json\]](./CVE-2026-23906.osv.json)

@@ -89,6 +89,31 @@ _Last updated: 2026-11-25T10:01:44.022Z_
 * Eshan Singh (R0X4R) https://github.com/R0X4R (finder)
 
 
+## Blog RSS may disclose ACL-protected entries ## { #CVE-2026-111983 }
+
+CVE-2026-111983 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111983) [\[CVE json\]](./CVE-2026-111983.cve.json) [\[OSV json\]](./CVE-2026-111983.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:56:31.665Z_
+
+### Affected
+
+* Apache JSPWIKI at 3.0.0
+
+
+### Description
+
+Access Control List bypass in Default RSS Generator in Apache JSPWIKI 2.12.5 and earlier and 3.0.0 on all platforms allows access to information that may bypass page level access control lists via the RSS and ATOM feeds (if enabled).<br>Users are recommended to upgrade to version 2.12.6 or 3.0.1 which fixes this issue.
+
+### References
+* https://lists.apache.org/thread/7y2dgo7x1qgf8thdn5hbwyxnk5jx8v3s
+
+
+### Credits
+* Masumi Tanaka (finder)
+
+
 ## CsrfProtectionFilter not applied in 3.0.0 ## { #CVE-2026-82359 }
 
 CVE-2026-82359 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-82359) [\[CVE json\]](./CVE-2026-82359.cve.json) [\[OSV json\]](./CVE-2026-82359.osv.json)

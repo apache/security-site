@@ -19,6 +19,310 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security pages linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Code injection in wsdl2java-generated source via unescaped WSDL values ## { #CVE-2026-146495 }
+
+CVE-2026-146495 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-146495) [\[CVE json\]](./CVE-2026-146495.cve.json) [\[OSV json\]](./CVE-2026-146495.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:31:51.003Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+Apache CXF's wsdl2java tool (and the cxf-codegen-plugin Maven plugin) did not escape several values taken from the input WSDL before writing them into Java string literals and annotation values in the generated source. A WSDL author could include a double quote, a \u0022 unicode escape or a line break in the soap:address location, the definitions targetNamespace, a service or port name, a soapAction, or a WS-Addressing Action, and so add arbitrary Java code to the generated classes. That code runs with the privileges of the build when the generated sources are compiled and the classes are loaded, for example when the generated server stub is started, and in any application that uses the generated classes.<br><br>Exploitation requires generating code from an attacker-supplied or attacker-modified WSDL. A running CXF service is not affected.<br>Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.
+
+### References
+* https://github.com/apache/cxf/commit/c6640ac31956f1b4c63b708a0a7067ba967ea966
+* https://lists.apache.org/thread.html/dyk7jgk39f719k4gdxbwq1yk81pg1t52
+
+
+### Credits
+* This issue was reported by YongQin (finder)
+
+
+## Subject certificate constraints not applied to SAML tokens processed by SamlTokenInterceptor ## { #CVE-2026-145155 }
+
+CVE-2026-145155 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-145155) [\[CVE json\]](./CVE-2026-145155.cve.json) [\[OSV json\]](./CVE-2026-145155.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:31:39.367Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+When a SOAP endpoint is secured with a WS-SecurityPolicy SamlToken policy without a security binding, and the request is processed in the default (DOM, non-streaming) mode, the SamlTokenInterceptor validates the signature of the SAML assertion without applying the subject DN constraints configured via the security.subject.cert.constraints property. If the signature trust store contains a CA certificate, and security.subject.cert.constraints is used to restrict which certificates issued by that CA may sign SAML assertions (for example, to the certificate of a particular STS or IdP), then an attacker who holds the private key of any other certificate issued by that CA can sign an assertion with an arbitrary subject and attributes, and it will be accepted. The streaming (StAX) interceptor installed for the same policy enforces the constraints correctly.<div><br>Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14 which fix this issue.</div>
+
+### References
+* https://github.com/apache/cxf/commit/200e5586975b0c1b4890464588d9cb112a5c3d0e
+* https://lists.apache.org/thread.html/d5xl02g950clnpt4jmv062c1r3055bv2
+
+
+### Credits
+* Rongen Wang and Haobo Huang of NitroHex Security LLC (finder)
+
+
+## OAuth2 identity confusion in the encrypting data providers due to unescaped token serialization ## { #CVE-2026-145151 }
+
+CVE-2026-145151 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-145151) [\[CVE json\]](./CVE-2026-145151.cve.json) [\[OSV json\]](./CVE-2026-145151.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:31:23.596Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+In Apache CXF, the OAuth2 DefaultEncryptingOAuthDataProvider and DefaultEncryptingCodeDataProvider, and JoseSessionTokenProvider, serialize token, authorization code and session state using separator characters without escaping the values. A user whose login name contains one of these characters, or a client that supplies a crafted value in an authorization request, can cause the stored state to be read back with a different user subject, and so obtain an access token or authorization code for another user. Deployments using the JPA or JCache data providers or JWT access tokens are not affected.<div><br>Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue. Users who cannot upgrade can switch to the JPA or JCache data providers or to JWT access tokens.</div>
+
+### References
+* https://github.com/apache/cxf/commit/90ee02b3adc5edf701603fcc409052fb15764a92
+* https://lists.apache.org/thread.html/x7l5vwrhn9m3j2p9sn0665zwbt9bb2nd
+
+
+### Credits
+* This issue was reported by NitroHex Security LLC (finder)
+
+
+## SAML token restrictions not enforced for SamlToken policies without a security binding ## { #CVE-2026-141273 }
+
+CVE-2026-141273 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-141273) [\[CVE json\]](./CVE-2026-141273.cve.json) [\[OSV json\]](./CVE-2026-141273.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:31:00.552Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+When a SOAP endpoint’s WS-SecurityPolicy contains a SamlToken assertion but no Transport, Symmetric or Asymmetric binding, Apache CXF validates the SAML assertion without applying the configured audience restriction checks, the SAML OneTimeUse replay cache, or certificate revocation checking. As a result, a validly signed SAML assertion issued by a trusted issuer for a different service is accepted, and its subject becomes the authenticated caller. This happens in the default configuration, and explicitly setting security.audience-restrictions does not prevent it.<br>Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.
+
+### References
+* https://github.com/apache/cxf/commit/96973d0e3fcab2b64a64181ee251a1d3627a1f2c
+* https://lists.apache.org/thread.html/p0txr4kgnfb3ckz4rdoqh3g7orrrqwy2
+
+
+### Credits
+* This issue was reported by NitroHex Security LLC (finder)
+
+
+## JMS StreamMessage deserialization bypasses the allowObjectMessages restriction ## { #CVE-2026-135912 }
+
+CVE-2026-135912 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135912) [\[CVE json\]](./CVE-2026-135912.cve.json) [\[OSV json\]](./CVE-2026-135912.osv.json)
+
+
+
+_Last updated: 2026-12-14T11:32:48.013Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+Apache CXF’s JMS transport refuses inbound ObjectMessages unless allowObjectMessages is enabled, but it always read inbound StreamMessages with StreamMessage.readObject(). With JMS providers whose StreamMessage implementation can decode serialized Java objects, such as the RabbitMQ JMS client in its default configuration, an attacker who can publish messages to a destination consumed by a CXF JMS endpoint or client can trigger Java deserialization, even when allowObjectMessages is disabled. This happens before CXF’s security interceptors run. It may lead to remote code execution if a suitable gadget chain is on the classpath. Providers that limit StreamMessage to the primitive types the JMS specification allows are not affected. Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.
+
+### References
+* https://github.com/apache/cxf/commit/bfb81ca9f977f5ba8d63fdb94d3812730d257c4b
+* https://lists.apache.org/thread.html/5hv4h87ym0f9c3mx4gksk2obkpfob6m6
+
+
+### Credits
+* This issue was reported by whwlsfb (finder)
+
+
+## Denial of service via oversized sequence length in the CORBA binding ## { #CVE-2026-130642 }
+
+CVE-2026-130642 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-130642) [\[CVE json\]](./CVE-2026-130642.cve.json) [\[OSV json\]](./CVE-2026-130642.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:20:38.289Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+The CORBA binding read the length of a CORBA sequence from the incoming message and allocated memory for it before reading any of the data, without checking it against the sequence’s declared bound. An unauthenticated attacker could send a small request declaring a very large sequence, causing the server to allocate large amounts of memory and potentially exhausting the heap and making the service unavailable. A malicious server could do the same to a CXF CORBA client. Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.
+
+### References
+* https://github.com/apache/cxf/commit/667bbbb325043a29914ec27a5bbaf7fb9487f874
+* https://lists.apache.org/thread.html/k5kcytds1hm4flplc5rzlyg03qqjodks
+
+
+### Credits
+* This issue was found using Claude agents to study the security of open-source projects (finder)
+
+
+## Denial of service via oversized SOAP-encoded array in the Aegis databinding ## { #CVE-2026-130013 }
+
+CVE-2026-130013 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-130013) [\[CVE json\]](./CVE-2026-130013.cve.json) [\[OSV json\]](./CVE-2026-130013.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:20:16.993Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+<p>In Apache CXF, the Aegis databinding created SOAP-encoded arrays at the size declared in the message’s arrayType attribute, regardless of how many elements the message actually contained. An unauthenticated attacker could send a small request declaring a very large array, causing the server to allocate large amounts of memory. A few such requests could exhaust the heap and make the service unavailable, and on JVMs configured to exit on OutOfMemoryError a single request could terminate the process. Only services using the Aegis databinding with the SOAP 1.1 encoded type mapping (RPC/encoded) are affected.<br><br>Users are recommended to upgrade to versions 4.2.5 or 4.1.0 or 3.6.14, which limits the declared size of each array and the total declared size of all arrays in a message to 1,000,000 elements by default. The limits can be changed with the org.apache.cxf.aegis.encoded.maxArrayElements and org.apache.cxf.aegis.encoded.maxTotalArrayElements properties.</p>
+
+### References
+* https://github.com/apache/cxf/commit/1f94c64f7a4417bfd8679ca7695d50a8f66121e0
+* https://lists.apache.org/thread.html/fndpzm48j7hmyv5symymf74618otrg32
+
+
+### Credits
+* This issue was found using Claude agents to study the security of open-source projects (finder)
+
+
+## Denial of service via long MIME boundary in multipart messages ## { #CVE-2026-126696 }
+
+CVE-2026-126696 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-126696) [\[CVE json\]](./CVE-2026-126696.cve.json) [\[OSV json\]](./CVE-2026-126696.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:19:45.617Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+<p>When Apache CXF reads a multipart message, such as a SOAP message with attachments or an MTOM message, it searches the body for the MIME boundary named in the message. The time this search takes grows with the length of the boundary multiplied by the size of the body. CXF did not limit the boundary’s length, so an unauthenticated attacker could choose a very long boundary and send a large body built to defeat the search, using a lot of CPU time per request. A few such requests sent in parallel could make the service unavailable. CXF clients that read multipart responses are affected in the same way if the server is malicious.&nbsp;<span>Users are recommended to upgrade to 4.2.5, 4.1.10 or 3.6.14, which fix the issue.</span></p>
+
+### References
+* https://github.com/apache/cxf/commit/41752358c96ab98b1c24f4f5ac63ff0ef0320cd9
+* https://lists.apache.org/thread/qxhp24gtnbwqkbmn14ywhkrd7skwflz5
+
+
+### Credits
+* This issue was found by Claude agents to study the security of open-source projects (finder)
+
+
+## ClaimsAuthorizingInterceptor may skip @Claim requirements ## { #CVE-2026-123795 }
+
+CVE-2026-123795 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-123795) [\[CVE json\]](./CVE-2026-123795.cve.json) [\[OSV json\]](./CVE-2026-123795.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:19:20.589Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+In Apache CXF, ClaimsAuthorizingInterceptor stored @Claim rules by method name only, and recorded an empty rule for every method without a @Claim annotation. As a result, an unannotated overload could remove the claim requirements of an annotated method with the same name, and @Claim annotations declared on interfaces were ignored, allowing any authenticated caller to invoke the protected method regardless of their claims. Users are recommended to upgrade to 4.2.5, 4.1.10 or 3.6.14, which fix the issue.
+
+### References
+* https://github.com/apache/cxf/commit/7816e8e7022fb1a56f382e06fdcce9069797ef7c
+* https://lists.apache.org/thread.html/f3rc6mg9jt6fl3o4jg5c85424fvt4fjz
+
+
+## OAuthScopesFilter can apply the wrong @Scopes rule to overloaded or overridden methods ## { #CVE-2026-123794 }
+
+CVE-2026-123794 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-123794) [\[CVE json\]](./CVE-2026-123794.cve.json) [\[OSV json\]](./CVE-2026-123794.osv.json)
+
+
+
+_Last updated: 2026-12-14T11:31:53.248Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+In Apache CXF, OAuthScopesFilter stored @Scopes rules by method name only, so overloaded or overridden JAX-RS resource methods could share one rule. As a result, a method requiring a privileged scope could be invoked with a token holding only a weaker scope. Users are recommended to upgrade to 4.2.5, 4.1.10 or 3.6.14, which fix the issue.
+
+### References
+* https://github.com/apache/cxf/commit/832021f8e623721ec9e17e522f173fc915a366ee
+* https://lists.apache.org/thread.html/99y7v4vdjthvqq75n1m131cz3o2klg32
+
+
+### Credits
+* Abhishek Kushwaha(abhishekkushwaha4u) (finder)
+
+
+## JSONP callback parameter allows injection of attacker-controlled script ## { #CVE-2026-118950 }
+
+CVE-2026-118950 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-118950) [\[CVE json\]](./CVE-2026-118950.cve.json) [\[OSV json\]](./CVE-2026-118950.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:27:00.499Z_
+
+### Affected
+
+* Apache CXF from 4.2.0 before 4.2.5
+* Apache CXF from 4.0.0 before 4.1.10
+* Apache CXF before 3.6.14
+
+
+### Description
+
+<pre><code>The JSONP support in Apache CXF's JAX-RS providers (JsonpInInterceptor, JsonpPreStreamInterceptor and JsonpJaxrsWriterInterceptor) does not validate the callback name taken from the "_jsonp" query parameter. The value is written verbatim at the start of the response, which is served as JavaScript from the service's own origin.<br><br>An attacker who can get a victim to load such a URL can inject arbitrary JavaScript into the response, for example:<br><br>  GET /service/books/123?_jsonp=alert(document.domain)//<br><br>This can be used to get around a Content Security Policy that allows scripts from the service's origin (script-src 'self') when combined with an HTML injection on that origin, or to mount Reflected File Download attacks. Only deployments that have registered the JSONP interceptors are affected. They are not enabled by default.<br><br>Users are recommended to upgrade to versions 4.2.5 or 4.1.10 or 3.6.14, which fix this issue.</code></pre>
+
+### References
+* https://github.com/apache/cxf/commit/ea2c3ee57ceef29c6d79d609009cc153522e9136
+* https://lists.apache.org/thread.html/p88gg8sg17hoh14mfk1ohpr68c7x7283
+
+
+### Credits
+* This issue was independently found by Naveed Khan (independent security researcher) and Claude agents to study the security of open-source projects (finder)
+
+
 ## Prevent unbounded XML document size in StaxUtils by adding default element and character limits ## { #CVE-2026-108039 }
 
 CVE-2026-108039 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-108039) [\[CVE json\]](./CVE-2026-108039.cve.json) [\[OSV json\]](./CVE-2026-108039.osv.json)
