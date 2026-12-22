@@ -109,20 +109,843 @@
 </ul>
 <h1 id="advisories">Advisories</h1>
 <p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-150048">Excessive spamd processing time from crafted Message-ID header fields</h2>
+<p>CVE-2026-150048 <a href="https://cve.org/CVERecord?id=CVE-2026-150048">[CVE]</a> <a href="./CVE-2026-150048.cve.json">[CVE json]</a> <a href="./CVE-2026-150048.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:10:38.446Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin&rsquo;s spamd by sending a message with crafted Message-ID header fields.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-145774">Forged mail matches SPF welcomelist entries through crafted envelope addresses</h2>
+<p>CVE-2026-145774 <a href="https://cve.org/CVERecord?id=CVE-2026-145774">[CVE]</a> <a href="./CVE-2026-145774.cve.json">[CVE json]</a> <a href="./CVE-2026-145774.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:10:13.264Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>A remote attacker can get SPF welcomelist and DMARC passes for forged mail in SpamAssassin by sending a message with a crafted HELO name or crafted envelope addresses.<br>  This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-145765">Forged mail matches DKIM welcomelist entries through a crafted DKIM signature</h2>
+<p>CVE-2026-145765 <a href="https://cve.org/CVERecord?id=CVE-2026-145765">[CVE]</a> <a href="./CVE-2026-145765.cve.json">[CVE json]</a> <a href="./CVE-2026-145765.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:10:07.123Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<p>A remote attacker can get DKIM author signature and welcomelist passes for forged mail in SpamAssassin by sending a message with a crafted DKIM signature.<br>  This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>Özgün Kültekin, Wakefield (wakefield.co) (finder)</li>
+</ul>
+<h2 id="CVE-2026-141153">Bypass of DNS blocklist and sender authentication checks through crafted envelope addresses</h2>
+<p>CVE-2026-141153 <a href="https://cve.org/CVERecord?id=CVE-2026-141153">[CVE]</a> <a href="./CVE-2026-141153.cve.json">[CVE json]</a> <a href="./CVE-2026-141153.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:09:14.396Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.2 before 4.0.3</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<p>A remote attacker can bypass DNS blocklist checks and get SPF, DMARC, and welcomelist passes for forged mail in SpamAssassin by sending a message with crafted envelope addresses or with a crafted TLS client certificate.<br><span>This issue affects Apache SpamAssassin: from 3.0.2 before 4.0.3.<br></span><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue</span></p>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>Özgün Kültekin, Wakefield (wakefield.co) (finder)</li>
+</ul>
+<h2 id="CVE-2026-140458">World-writable user preference files after a failed AWL database open</h2>
+<p>CVE-2026-140458 <a href="https://cve.org/CVERecord?id=CVE-2026-140458">[CVE]</a> <a href="./CVE-2026-140458.cve.json">[CVE json]</a> <a href="./CVE-2026-140458.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:02:39.936Z</em></p>
+<h3 id="affected-4">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-4">Description</h3>
+<p>A local user can make spamd create other users&rsquo; preference files world-writable when spamd runs with &ndash;create-prefs and the auto-welcomelist database is shared between users with a permissive auto_welcomelist_file_mode.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-4">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-140344">SQL injection through the spamd user name with SQL user preferences</h2>
+<p>CVE-2026-140344 <a href="https://cve.org/CVERecord?id=CVE-2026-140344">[CVE]</a> <a href="./CVE-2026-140344.cve.json">[CVE json]</a> <a href="./CVE-2026-140344.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:03:24.077Z</em></p>
+<h3 id="affected-5">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-5">Description</h3>
+<p>A remote attacker can choose the user preferences applied to a message, or have it passed unscanned, by sending it to a crafted recipient address. This affects spamd reading user preferences from an SQL database through a driver that does not escape backslashes, such as DBD::ODBC with MySQL or MariaDB, at sites that pass recipient addresses to spamc as user names.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-5">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138680">Excessive scan time from crafted Received header fields</h2>
+<p>CVE-2026-138680 <a href="https://cve.org/CVERecord?id=CVE-2026-138680">[CVE]</a> <a href="./CVE-2026-138680.cve.json">[CVE json]</a> <a href="./CVE-2026-138680.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:15:27.731Z</em></p>
+<h3 id="affected-6">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-6">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption<span> </span><span>and bypass of spam scoring</span><span> in SpamAssassin by sending a message with crafted headers.</span><br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-6">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138601">Excessive scan time from crafted address headers</h2>
+<p>CVE-2026-138601 <a href="https://cve.org/CVERecord?id=CVE-2026-138601">[CVE]</a> <a href="./CVE-2026-138601.cve.json">[CVE json]</a> <a href="./CVE-2026-138601.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:16:13.575Z</em></p>
+<h3 id="affected-7">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-7">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption<span> </span><span>and bypass of spam scoring</span><span> in SpamAssassin by sending a message with crafted address headers.</span><br>  This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-7">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138587">Excessive scan time from a crafted HTML meta refresh tag</h2>
+<p>CVE-2026-138587 <a href="https://cve.org/CVERecord?id=CVE-2026-138587">[CVE]</a> <a href="./CVE-2026-138587.cve.json">[CVE json]</a> <a href="./CVE-2026-138587.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:19:09.077Z</em></p>
+<h3 id="affected-8">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-8">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption<span> </span><span>and bypass of spam scoring</span><span> in SpamAssassin by sending a message with a crafted HTML meta refresh tag.</span><br>  This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-8">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138548">Denial of service in spamd from hosts outside &ndash;allowed-ips</h2>
+<p>CVE-2026-138548 <a href="https://cve.org/CVERecord?id=CVE-2026-138548">[CVE]</a> <a href="./CVE-2026-138548.cve.json">[CVE json]</a> <a href="./CVE-2026-138548.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:10:30.088Z</em></p>
+<h3 id="affected-9">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-9">Description</h3>
+<p>A remote attacker who can connect to spamd from a host that &ndash;allowed-ips does not allow can cause a denial of service in SpamAssassin&rsquo;s spamd daemon by opening connections to it.<br>              This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>              Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-9">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138260">Excessive resource consumption from crafted nested MIME parts</h2>
+<p>CVE-2026-138260 <a href="https://cve.org/CVERecord?id=CVE-2026-138260">[CVE]</a> <a href="./CVE-2026-138260.cve.json">[CVE json]</a> <a href="./CVE-2026-138260.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:20:52.045Z</em></p>
+<h3 id="affected-10">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.3 before 4.0.3</li>
+</ul>
+<h3 id="description-10">Description</h3>
+<p>A remote attacker can cause excessive CPU and memory consumption in SpamAssassin by sending a message with crafted MIME parts.<br>  This issue affects Apache SpamAssassin: from 3.4.3 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-10">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138234">Excessive memory consumption from crafted From header fields</h2>
+<p>CVE-2026-138234 <a href="https://cve.org/CVERecord?id=CVE-2026-138234">[CVE]</a> <a href="./CVE-2026-138234.cve.json">[CVE json]</a> <a href="./CVE-2026-138234.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:20:38.856Z</em></p>
+<h3 id="affected-11">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.2 before 4.0.3</li>
+</ul>
+<h3 id="description-11">Description</h3>
+<p>A remote attacker can cause excessive memory consumption in SpamAssassin by sending a message with crafted From header fields.<br>  This issue affects Apache SpamAssassin: from 4.0.2 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-11">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138233">Excessive memory consumption from crafted address header fields</h2>
+<p>CVE-2026-138233 <a href="https://cve.org/CVERecord?id=CVE-2026-138233">[CVE]</a> <a href="./CVE-2026-138233.cve.json">[CVE json]</a> <a href="./CVE-2026-138233.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:20:31.562Z</em></p>
+<h3 id="affected-12">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-12">Description</h3>
+<p>A remote attacker can cause excessive memory consumption in SpamAssassin by sending a message with crafted address header fields, where Bayes is in use.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-12">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138228">Excessive DNS queries from a crafted message</h2>
+<p>CVE-2026-138228 <a href="https://cve.org/CVERecord?id=CVE-2026-138228">[CVE]</a> <a href="./CVE-2026-138228.cve.json">[CVE json]</a> <a href="./CVE-2026-138228.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:20:45.356Z</em></p>
+<h3 id="affected-13">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-13">Description</h3>
+<p>A remote attacker can use SpamAssassin to flood DNS blocklists and other name servers with queries by sending a crafted message.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-13">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-138116">Excessive scan time from crafted message header fields</h2>
+<p>CVE-2026-138116 <a href="https://cve.org/CVERecord?id=CVE-2026-138116">[CVE]</a> <a href="./CVE-2026-138116.cve.json">[CVE json]</a> <a href="./CVE-2026-138116.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:17:15.368Z</em></p>
+<h3 id="affected-14">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-14">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with crafted header fields.<br>  This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-14">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-137808">Excessive memory consumption from crafted messages</h2>
+<p>CVE-2026-137808 <a href="https://cve.org/CVERecord?id=CVE-2026-137808">[CVE]</a> <a href="./CVE-2026-137808.cve.json">[CVE json]</a> <a href="./CVE-2026-137808.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:19:39.479Z</em></p>
+<h3 id="affected-15">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.2 before 4.0.3</li>
+</ul>
+<h3 id="description-15">Description</h3>
+<p>A remote attacker can cause excessive memory consumption in SpamAssassin by sending crafted messages.<br>  This issue affects Apache SpamAssassin: from 3.4.2 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-15">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-137712">Excessive scan time from crafted From and Reply-To header fields</h2>
+<p>CVE-2026-137712 <a href="https://cve.org/CVERecord?id=CVE-2026-137712">[CVE]</a> <a href="./CVE-2026-137712.cve.json">[CVE json]</a> <a href="./CVE-2026-137712.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:16:27.855Z</em></p>
+<h3 id="affected-16">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-16">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with crafted header fields.<br>  This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-16">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-137332">Excessive scan time from a crafted MIME part header</h2>
+<p>CVE-2026-137332 <a href="https://cve.org/CVERecord?id=CVE-2026-137332">[CVE]</a> <a href="./CVE-2026-137332.cve.json">[CVE json]</a> <a href="./CVE-2026-137332.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:17:27.082Z</em></p>
+<h3 id="affected-17">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.1.0 before 4.0.3</li>
+</ul>
+<h3 id="description-17">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted MIME part header.<br>  This issue affects Apache SpamAssassin: from 3.1.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-17">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-137282">Excessive memory use from a crafted HTML message</h2>
+<p>CVE-2026-137282 <a href="https://cve.org/CVERecord?id=CVE-2026-137282">[CVE]</a> <a href="./CVE-2026-137282.cve.json">[CVE json]</a> <a href="./CVE-2026-137282.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:19:27.210Z</em></p>
+<h3 id="affected-18">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.2.0 before 4.0.3</li>
+</ul>
+<h3 id="description-18">Description</h3>
+<p>A remote attacker can cause excessive memory consumption and bypass of spam scanning in SpamAssassin by sending a message with a crafted HTML part.<br>  This issue affects Apache SpamAssassin: from 3.2.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-18">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134926">File writes with other users&rsquo; groups or root&rsquo;s group through spamd started as root</h2>
+<p>CVE-2026-134926 <a href="https://cve.org/CVERecord?id=CVE-2026-134926">[CVE]</a> <a href="./CVE-2026-134926.cve.json">[CVE json]</a> <a href="./CVE-2026-134926.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:02:13.846Z</em></p>
+<h3 id="affected-19">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.2 before 4.0.3</li>
+</ul>
+<h3 id="description-19">Description</h3>
+<p>A local user whose mail is scanned by spamd started as root can write to and read files of other users&rsquo; groups, and of root&rsquo;s group if spamd was started with it, in SpamAssassin.<br>  This issue affects Apache SpamAssassin: from 3.4.2 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-19">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134738">Rules removed from other users&rsquo; scans through one user&rsquo;s spamd preferences</h2>
+<p>CVE-2026-134738 <a href="https://cve.org/CVERecord?id=CVE-2026-134738">[CVE]</a> <a href="./CVE-2026-134738.cve.json">[CVE json]</a> <a href="./CVE-2026-134738.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:07:24.489Z</em></p>
+<h3 id="affected-20">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.3 before 4.0.3</li>
+</ul>
+<h3 id="description-20">Description</h3>
+<p>A user who can set their own preferences for spamd can stop rules from running on other users&rsquo; mail in SpamAssassin.<br>  This issue affects Apache SpamAssassin: from 3.4.3 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-20">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134737">Excessive scan time and memory use from crafted links</h2>
+<p>CVE-2026-134737 <a href="https://cve.org/CVERecord?id=CVE-2026-134737">[CVE]</a> <a href="./CVE-2026-134737.cve.json">[CVE json]</a> <a href="./CVE-2026-134737.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:19:21.083Z</em></p>
+<h3 id="affected-21">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-21">Description</h3>
+<p>A remote attacker can cause excessive CPU and memory consumption and bypass of spam scoring in SpamAssassin by sending a message with crafted links.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-21">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134736">Scan time limits reached through DNS lookups for crafted header fields</h2>
+<p>CVE-2026-134736 <a href="https://cve.org/CVERecord?id=CVE-2026-134736">[CVE]</a> <a href="./CVE-2026-134736.cve.json">[CVE json]</a> <a href="./CVE-2026-134736.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:10:52.835Z</em></p>
+<h3 id="affected-22">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.3.0 before 4.0.3</li>
+</ul>
+<h3 id="description-22">Description</h3>
+<p>A remote attacker can tie up SpamAssassin&rsquo;s scanning processes and bypass spam scoring by sending a message with crafted header fields.<br>  This issue affects Apache SpamAssassin: from 3.3.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-22">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134726">Spam scoring bypassed by a crafted MIME parameter with Perl Encode before 2.77</h2>
+<p>CVE-2026-134726 <a href="https://cve.org/CVERecord?id=CVE-2026-134726">[CVE]</a> <a href="./CVE-2026-134726.cve.json">[CVE json]</a> <a href="./CVE-2026-134726.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:08:20.983Z</em></p>
+<h3 id="affected-23">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.2 before 4.0.3</li>
+</ul>
+<h3 id="description-23">Description</h3>
+<p>A remote attacker can make SpamAssassin pass a message unscored, on systems with a version of Perl&rsquo;s Encode module before 2.77 (the version included with Perl 5.22 and older), by sending a message with a crafted MIME header field.<br>  This issue affects Apache SpamAssassin: from 4.0.2 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-23">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134724">Regular expression injection from a crafted X-Spam-Prev- header field</h2>
+<p>CVE-2026-134724 <a href="https://cve.org/CVERecord?id=CVE-2026-134724">[CVE]</a> <a href="./CVE-2026-134724.cve.json">[CVE json]</a> <a href="./CVE-2026-134724.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:05:42.648Z</em></p>
+<h3 id="affected-24">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-24">Description</h3>
+<p>A remote attacker can cause excessive memory and CPU consumption in SpamAssassin&rsquo;s learning and markup removal tools, stopping learning runs, by sending a message with an X-Spam-Prev- header field whose name SpamAssassin uses as a regular expression.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-24">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134723">Excessive scan time from a crafted address in a header field</h2>
+<p>CVE-2026-134723 <a href="https://cve.org/CVERecord?id=CVE-2026-134723">[CVE]</a> <a href="./CVE-2026-134723.cve.json">[CVE json]</a> <a href="./CVE-2026-134723.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:15:39.095Z</em></p>
+<h3 id="affected-25">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.3.0 before 4.0.3</li>
+</ul>
+<h3 id="description-25">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted header field.<br>  This issue affects Apache SpamAssassin: from 3.3.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-25">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134653">Regular expression injection from a crafted To header field</h2>
+<p>CVE-2026-134653 <a href="https://cve.org/CVERecord?id=CVE-2026-134653">[CVE]</a> <a href="./CVE-2026-134653.cve.json">[CVE json]</a> <a href="./CVE-2026-134653.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:05:36.677Z</em></p>
+<h3 id="affected-26">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-26">Description</h3>
+<p>A remote attacker can cause excessive memory and CPU consumption in SpamAssassin, ending scans, stopping spamd and bypassing spam scanning, by sending a message with a To header field that SpamAssassin uses as a regular expression.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-26">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-134621">Excessive scan time from a crafted Received header field</h2>
+<p>CVE-2026-134621 <a href="https://cve.org/CVERecord?id=CVE-2026-134621">[CVE]</a> <a href="./CVE-2026-134621.cve.json">[CVE json]</a> <a href="./CVE-2026-134621.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:15:20.283Z</em></p>
+<h3 id="affected-27">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-27">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted header field.<br>  This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-27">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-133962">spamd functions called through one user&rsquo;s preferences</h2>
+<p>CVE-2026-133962 <a href="https://cve.org/CVERecord?id=CVE-2026-133962">[CVE]</a> <a href="./CVE-2026-133962.cve.json">[CVE json]</a> <a href="./CVE-2026-133962.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:02:05.429Z</em></p>
+<h3 id="affected-28">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.0 before 4.0.3</li>
+</ul>
+<h3 id="description-28">Description</h3>
+<p>A user who can set their own preferences for spamd can call internal functions of spamd, and so end scans of other users&rsquo; mail, in SpamAssassin.<br>  This issue affects Apache SpamAssassin: from 3.4.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-28">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-133550">Code execution from crafted rule configuration files in sa-compile</h2>
+<p>CVE-2026-133550 <a href="https://cve.org/CVERecord?id=CVE-2026-133550">[CVE]</a> <a href="./CVE-2026-133550.cve.json">[CVE json]</a> <a href="./CVE-2026-133550.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:01:42.661Z</em></p>
+<h3 id="affected-29">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.0 before 4.0.3</li>
+</ul>
+<h3 id="description-29">Description</h3>
+<p>Malicious rule configuration files can make sa-compile run arbitrary code in SpamAssassin.<br>  This issue affects Apache SpamAssassin: from 3.4.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-29">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-133529">Plugin restriction of sa-update bypassed by a rules channel</h2>
+<p>CVE-2026-133529 <a href="https://cve.org/CVERecord?id=CVE-2026-133529">[CVE]</a> <a href="./CVE-2026-133529.cve.json">[CVE json]</a> <a href="./CVE-2026-133529.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:01:57.946Z</em></p>
+<h3 id="affected-30">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.2.0 before 4.0.3</li>
+</ul>
+<h3 id="description-30">Description</h3>
+<p>A rules update channel can make SpamAssassin load and run code from its update even when sa-update is run without the option that allows plugins.<br>  This issue affects Apache SpamAssassin: from 3.2.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-30">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-133506">Installed rule files replaced through tampered DNS answers to sa-update</h2>
+<p>CVE-2026-133506 <a href="https://cve.org/CVERecord?id=CVE-2026-133506">[CVE]</a> <a href="./CVE-2026-133506.cve.json">[CVE json]</a> <a href="./CVE-2026-133506.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:01:52.042Z</em></p>
+<h3 id="affected-31">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.0 before 4.0.3</li>
+</ul>
+<h3 id="description-31">Description</h3>
+<p>An attacker who can tamper with the DNS answers that sa-update receives can make it install unsigned rule files in SpamAssassin.<br>  This issue affects Apache SpamAssassin: from 3.4.0 before 4.0.3.<br>  Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-31">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-133485">Code execution as root through one user&rsquo;s spamd preferences</h2>
+<p>CVE-2026-133485 <a href="https://cve.org/CVERecord?id=CVE-2026-133485">[CVE]</a> <a href="./CVE-2026-133485.cve.json">[CVE json]</a> <a href="./CVE-2026-133485.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:01:27.302Z</em></p>
+<h3 id="affected-32">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.2 before 4.0.3</li>
+</ul>
+<h3 id="description-32">Description</h3>
+<p>A user who can set their own preferences for spamd can change the settings used to scan other users' mail in SpamAssassin from 3.4.2, and from 4.0.0 can run arbitrary code in spamd, as root when spamd is started as root.<br><span>This issue affects Apache SpamAssassin: from 3.4.2 before 4.0.3.<br></span><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</span></p>
+<h3 id="references-32">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120396">Locking of shared databases changed through one user&rsquo;s spamd preferences</h2>
+<p>CVE-2026-120396 <a href="https://cve.org/CVERecord?id=CVE-2026-120396">[CVE]</a> <a href="./CVE-2026-120396.cve.json">[CVE json]</a> <a href="./CVE-2026-120396.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:06:20.628Z</em></p>
+<h3 id="affected-33">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-33">Description</h3>
+<p>A user who can set their own preferences for spamd can make other users&rsquo; scans lock shared databases in a way that does not exclude other processes in SpamAssassin.<br>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-33">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120395">Spam scoring of other users&rsquo; mail changed through one user&rsquo;s spamd preferences</h2>
+<p>CVE-2026-120395 <a href="https://cve.org/CVERecord?id=CVE-2026-120395">[CVE]</a> <a href="./CVE-2026-120395.cve.json">[CVE json]</a> <a href="./CVE-2026-120395.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:06:10.181Z</em></p>
+<h3 id="affected-34">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.3.0 before 4.0.3</li>
+</ul>
+<h3 id="description-34">Description</h3>
+<p>A user who can set their own preferences for spamd can change how other users&rsquo; mail is scored in SpamAssassin.<br>This issue affects Apache SpamAssassin: from 3.3.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-34">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120393">Other users&rsquo; DNS lookups controlled through one user&rsquo;s spamd preferences</h2>
+<p>CVE-2026-120393 <a href="https://cve.org/CVERecord?id=CVE-2026-120393">[CVE]</a> <a href="./CVE-2026-120393.cve.json">[CVE json]</a> <a href="./CVE-2026-120393.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:05:55.358Z</em></p>
+<h3 id="affected-35">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.3.1 before 4.0.3</li>
+</ul>
+<h3 id="description-35">Description</h3>
+<p>A user who can set their own preferences for spamd can control or disable the DNS-based tests applied to other users&rsquo; mail in SpamAssassin.<br>This issue affects Apache SpamAssassin: from 3.3.1 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-35">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120392">Other users&rsquo; welcomelists changed through one user&rsquo;s spamd preferences</h2>
+<p>CVE-2026-120392 <a href="https://cve.org/CVERecord?id=CVE-2026-120392">[CVE]</a> <a href="./CVE-2026-120392.cve.json">[CVE json]</a> <a href="./CVE-2026-120392.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:05:48.236Z</em></p>
+<h3 id="affected-36">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-36">Description</h3>
+<p>A user who can set their own preferences for spamd can add senders to other users&rsquo; welcomelists in SpamAssassin.<br>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-36">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120193">Scan time limits bypassed by crafted message header fields</h2>
+<p>CVE-2026-120193 <a href="https://cve.org/CVERecord?id=CVE-2026-120193">[CVE]</a> <a href="./CVE-2026-120193.cve.json">[CVE json]</a> <a href="./CVE-2026-120193.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:10:44.466Z</em></p>
+<h3 id="affected-37">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.0 before 4.0.3</li>
+</ul>
+<h3 id="description-37">Description</h3>
+<p>A remote attacker can make SpamAssassin take much longer than its configured time limits to scan a message, tying up its processes, by sending a message with crafted header fields.<br>This issue affects Apache SpamAssassin: from 3.4.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-37">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120183">Excessive scan time from crafted quoted-printable content</h2>
+<p>CVE-2026-120183 <a href="https://cve.org/CVERecord?id=CVE-2026-120183">[CVE]</a> <a href="./CVE-2026-120183.cve.json">[CVE json]</a> <a href="./CVE-2026-120183.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:17:53.049Z</em></p>
+<h3 id="affected-38">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-38">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with crafted quoted-printable content.<br>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-38">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120182">spamc delivers a message unscanned when spamd&rsquo;s reply is too large</h2>
+<p>CVE-2026-120182 <a href="https://cve.org/CVERecord?id=CVE-2026-120182">[CVE]</a> <a href="./CVE-2026-120182.cve.json">[CVE json]</a> <a href="./CVE-2026-120182.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:07:56.191Z</em></p>
+<h3 id="affected-39">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-39">Description</h3>
+<p>A remote attacker can make spamc pass a spam message through unscanned, even when spamc is set not to fail open, by sending a large message with a long Subject header.<br>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-39">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120181">Excessive scan time from a crafted MIME part header</h2>
+<p>CVE-2026-120181 <a href="https://cve.org/CVERecord?id=CVE-2026-120181">[CVE]</a> <a href="./CVE-2026-120181.cve.json">[CVE json]</a> <a href="./CVE-2026-120181.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:17:21.254Z</em></p>
+<h3 id="affected-40">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.2 before 4.0.3</li>
+</ul>
+<h3 id="description-40">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption in SpamAssassin by sending a message with a crafted MIME part header.<br>This issue affects Apache SpamAssassin: from 4.0.2 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-40">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-120137">Excessive scan time from a crafted HTML style</h2>
+<p>CVE-2026-120137 <a href="https://cve.org/CVERecord?id=CVE-2026-120137">[CVE]</a> <a href="./CVE-2026-120137.cve.json">[CVE json]</a> <a href="./CVE-2026-120137.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:19:03.977Z</em></p>
+<h3 id="affected-41">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.2.0 before 4.0.3</li>
+</ul>
+<h3 id="description-41">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted HTML style.<br>This issue affects Apache SpamAssassin: from 3.2.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-41">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-119464">Excessive scan time from a crafted HTML attribute</h2>
+<p>CVE-2026-119464 <a href="https://cve.org/CVERecord?id=CVE-2026-119464">[CVE]</a> <a href="./CVE-2026-119464.cve.json">[CVE json]</a> <a href="./CVE-2026-119464.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:18:57.762Z</em></p>
+<h3 id="affected-42">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-42">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted HTML attribute.<br>This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-42">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-119456">Excessive scan time from a crafted message header</h2>
+<p>CVE-2026-119456 <a href="https://cve.org/CVERecord?id=CVE-2026-119456">[CVE]</a> <a href="./CVE-2026-119456.cve.json">[CVE json]</a> <a href="./CVE-2026-119456.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:16:51.063Z</em></p>
+<h3 id="affected-43">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.1.2 before 4.0.3</li>
+</ul>
+<h3 id="description-43">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted header.<br>This issue affects Apache SpamAssassin: from 3.1.2 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-43">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-119455">Excessive scan time from crafted message header fields</h2>
+<p>CVE-2026-119455 <a href="https://cve.org/CVERecord?id=CVE-2026-119455">[CVE]</a> <a href="./CVE-2026-119455.cve.json">[CVE json]</a> <a href="./CVE-2026-119455.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:16:42.673Z</em></p>
+<h3 id="affected-44">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.1.2 before 4.0.3</li>
+</ul>
+<h3 id="description-44">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption in SpamAssassin by sending a message with crafted header fields.<br>This issue affects Apache SpamAssassin: from 3.1.2 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-44">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-119454">Excessive scan time from a crafted message header field</h2>
+<p>CVE-2026-119454 <a href="https://cve.org/CVERecord?id=CVE-2026-119454">[CVE]</a> <a href="./CVE-2026-119454.cve.json">[CVE json]</a> <a href="./CVE-2026-119454.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:16:36.813Z</em></p>
+<h3 id="affected-45">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.1.2 before 4.0.3</li>
+</ul>
+<h3 id="description-45">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted header field.<br>This issue affects Apache SpamAssassin: from 3.1.2 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.<br></p>
+<h3 id="references-45">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-118980">Excessive scan time from a crafted attachment with ExtractText enabled</h2>
+<p>CVE-2026-118980 <a href="https://cve.org/CVERecord?id=CVE-2026-118980">[CVE]</a> <a href="./CVE-2026-118980.cve.json">[CVE json]</a> <a href="./CVE-2026-118980.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:18:16.906Z</em></p>
+<h3 id="affected-46">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-46">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin, when the ExtractText plugin is enabled, by sending a message with a crafted attachment.<br>This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-46">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-118473">Excessive scan time from a crafted address header field</h2>
+<p>CVE-2026-118473 <a href="https://cve.org/CVERecord?id=CVE-2026-118473">[CVE]</a> <a href="./CVE-2026-118473.cve.json">[CVE json]</a> <a href="./CVE-2026-118473.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:15:33.848Z</em></p>
+<h3 id="affected-47">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-47">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted address header field.<br><span>This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br></span><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</span></p>
+<h3 id="references-47">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-118416">Excessive scan time from a crafted Received header field</h2>
+<p>CVE-2026-118416 <a href="https://cve.org/CVERecord?id=CVE-2026-118416">[CVE]</a> <a href="./CVE-2026-118416.cve.json">[CVE json]</a> <a href="./CVE-2026-118416.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:15:11.680Z</em></p>
+<h3 id="affected-48">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.2 before 4.0.3</li>
+</ul>
+<h3 id="description-48">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted Received header field.<br><span>This issue affects Apache SpamAssassin: from 3.0.2 before 4.0.3.<br></span><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</span></p>
+<h3 id="references-48">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-118362">Excessive scan time from crafted Received header fields</h2>
+<p>CVE-2026-118362 <a href="https://cve.org/CVERecord?id=CVE-2026-118362">[CVE]</a> <a href="./CVE-2026-118362.cve.json">[CVE json]</a> <a href="./CVE-2026-118362.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:12:13.341Z</em></p>
+<h3 id="affected-49">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-49">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with crafted header fields.<br><span>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br></span><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</span></p>
+<h3 id="references-49">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-117484">spamc protocol header injection</h2>
+<p>CVE-2026-117484 <a href="https://cve.org/CVERecord?id=CVE-2026-117484">[CVE]</a> <a href="./CVE-2026-117484.cve.json">[CVE json]</a> <a href="./CVE-2026-117484.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:05:29.262Z</em></p>
+<h3 id="affected-50">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-50">Description</h3>
+<div><div><span>Improper neutralization of CRLF sequences ('CRLF Injection') vulnerability in Apache SpamAssassin spamc.<br>A username containing CR/LF characters can inject additional headers into the spamd protocol request.</span></div></div><p></p><p>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.</p><p>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-50">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-117483">denial of service in OLEVBMacro plugin</h2>
+<p>CVE-2026-117483 <a href="https://cve.org/CVERecord?id=CVE-2026-117483">[CVE]</a> <a href="./CVE-2026-117483.cve.json">[CVE json]</a> <a href="./CVE-2026-117483.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:21:01.086Z</em></p>
+<h3 id="affected-51">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.3 before 4.0.3</li>
+</ul>
+<h3 id="description-51">Description</h3>
+<div><div><span>Improper handling of highly compressed data ('Data Amplification') vulnerability in the Apache SpamAssassin OLEVBMacro plugin.<br>A crafted email attachment can cause excessive cpu consumption during scanning.</span></div></div><p></p><p>This issue affects Apache SpamAssassin: from 3.4.3 before 4.0.3.</p><p>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-51">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>Giovanni Bechis (finder)</li>
+</ul>
+<h2 id="CVE-2026-117482">Path traversal in <code>spamd --virtual-config-dir</code></h2>
+<p>CVE-2026-117482 <a href="https://cve.org/CVERecord?id=CVE-2026-117482">[CVE]</a> <a href="./CVE-2026-117482.cve.json">[CVE json]</a> <a href="./CVE-2026-117482.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:03:07.508Z</em></p>
+<h3 id="affected-52">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-52">Description</h3>
+<div><div><span>Improper limitation of a pathname to a restricted directory ('Path Traversal') vulnerability in Apache SpamAssassin spamd.</span></div><div><span>When --virtual-config-dir is used, a crafted username can make spamd read preferences from, and store per-user data in, directories outside the configured tree.</span></div></div><p></p><p>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.</p><p>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-52">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>Giovanni Bechis (finder)</li>
+</ul>
+<h2 id="CVE-2026-117481">LDAP filter injection in spamd user preferences lookup</h2>
+<p>CVE-2026-117481 <a href="https://cve.org/CVERecord?id=CVE-2026-117481">[CVE]</a> <a href="./CVE-2026-117481.cve.json">[CVE json]</a> <a href="./CVE-2026-117481.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:05:03.842Z</em></p>
+<h3 id="affected-53">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-53">Description</h3>
+<div><div><span>Improper neutralization of special elements used in an LDAP query ('LDAP Injection') vulnerability in Apache SpamAssassin spamd.<br>When user preferences are loaded from LDAP, a crafted username can alter the search filter and cause the preferences of other users to be loaded.</span></div><br><div><span>This issue affects Apache SpamAssassin: from 3.0.0 through 4.0.2.</span></div><br></div><p>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-53">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-4">Credits</h3>
+<ul>
+<li>Giovanni Bechis (finder)</li>
+</ul>
+<h2 id="CVE-2026-117480">SQL injection in spamd user preferences with user_scores_sql_custom_query</h2>
+<p>CVE-2026-117480 <a href="https://cve.org/CVERecord?id=CVE-2026-117480">[CVE]</a> <a href="./CVE-2026-117480.cve.json">[CVE json]</a> <a href="./CVE-2026-117480.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:03:16.231Z</em></p>
+<h3 id="affected-54">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-54">Description</h3>
+<div><div><span>Improper neutralization of special elements used in an SQL command ('SQL Injection') vulnerability in Apache SpamAssassin spamd.<br>When a custom user preferences SQL query is configured, a crafted username can inject SQL, allowing access to other users' preferences or execution of arbitrary SQL statements with the privileges of the preferences database account.</span></div><br><div><span>This issue affects Apache SpamAssassin: from 3.0.0 through 4.0.2.<br><br></span></div></div><p>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-54">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-5">Credits</h3>
+<ul>
+<li>Giovanni Bechis (finder)</li>
+</ul>
+<h2 id="CVE-2026-116373">Denial of service in spamd when SSL is enabled</h2>
+<p>CVE-2026-116373 <a href="https://cve.org/CVERecord?id=CVE-2026-116373">[CVE]</a> <a href="./CVE-2026-116373.cve.json">[CVE json]</a> <a href="./CVE-2026-116373.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:10:21.706Z</em></p>
+<h3 id="affected-55">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-55">Description</h3>
+<p>A remote attacker who can connect to spamd can cause a denial of service in SpamAssassin's spamd daemon, when it runs with SSL enabled, by opening SSL connections to it.<br><span>This issue affects Apache SpamAssassin: before 4.0.3.<br></span><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</span></p><p><span>Until they can upgrade, users can use a firewall to allow connections to the spamd SSL port only from trusted IP addresses, which limits possible attackers to those addresses. spamd's own&nbsp;&nbsp;</span><span>--allowed-ips option does not provide this protection.</span></p>
+<h3 id="references-55">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h2 id="CVE-2026-115944">Excessive scan time from crafted message header fields</h2>
+<p>CVE-2026-115944 <a href="https://cve.org/CVERecord?id=CVE-2026-115944">[CVE]</a> <a href="./CVE-2026-115944.cve.json">[CVE json]</a> <a href="./CVE-2026-115944.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:11:00.465Z</em></p>
+<h3 id="affected-56">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-56">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with crafted header fields.<div><p>This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.<br><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</span></p></div></p>
+<h3 id="references-56">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-6">Credits</h3>
+<ul>
+<li>Arno Pol (finder)</li>
+</ul>
+<h2 id="CVE-2026-115939">Excessive scan time from crafted message content</h2>
+<p>CVE-2026-115939 <a href="https://cve.org/CVERecord?id=CVE-2026-115939">[CVE]</a> <a href="./CVE-2026-115939.cve.json">[CVE json]</a> <a href="./CVE-2026-115939.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:17:35.276Z</em></p>
+<h3 id="affected-57">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-57">Description</h3>
+<p>A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted body or headers.<br><span>This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.<br></span><span>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</span></p>
+<h3 id="references-57">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-7">Credits</h3>
+<ul>
+<li>Arno Pol (finder)</li>
+</ul>
+<h2 id="CVE-2026-92875">Excessive CPU and memory use from UTF-16 text parts</h2>
+<p>CVE-2026-92875 <a href="https://cve.org/CVERecord?id=CVE-2026-92875">[CVE]</a> <a href="./CVE-2026-92875.cve.json">[CVE json]</a> <a href="./CVE-2026-92875.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:19:15.313Z</em></p>
+<h3 id="affected-58">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 3.4.2 before 4.0.3</li>
+</ul>
+<h3 id="description-58">Description</h3>
+<p>A remote attacker can cause extreme CPU and memory consumption in 
+SpamAssassin by sending a crafted message containing a text part that declares a
+ `UTF-16` charset.</p><p>This issue affects Apache SpamAssassin: from 3.4.2 before 4.0.3.</p><p>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-58">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-8">Credits</h3>
+<ul>
+<li>Ho1aAs <a href="mailto:xxy010605@gmail.com">xxy010605@gmail.com</a> (finder)</li>
+</ul>
+<h2 id="CVE-2026-92866">Code execution from rulesets evading sa-update checks</h2>
+<p>CVE-2026-92866 <a href="https://cve.org/CVERecord?id=CVE-2026-92866">[CVE]</a> <a href="./CVE-2026-92866.cve.json">[CVE json]</a> <a href="./CVE-2026-92866.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T16:01:04.246Z</em></p>
+<h3 id="affected-59">Affected</h3>
+<ul>
+<li>Apache SpamAssassin from 4.0.0 before 4.0.3</li>
+</ul>
+<h3 id="description-59">Description</h3>
+<p>`sa-update` is supposed to neutralize directives in downloaded rulesets 
+that can load code or run commands unless `--allowplugins` is given, it's possible to evade the checks and execute code as root user.<br><br>This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.</p><p>Users are recommended to upgrade to version 4.0.3, which fixes the issue.</p>
+<h3 id="references-59">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99">https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99</a></li>
+</ul>
+<h3 id="credits-9">Credits</h3>
+<ul>
+<li>Ho1aAs <a href="mailto:xxy010605@gmail.com">xxy010605@gmail.com</a> (finder)</li>
+</ul>
 <h2 id="CVE-2020-1946">Apache SpamAssassin has an OS Command Injection vulnerability</h2>
 <p>CVE-2020-1946 <a href="https://cve.org/CVERecord?id=CVE-2020-1946">[CVE]</a> <a href="./CVE-2020-1946.cve.json">[CVE json]</a> <a href="./CVE-2020-1946.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2021-03-25T09:15:51.926Z</em></p>
-<h3 id="affected">Affected</h3>
+<h3 id="affected-60">Affected</h3>
 <ul>
 <li>Apache SpamAssassin from Apache SpamAssassin before 3.4.5</li>
 </ul>
-<h3 id="description">Description</h3>
+<h3 id="description-60">Description</h3>
 <p>In Apache SpamAssassin before 3.4.5, malicious rule configuration (.cf) files can be configured to run system commands without any output or errors. With this, exploits can be injected in a number of scenarios.  In addition to upgrading to SA version 3.4.5, users should only use update channels or 3rd party .cf files from trusted places.</p>
-<h3 id="references">References</h3>
+<h3 id="references-60">References</h3>
 <ul>
 <li><a href="https://s.apache.org/3r1wh">https://s.apache.org/3r1wh</a></li>
 </ul>
-<h3 id="credits">Credits</h3>
+<h3 id="credits-10">Credits</h3>
 <ul>
 <li>Apache SpamAssassin would like to thank Damian Lukowski at credativ for ethically reporting this issue.</li>
 </ul>

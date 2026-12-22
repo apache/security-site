@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta name="generator" content="Hugo 0.111.3">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Apache StormCrawler security advisories </title>
+
+  
+  <meta name="description" content="Security information for Apache StormCrawler"> 
+  
+  
+  
+  
+  
+  <meta name="robots" content="noindex">
+  
+
+  
+
+  <meta name="author" content="">
+
+
+  <meta property="og:title" content="Apache StormCrawler security advisories" />
+<meta property="og:description" content="Security information for Apache StormCrawler" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://security.apache.org/projects/stormcrawler/" />
+
+  
+
+
+
+
+  
+  
+   <link href="/projects/stormcrawler/index.xml" rel="alternate" type="application/rss+xml" title="Apache Security Team" /> 
+
+  <link rel="canonical" href="https://security.apache.org/projects/stormcrawler/">  
+
+  <link href="/css/font.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.min.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.legenda.css" rel="stylesheet" type="text/css">
+  <link href="/css/highlight.css" rel="stylesheet" type="text/css">
+  <link href="/css/main.css" rel="stylesheet" type="text/css">
+  
+
+ <link href="/css/custom.css" rel="stylesheet" type="text/css">
+
+  <script src="/js/jquery-2.1.4.min.js" type="text/javascript">
+  </script>
+
+  <script type="text/javascript" src="/js/tocbot.min.js"></script>
+</head>
+
+
+<body class="page-kube">
+  <header> <div class="show-sm">
+    <div id="nav-toggle-box">
+      <div id="nav-toggle-brand">
+        <a href="/">Apache Security Team</a>
+      </div><a data-component="toggleme" data-target="#top" href="#" id="nav-toggle"><i class="kube-menu"></i></a>
+    </div>
+  </div>
+  <div class="hide-sm" id="top">
+    <div id="top-brand">
+      <a href="/" title="home">Apache Security Team</a>
+    </div>
+    <nav id="top-nav-main">
+      <ul>
+       
+       
+    <li><a href="/blog" >Blog</a></li>
+    
+    <li><a href="https://www.apache.org/licenses/" >License</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/sponsorship.html" >Sponsorship</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/thanks.html" >Thanks</a></li>
+    
+    <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" >Privacy</a></li>
+    
+    <li><a href="https://www.apache.org" >Apache</a></li>
+    
+      </ul>
+    </nav>
+    <nav id="top-nav-extra"> 
+      <ul>
+          
+      </ul>
+    </nav>
+  </div>
+ </header>
+  <main>
+
+<div id="hero" class="wrap">
+  <h1>Apache StormCrawler security advisories</h1>
+    <p>Security information for Apache StormCrawler</p>
+</div>
+<div id="project-box">
+<div id="project">
+
+ <h1 id="reporting">Reporting</h1>
+<p>Do you want to disclose a potential security issue for Apache StormCrawler? Send your report to the <a href="mailto:security@apache.org?subject=StormCrawler">Apache Security Team</a>.</p>
+<p>You can read more about the security policy on:</p>
+<ul>
+<li><a href="https://stormcrawler.apache.org/security/">Apache StormCrawler security model</a></li>
+</ul>
+<h1 id="advisories">Advisories</h1>
+<p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-82446">Server-Side Request Forgery and Cross-Origin Credential Disclosure via robots.txt Redirect Handling</h2>
+<p>CVE-2026-82446 <a href="https://cve.org/CVERecord?id=CVE-2026-82446">[CVE]</a> <a href="./CVE-2026-82446.cve.json">[CVE json]</a> <a href="./CVE-2026-82446.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:40:43.267Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache StormCrawler from 3.0.0 before 4.0.0</li>
+</ul>
+<h3 id="description">Description</h3>
+<p><b>Description</b><br><br>When StormCrawler fetches a host&rsquo;s <code>/robots.txt</code> and receives a redirect, <code>HttpRobotRulesParser</code><br>resolves the <code>Location</code> header and re-fetches the target for up to five hops. The loop checks neither<br>the scheme, the host nor the port of the resolved target, and it is not governed by<br><code>http.allow.redirects</code>, which only affects the page fetch. A crawled site can therefore point the<br>robots.txt fetch at any address reachable from the fetcher worker, including loopback interfaces,<br>private ranges and cloud metadata endpoints. Every crawled URL triggers a robots.txt fetch on a cache<br>miss, so no unusual configuration is required to reach the loop.<br><br>The fetched body is only parsed as robots rules and is not returned to the caller, so the read itself<br>is blind. The more direct impact is on credentials: the okhttp protocol applies its configured request<br>headers, including the <code>Authorization</code> header built from <code>http.basicauth.user</code> and<br><code>http.basicauth.password</code> and anything in <code>http.custom.headers</code>, to every request it makes. Because<br>StormCrawler follows the redirect itself and issues a new request, okhttp&rsquo;s own removal of the<br><code>Authorization</code> header across a host change does not apply, and the operator&rsquo;s crawl credentials are<br>delivered to the host the redirect names.<br><br>The connection-time IP filter, <code>http.filter.ipaddress.include</code> and <code>http.filter.ipaddress.exclude</code>, is<br>installed as an okhttp network interceptor on the same client and does apply to these hops when it is<br>configured. It ships with no rules, which is why the path is reachable in a default configuration. URL<br>filtering never applies, because the robots.txt fetch does not pass through the outlink filter chain.<br><br><b>Mitigation</b><br><br>Upgrade to 4.0.0, where a robots.txt redirect is followed only when the target uses http or https and<br>shares scheme, host and port with the URL it was reached from. Deployments that legitimately serve<br>robots.txt through a cross-host redirect can restore the previous behaviour with<br><code>http.robots.redirect.crosshost.allow</code>.<br><br>Users who cannot upgrade immediately should set <code>http.filter.ipaddress.exclude</code> to cover loopback,<br>private, link-local and CGNAT ranges, which is enforced after DNS resolution and therefore also on<br>redirect hops. Operators who configure <code>http.basicauth.*</code> or <code>http.custom.headers</code> for a crawl should<br>assume those credentials may have been sent to third-party hosts and rotate them, and should scope<br>credentials by running a separate topology per origin.<br><br><b>Credit</b><br><br>Independently reported to the Apache StormCrawler PMC by n0mi1k, with a proof of concept.<br><br>Also found by the ASF &ndash; using Claude agents to study the security of open-source projects, validated<br>and reported by Apache StormCrawler.<br></p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/mzwkqcr85tvvobvs51hdxlvmcvrrwr7d">https://lists.apache.org/thread/mzwkqcr85tvvobvs51hdxlvmcvrrwr7d</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+<li>The ASF using Claude Agents (finder)</li>
+</ul>
+<h2 id="CVE-2026-82445">Crawled Content Injects Crawler Control Metadata via the SQL Status Store</h2>
+<p>CVE-2026-82445 <a href="https://cve.org/CVERecord?id=CVE-2026-82445">[CVE]</a> <a href="./CVE-2026-82445.cve.json">[CVE json]</a> <a href="./CVE-2026-82445.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:39:15.979Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache StormCrawler from 3.0.0 before 4.0.0</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p> <b>Description</b><br><br>The SQL status backend serialises per-URL metadata into a single column by concatenating a tabulation,<br>the key, an equals sign and the value, with no escaping. On read-back the string is split on the same<br>two characters, so the round trip is not injective: a value that contains a tabulation returns as one<br>or more additional keys that were never written.<br><br>Values on that path are supplied by crawled servers. <code>FetcherBolt</code> records the raw <code>Location</code> header of<br>a redirect as <code>_redirTo</code>, and <code>_redirTo</code> is part of the default <code>metadata.persist</code> set, so a redirect<br>whose <code>Location</code> contains a tabulation followed by <code>key=value</code> pairs introduces those keys into the<br>crawler&rsquo;s own control metadata on the next scheduling cycle. Several control keys are read without a<br>prefix, so the injected keys are live: <code>http.proxy.host</code>, <code>http.proxy.port</code>, <code>http.proxy.user</code> and<br><code>http.proxy.pass</code> among them, as well as scheduling and request-shaping keys such as <code>depth</code>,<br><code>max.depth</code>, <code>crawl.delay</code>, <code>http.content.limit</code> and <code>isSitemap</code>.<br><br>Where a proxy manager is configured, the consequence is not limited to corrupted scheduling data.<br><code>SingleProxyManager.getProxy(Metadata)</code> consults the per-URL metadata first and returns what it finds,<br>so an injected proxy host and port take precedence over the operator&rsquo;s configured proxy and subsequent<br>fetches, together with any configured <code>Authorization</code> header, are routed through a host the crawled<br>content chose. A related defect in <code>AbstractStatusUpdaterBolt</code> compounds this: an injected<br><code>status.store.as.is.with.nextfetchdate</code> that is not a valid instant escapes the enclosing try/catch and<br>stops the bolt, and because the stored row is replayed the failure repeats.<br><br>Deployments using the OpenSearch or Solr status backends are unaffected, because those serialise<br>metadata structurally.<br><br><b>Mitigation</b><br><br>Upgrade to 4.0.0, where the metadata column is written in an escaped form behind a format marker, rows<br>written by earlier versions are still decoded unchanged, and the stored next-fetch-date is parsed<br>defensively.<br><br>The fix does not repair rows written before the upgrade. Operators using the SQL status backend should<br>inspect the metadata column of an existing status table for tabulation characters and remove the<br>affected rows, and should assume any proxy credentials configured for the crawl may have been exercised<br>through an attacker-chosen proxy and rotate them. Users who cannot upgrade immediately can remove<br><code>_redirTo</code> from <code>metadata.persist</code> to close the demonstrated path, though other crawled values reaching<br>persisted metadata remain.<br><br><b>Credit</b><br><br>Independently reported to the Apache StormCrawler PMC by n0mi1k, with a proof of concept.<br><br>Also found by the ASF &ndash; using Claude agents to study the security of open-source projects, validated<br>and reported by Apache StormCrawler.<br></p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/mt2623d6k6v7xqdmgsko04qqs4ffrgt5">https://lists.apache.org/thread/mt2623d6k6v7xqdmgsko04qqs4ffrgt5</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+<li>The ASF using Claude Agents (finder)</li>
+</ul>
+<h2 id="CVE-2026-82444">Host-Only Cookies Sent to Any Host</h2>
+<p>CVE-2026-82444 <a href="https://cve.org/CVERecord?id=CVE-2026-82444">[CVE]</a> <a href="./CVE-2026-82444.cve.json">[CVE json]</a> <a href="./CVE-2026-82444.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:38:35.139Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache StormCrawler from 3.0.0 before 4.0.0</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<p><b>Description</b><br><br><code>CookieConverter.getCookies</code> decides which stored cookies to attach to an outbound request. The<br>applicability check is nested inside a test for the presence of a <code>Domain</code> attribute, so a cookie<br>without one, which is the ordinary form of a session cookie, skips scoping entirely and is returned for<br>whatever target URL was passed. RFC 6265 requires the opposite: a cookie with no <code>Domain</code> attribute is<br>host-only and belongs to the host that set it.<br><br>Two further defects sit in the same method. The domain comparison has no notion of a registrable<br>domain, so a <code>Domain</code> value of <code>com</code> matches every host under it, and the comparison returns true when<br>it throws, so a failure to evaluate the check admits the cookie. Neither the converter nor<br><code>MetadataTransfer</code>, which carries the stored cookie to outlinks, ever considers the host that issued<br>it.<br><br>Cookie handling is opt-in: it requires <code>http.use.cookies</code> to be set to true, which is not the default,<br>and the cookie key to be listed in <code>metadata.transfer</code>. The documented recipe does not work as written,<br>because the <code>metadata.transfer</code> example in the internals documentation names <code>set-cookie</code> while the key<br>present in metadata is <code>protocol.set-cookie</code> and the transfer matches key names exactly. Deployments<br>affected are therefore those where an operator determined the correct key, enabled cookie handling and<br>crawls an authenticated site whose pages link or redirect to other hosts. In that case the session<br>cookie of the authenticated origin is sent to those hosts.<br><br><b>Mitigation</b><br><br>Upgrade to 4.0.0, where a cookie without a <code>Domain</code> attribute is sent only to the host that set it, a<br>single-label domain is rejected and the domain check fails closed. Because the protocol does not yet<br>record the host that issued a cookie, cookies without a <code>Domain</code> attribute are not sent at all until<br>that host is recorded; operators relying on cookie transfer will notice this. The documentation error<br>is corrected in the same release.<br><br>Users who cannot upgrade immediately should confine an authenticated crawl to a topology whose URL<br>filters keep it on the origin that issued the credentials, and should not rely on cookie scoping as a<br>boundary. Rotating session credentials used for such crawls is advisable.<br><br><b>Credit</b><br><br>Independently reported to the Apache StormCrawler PMC by n0mi1k, with a proof of concept.<br><br>Also found by the ASF &ndash; using Claude agents to study the security of open-source projects, validated<br>and reported by Apache StormCrawler.<br></p>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/wpt2bhzfrykymff888m6yd5wq07dmbdl">https://lists.apache.org/thread/wpt2bhzfrykymff888m6yd5wq07dmbdl</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+<li>The ASF using Claude Agents (finder)</li>
+</ul>
+<h2 id="CVE-2026-82442">HostURLFilter Domain Scoping Silently Disabled by a Wrong Variable Check</h2>
+<p>CVE-2026-82442 <a href="https://cve.org/CVERecord?id=CVE-2026-82442">[CVE]</a> <a href="./CVE-2026-82442.cve.json">[CVE json]</a> <a href="./CVE-2026-82442.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:37:55.528Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache StormCrawler from 3.0.0 before 4.0.0</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<p><b>Description</b><br><br><code>HostURLFilter.configure</code> reads the <code>ignoreOutsideDomain</code> parameter but tests the node belonging to<br><code>ignoreOutsideHost</code> when deciding whether the domain mode was configured. A filter configuration that<br>names only <code>ignoreOutsideDomain</code>, which the class documentation presents as an independent mode, is<br>therefore discarded: the flag is forced to false, <code>filter</code> short-circuits on its guard and every URL is<br>returned unchanged. The filter enforces nothing while appearing to be configured, and the failure is<br>silent. The mirror-image configuration, naming only <code>ignoreOutsideHost</code>, fails with a<br><code>NullPointerException</code> while the topology is starting.<br><br>The effect is the loss of a scope control the operator configured, so a crawled page&rsquo;s outlinks are<br>followed to hosts the operator intended to exclude. Impact beyond crawl scope depends on what the<br>crawler then fetches and is not claimed here. Projects generated from the StormCrawler Maven archetypes<br>are not affected, because all three shipped filter configurations set both parameters.<br><br><b>Mitigation</b><br><br>Upgrade to 4.0.0, where each parameter is tested independently. Operators whose configuration sets only<br><code>ignoreOutsideDomain</code> will find the crawl restricted to the source domain, as configured, which may<br>reduce the number of outlinks accepted.<br><br>Users who cannot upgrade immediately should set both <code>ignoreOutsideHost</code> and <code>ignoreOutsideDomain</code><br>explicitly in the <code>HostURLFilter</code> configuration, which produces the intended behaviour on affected<br>versions.<br><br><b>Credit</b><br><br>Independently reported to the Apache StormCrawler PMC by n0mi1k, with a proof of concept.<br><br>Also found by the ASF &ndash; using Claude agents to study the security of open-source projects, validated<br>and reported by Apache StormCrawler.<br></p>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/m3onyhsfmby3sg85dsof87z9rtl4dqk1">https://lists.apache.org/thread/m3onyhsfmby3sg85dsof87z9rtl4dqk1</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+<li>The ASF using Claude Agents (finder)</li>
+</ul>
+
+  
+</div>
+</div>
+</main>
+  <footer> 
+    <footer id="footer">
+    <p>&copy; The Apache Software Foundation. Built using the <a href="https://github.com/jeblister/kube" target="_blank" rel="noopener noreferrer">kube Theme for Hugo</a>. Apache and the Apache feather logo are either registered trademarks or trademarks of The Apache Software Foundation in the United States and other countries.</p>
+  </footer>
+ 
+</footer>
+
+
+  <script src="/js/kube.js" type="text/javascript">
+  </script>
+  <script src="/js/kube.legenda.js" type="text/javascript">
+  </script>
+  <script src="/js/main.js" type="text/javascript">
+  </script>
+</body>
+
+</html>

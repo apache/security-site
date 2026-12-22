@@ -109,119 +109,364 @@
 </ul>
 <h1 id="advisories">Advisories</h1>
 <p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-129460">Missing privilege check allows deletion of shared pipeline element templates</h2>
+<p>CVE-2026-129460 <a href="https://cve.org/CVERecord?id=CVE-2026-129460">[CVE]</a> <a href="./CVE-2026-129460.cve.json">[CVE json]</a> <a href="./CVE-2026-129460.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:44:15.580Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>Missing Authorization in Apache StreamPipes allows authenticated users without pipeline-write or adapter-write privileges to delete shared pipeline element templates by identifier. Templates are intentionally shared resources, but their deletion lacked the general privilege gate used for other template-management operations. <br><br>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.<br><br>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/0g2qvczhlmdr6f0x7p6lh8zhy58c2wol">https://lists.apache.org/thread/0g2qvczhlmdr6f0x7p6lh8zhy58c2wol</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>Alex Palinkash (finder)</li>
+<li>Omar Mousa – Red Team Member at ZeroOne (finder)</li>
+<li>Yousef Mallouh  –  Red Team Member at ZeroOne (finder)</li>
+</ul>
+<h2 id="CVE-2026-129459">Missing authorization exposes data-lake pipeline metadata</h2>
+<p>CVE-2026-129459 <a href="https://cve.org/CVERecord?id=CVE-2026-129459">[CVE]</a> <a href="./CVE-2026-129459.cve.json">[CVE json]</a> <a href="./CVE-2026-129459.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:43:41.358Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>Missing Authorization in Apache StreamPipes allows an authenticated user to retrieve pipeline metadata associated with a data-lake measurement without the intended resource permissions. A legacy single-item endpoint searches pipeline metadata across users and matches the measurement name without enforcing the supplied pipeline identifier. Exposed information includes pipeline identifiers, names and event schemas.<br><br>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.<br><br>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/gw0cg57f24yd66hxgwoqnq2t6pg1552m">https://lists.apache.org/thread/gw0cg57f24yd66hxgwoqnq2t6pg1552m</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>Mayssare Amakhtari (GitHub: cy3erm) (finder)</li>
+</ul>
+<h2 id="CVE-2026-129458">Incorrect authorization allows modification of another user&rsquo;s adapter</h2>
+<p>CVE-2026-129458 <a href="https://cve.org/CVERecord?id=CVE-2026-129458">[CVE]</a> <a href="./CVE-2026-129458.cve.json">[CVE json]</a> <a href="./CVE-2026-129458.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:32:45.511Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<p>Incorrect Authorization in Apache StreamPipes allows an authenticated user with adapter-write privileges to modify another user&rsquo;s adapter. The update endpoint checks access using a stream identifier supplied in the request, while updating the adapter identified independently in the same request. A caller able to supply the target adapter identifiers can substitute a permitted stream identifier and bypass the intended object-level check. <br><br>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.<br><br>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/vl0svl1rhwll5df4sssg0b2zpj3gqo42">https://lists.apache.org/thread.html/vl0svl1rhwll5df4sssg0b2zpj3gqo42</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>Aleksandar Djordjevic (finder)</li>
+<li>NguyenManhCuong (finder)</li>
+</ul>
+<h2 id="CVE-2026-129457">Missing object-level authorization exposes pipeline status messages</h2>
+<p>CVE-2026-129457 <a href="https://cve.org/CVERecord?id=CVE-2026-129457">[CVE]</a> <a href="./CVE-2026-129457.cve.json">[CVE json]</a> <a href="./CVE-2026-129457.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:17:46.748Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<p>Incorrect Authorization in Apache StreamPipes allows an authenticated user with pipeline-read privileges to retrieve recent status messages for a pipeline they are not permitted to access, if its identifier is known. The status endpoint checks the general privilege but omits the pipeline-specific permission check. <br><br>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.<br><br>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/bd9mgs14vkt62oyn174dfc7vqz9pg62m">https://lists.apache.org/thread.html/bd9mgs14vkt62oyn174dfc7vqz9pg62m</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>Mayssare Amakhtari (GitHub: cy3erm) (finder)</li>
+<li>Yousef Mallouh  –  Red Team Member at ZeroOne (finder)</li>
+<li>Omar Mousa – Red Team Member at ZeroOne (finder)</li>
+</ul>
+<h2 id="CVE-2026-105940">Deserialization of untrusted data in the OAuth login cookie</h2>
+<p>CVE-2026-105940 <a href="https://cve.org/CVERecord?id=CVE-2026-105940">[CVE]</a> <a href="./CVE-2026-105940.cve.json">[CVE json]</a> <a href="./CVE-2026-105940.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:33:23.318Z</em></p>
+<h3 id="affected-4">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description-4">Description</h3>
+<p>Deserialization of untrusted data vulnerability in Apache StreamPipes.</p><p>With OAuth login enabled, unauthenticated attackers can trigger Java deserialization of a crafted cookie, leading to denial of service and server-side request forgery.</p><p>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.</p><p>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-4">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/smkswd6pzvlx0vz8n9vk7ybzv1qv3pof">https://lists.apache.org/thread.html/smkswd6pzvlx0vz8n9vk7ybzv1qv3pof</a></li>
+</ul>
+<h3 id="credits-4">Credits</h3>
+<ul>
+<li>Aleksandar Djordjevic (reporter)</li>
+<li>Han, JunGyu (reporter)</li>
+</ul>
+<h2 id="CVE-2026-104987">Improper neutralization of column and filter identifiers in data explorer queries</h2>
+<p>CVE-2026-104987 <a href="https://cve.org/CVERecord?id=CVE-2026-104987">[CVE]</a> <a href="./CVE-2026-104987.cve.json">[CVE json]</a> <a href="./CVE-2026-104987.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:35:03.826Z</em></p>
+<h3 id="affected-5">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.90.0 before 0.99.0</li>
+</ul>
+<h3 id="description-5">Description</h3>
+<div>Improper Neutralization of Special Elements in Data Query Logic vulnerability in Apache StreamPipes.</div><div><br></div><div>This issue affects Apache StreamPipes: from 0.90.0 before 0.99.0.</div><div><br></div><div>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</div>
+<h3 id="references-5">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/ys4o5o13ro5v2z37d5zwprbv4bmom988">https://lists.apache.org/thread.html/ys4o5o13ro5v2z37d5zwprbv4bmom988</a></li>
+</ul>
+<h3 id="credits-5">Credits</h3>
+<ul>
+<li>Aleksandar Djordjevic (finder)</li>
+</ul>
+<h2 id="CVE-2026-103874">Missing Authorization vulnerability in the pipeline element REST API</h2>
+<p>CVE-2026-103874 <a href="https://cve.org/CVERecord?id=CVE-2026-103874">[CVE]</a> <a href="./CVE-2026-103874.cve.json">[CVE json]</a> <a href="./CVE-2026-103874.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:35:16.179Z</em></p>
+<h3 id="affected-6">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.95.0 before 0.99.0</li>
+</ul>
+<h3 id="description-6">Description</h3>
+<div>Missing Authorization vulnerability in the pipeline element REST API of Apache StreamPipes.</div><div><br></div><div>An authenticated user with the general privilege to read or write pipeline elements, but without permission on a specific data stream, data processor or data sink, can read, modify or delete that element by addressing it by its id.</div><div><br></div><div>This issue affects Apache StreamPipes: from 0.95.0 before 0.99.0.</div><div><br></div><div>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</div>
+<h3 id="references-6">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/2kh3ww126yl2ksks501sw0zqy9wctvcs">https://lists.apache.org/thread.html/2kh3ww126yl2ksks501sw0zqy9wctvcs</a></li>
+</ul>
+<h3 id="credits-6">Credits</h3>
+<ul>
+<li>Arpit Jain, GitHub handle arpitjain099 (finder)</li>
+</ul>
+<h2 id="CVE-2026-103240">Missing pipeline privilege check in compact adapter creation</h2>
+<p>CVE-2026-103240 <a href="https://cve.org/CVERecord?id=CVE-2026-103240">[CVE]</a> <a href="./CVE-2026-103240.cve.json">[CVE json]</a> <a href="./CVE-2026-103240.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:35:32.412Z</em></p>
+<h3 id="affected-7">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description-7">Description</h3>
+<p>Missing Authorization vulnerability in the compact adapter API of Apache StreamPipes.<br><br>An authenticated user with the privilege to create adapters, but without the privilege to manage pipelines, can create and start a pipeline by requesting that the adapter&rsquo;s data be persisted.<br><br>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.<br><br>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-7">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/tvkkqwypg2q2jq3xw98mc3v94l1lny8h">https://lists.apache.org/thread.html/tvkkqwypg2q2jq3xw98mc3v94l1lny8h</a></li>
+</ul>
+<h3 id="credits-7">Credits</h3>
+<ul>
+<li>Mohamed Reguigui (<a href="https://github.com/ReguiguiMohamed">https://github.com/ReguiguiMohamed</a>) (reporter)</li>
+</ul>
+<h2 id="CVE-2026-102482">OAuth login does not check for conflicts with existing accounts</h2>
+<p>CVE-2026-102482 <a href="https://cve.org/CVERecord?id=CVE-2026-102482">[CVE]</a> <a href="./CVE-2026-102482.cve.json">[CVE json]</a> <a href="./CVE-2026-102482.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:35:42.930Z</em></p>
+<h3 id="affected-8">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description-8">Description</h3>
+<p>When OAuth login is enabled, accounts provisioned from identity provider claims were not checked for conflicts with existing accounts.<br>A user of the configured identity provider could be authenticated as an existing account.<br><br>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.<br><br>Users are recommended to upgrade to version 0.99.0, which fixes the issue. Administrators should also check for duplicate accounts with the same username.</p>
+<h3 id="references-8">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/03o0rhbqlkxfvnm32j3dpo54gxh53g4q">https://lists.apache.org/thread.html/03o0rhbqlkxfvnm32j3dpo54gxh53g4q</a></li>
+</ul>
+<h3 id="credits-8">Credits</h3>
+<ul>
+<li>Aleksandar Djordjevic (reporter)</li>
+</ul>
+<h2 id="CVE-2026-101297">Privilege escalation via role and privilege management endpoints</h2>
+<p>CVE-2026-101297 <a href="https://cve.org/CVERecord?id=CVE-2026-101297">[CVE]</a> <a href="./CVE-2026-101297.cve.json">[CVE json]</a> <a href="./CVE-2026-101297.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:36:04.465Z</em></p>
+<h3 id="affected-9">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.97.0 before 0.99.0</li>
+</ul>
+<h3 id="description-9">Description</h3>
+<p>Missing Authorization vulnerability in Apache StreamPipes.<br><br>The REST endpoints for managing roles and privileges did not enforce<br>the intended administrator-only authorization check. <br><br>This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0.<br><br>Users are recommended to upgrade to version 0.99.0, which fixes the<br>issue.</p>
+<h3 id="references-9">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/v1kogcjkyfzswqy09tr8d1h6d9pl56b1">https://lists.apache.org/thread.html/v1kogcjkyfzswqy09tr8d1h6d9pl56b1</a></li>
+</ul>
+<h3 id="credits-9">Credits</h3>
+<ul>
+<li>Aleksandar Djordjevic (finder)</li>
+</ul>
+<h2 id="CVE-2026-63049">Missing object-level authorization for Data Lake measurement writes</h2>
+<p>CVE-2026-63049 <a href="https://cve.org/CVERecord?id=CVE-2026-63049">[CVE]</a> <a href="./CVE-2026-63049.cve.json">[CVE json]</a> <a href="./CVE-2026-63049.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:36:17.152Z</em></p>
+<h3 id="affected-10">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.98.0 before 0.99.0</li>
+</ul>
+<h3 id="description-10">Description</h3>
+<p></p><div>Missing object-level authorization vulnerability in Apache StreamPipes Data Lake measurement writes allows an authenticated user with dataset write privileges to write data into measurements they do not have access to.</div><div><br></div><div>This issue affects Apache StreamPipes: from 0.98.0 before 0.99.0.&nbsp;</div><div><br></div><div>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</div><p></p>
+<h3 id="references-10">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7s1dpo7hgsgh80ly2crq3pf23vd1t2rx">https://lists.apache.org/thread.html/7s1dpo7hgsgh80ly2crq3pf23vd1t2rx</a></li>
+</ul>
+<h3 id="credits-10">Credits</h3>
+<ul>
+<li>George Chen (reporter)</li>
+</ul>
+<h2 id="CVE-2026-59699">Missing authorization checks allow low-privilege REST access</h2>
+<p>CVE-2026-59699 <a href="https://cve.org/CVERecord?id=CVE-2026-59699">[CVE]</a> <a href="./CVE-2026-59699.cve.json">[CVE json]</a> <a href="./CVE-2026-59699.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:36:27.689Z</em></p>
+<h3 id="affected-11">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.93.0 through 0.98.0</li>
+</ul>
+<h3 id="description-11">Description</h3>
+<p>Apache StreamPipes hardens method-level authorization checks on several REST resources. These allowed an authenticated low-privilege user to access operations, including function registry, mail, and shared template endpoints, that should require stronger authorization.</p><p>This issue affects Apache StreamPipes: from through 0.98.0.</p><p>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-11">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/7o48kvphrozgmqpgllmg40crcjfpj634">https://lists.apache.org/thread.html/7o48kvphrozgmqpgllmg40crcjfpj634</a></li>
+</ul>
+<h3 id="credits-11">Credits</h3>
+<ul>
+<li>Santosh Kumar Puppala (GitHub <a href="https://github.com/Santoshkumarpuppala">https://github.com/Santoshkumarpuppala</a>) (finder)</li>
+</ul>
+<h2 id="CVE-2026-53443">Non-admin users can trigger system reset</h2>
+<p>CVE-2026-53443 <a href="https://cve.org/CVERecord?id=CVE-2026-53443">[CVE]</a> <a href="./CVE-2026-53443.cve.json">[CVE json]</a> <a href="./CVE-2026-53443.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:33:05.563Z</em></p>
+<h3 id="affected-12">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.69.0 through 0.98.0</li>
+</ul>
+<h3 id="description-12">Description</h3>
+<p><span>Non-admin users can trigger system reset</span>&nbsp;via the API.</p><p>This issue affects Apache StreamPipes: from 0.69.0 through 0.98.0.</p><p>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-12">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/3pnfnqnkvzdhc7g0ody0hlj7s7xpk365">https://lists.apache.org/thread.html/3pnfnqnkvzdhc7g0ody0hlj7s7xpk365</a></li>
+</ul>
+<h3 id="credits-12">Credits</h3>
+<ul>
+<li>tonghuaroot (GitHub: tonghuaroot) (finder)</li>
+</ul>
+<h2 id="CVE-2026-46742">Data Explorer: InfluxQL Injection via Unsanitized Input</h2>
+<p>CVE-2026-46742 <a href="https://cve.org/CVERecord?id=CVE-2026-46742">[CVE]</a> <a href="./CVE-2026-46742.cve.json">[CVE json]</a> <a href="./CVE-2026-46742.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-14T12:32:32.698Z</em></p>
+<h3 id="affected-13">Affected</h3>
+<ul>
+<li>Apache StreamPipes from 0.69.0 through 0.98.0</li>
+</ul>
+<h3 id="description-13">Description</h3>
+<p>Improper Neutralization of Special Elements in Data Query Logic vulnerability.</p><p>Authenticated users could exploit a query injection issue in the Apache StreamPipes data explorer, where untrusted REST query parameters were insufficiently neutralized before being incorporated into `GROUP BY` clauses and passed to the downstream query parser.<br></p><p>This issue affects undefined: from 0.69.0 through 0.98.0.</p><p>Users are recommended to upgrade to version 0.99.0, which fixes the issue.</p>
+<h3 id="references-13">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/qtvjgfwrkw51gphxp5n3vy59c6pg54oy">https://lists.apache.org/thread.html/qtvjgfwrkw51gphxp5n3vy59c6pg54oy</a></li>
+</ul>
+<h3 id="credits-13">Credits</h3>
+<ul>
+<li>Andrea Cosentino from Apache Software Foundation (finder)</li>
+<li>n0mi1k (finder)</li>
+</ul>
 <h2 id="CVE-2025-47411">Leverage of User ID for Privilege Escalation</h2>
 <p>CVE-2025-47411 <a href="https://cve.org/CVERecord?id=CVE-2025-47411">[CVE]</a> <a href="./CVE-2025-47411.cve.json">[CVE json]</a> <a href="./CVE-2025-47411.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2026-01-01T16:41:48.353Z</em></p>
-<h3 id="affected">Affected</h3>
+<h3 id="affected-14">Affected</h3>
 <ul>
 <li>Apache StreamPipes from 0.69.0 through 0.97.0</li>
 </ul>
-<h3 id="description">Description</h3>
+<h3 id="description-14">Description</h3>
 <div>A user with a legitimate non-administrator account can exploit a vulnerability in the user ID creation mechanism in Apache StreamPipes that allows them to swap the username of an existing user with that of an administrator.&nbsp;</div><div>This vulnerability allows an attacker to gain administrative control over the application by manipulating JWT tokens, which can lead to data tampering, unauthorized access and other security issues.</div><div></div><div><br></div><div><p>This issue affects Apache StreamPipes: through 0.97.0.</p><p>Users are recommended to upgrade to version 0.98.0, which fixes the issue.</p></div>
-<h3 id="references">References</h3>
+<h3 id="references-14">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/lngko4ht2ok3o0rk9h0clgm4kb0lmt36">https://lists.apache.org/thread/lngko4ht2ok3o0rk9h0clgm4kb0lmt36</a></li>
 </ul>
-<h3 id="credits">Credits</h3>
+<h3 id="credits-14">Credits</h3>
 <ul>
 <li><a href="mailto:darren.xuan@mantelgroup.com.au">darren.xuan@mantelgroup.com.au</a> (finder)</li>
 </ul>
 <h2 id="CVE-2024-31979">Possibility of SSRF in pipeline element installation process</h2>
 <p>CVE-2024-31979 <a href="https://cve.org/CVERecord?id=CVE-2024-31979">[CVE]</a> <a href="./CVE-2024-31979.cve.json">[CVE json]</a> <a href="./CVE-2024-31979.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2024-07-17T09:03:15.953Z</em></p>
-<h3 id="affected-1">Affected</h3>
+<h3 id="affected-15">Affected</h3>
 <ul>
 <li>Apache StreamPipes through 0.93.0</li>
 </ul>
-<h3 id="description-1">Description</h3>
+<h3 id="description-15">Description</h3>
 <p>Server-Side Request Forgery (SSRF) vulnerability in Apache StreamPipes during installation process of pipeline elements.<br>Previously, StreamPipes allowed users to configure custom endpoints from which to install additional pipeline elements. <br>These endpoints were not properly validated, allowing an attacker to get StreamPipes to send an HTTP GET request to an arbitrary address.<br><p>This issue affects Apache StreamPipes: through 0.93.0.</p><p>Users are recommended to upgrade to version 0.95.0, which fixes the issue.</p></p>
-<h3 id="references-1">References</h3>
+<h3 id="references-15">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/8lryp3bxnby9kmk13odkz2jbfdjfvf0y">https://lists.apache.org/thread/8lryp3bxnby9kmk13odkz2jbfdjfvf0y</a></li>
 </ul>
-<h3 id="credits-1">Credits</h3>
+<h3 id="credits-15">Credits</h3>
 <ul>
 <li>L0ne1y (finder)</li>
 </ul>
 <h2 id="CVE-2024-31411">Potential remote code execution (RCE) via file upload</h2>
 <p>CVE-2024-31411 <a href="https://cve.org/CVERecord?id=CVE-2024-31411">[CVE]</a> <a href="./CVE-2024-31411.cve.json">[CVE json]</a> <a href="./CVE-2024-31411.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2024-07-17T09:22:06.439Z</em></p>
-<h3 id="affected-2">Affected</h3>
+<h3 id="affected-16">Affected</h3>
 <ul>
 <li>Apache StreamPipes through 0.93.0</li>
 </ul>
-<h3 id="description-2">Description</h3>
+<h3 id="description-16">Description</h3>
 <p>Unrestricted Upload of File with dangerous type vulnerability in Apache StreamPipes.<br>Such a dangerous type might be an executable file that may lead to a remote code execution (RCE).<br>The unrestricted upload is only possible for authenticated and authorized users.<br><p>This issue affects Apache StreamPipes: through 0.93.0.</p><p>Users are recommended to upgrade to version 0.95.0, which fixes the issue.</p></p>
-<h3 id="references-2">References</h3>
+<h3 id="references-16">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/b0657okbwzg5xxs11hphvc9qrd9s70mt">https://lists.apache.org/thread/b0657okbwzg5xxs11hphvc9qrd9s70mt</a></li>
 </ul>
-<h3 id="credits-2">Credits</h3>
+<h3 id="credits-16">Credits</h3>
 <ul>
 <li>L0ne1y (finder)</li>
 </ul>
 <h2 id="CVE-2024-30471">Potential creation of multiple identical accounts</h2>
 <p>CVE-2024-30471 <a href="https://cve.org/CVERecord?id=CVE-2024-30471">[CVE]</a> <a href="./CVE-2024-30471.cve.json">[CVE json]</a> <a href="./CVE-2024-30471.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2024-07-17T09:01:50.452Z</em></p>
-<h3 id="affected-3">Affected</h3>
+<h3 id="affected-17">Affected</h3>
 <ul>
 <li>Apache StreamPipes through 0.93.0</li>
 </ul>
-<h3 id="description-3">Description</h3>
+<h3 id="description-17">Description</h3>
 <p>Time-of-check Time-of-use (TOCTOU) Race Condition vulnerability in Apache StreamPipes in user self-registration.<br>This allows an attacker to potentially request the creation of multiple accounts with the same email address until the email address is registered, creating many identical users and corrupting StreamPipe&rsquo;s user management.<br><p>This issue affects Apache StreamPipes: through 0.93.0.</p><p>Users are recommended to upgrade to version 0.95.0, which fixes the issue.</p></p>
-<h3 id="references-3">References</h3>
+<h3 id="references-17">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/8yodrmohgcybq900or3d4hc1msl230fr">https://lists.apache.org/thread/8yodrmohgcybq900or3d4hc1msl230fr</a></li>
 </ul>
-<h3 id="credits-3">Credits</h3>
+<h3 id="credits-17">Credits</h3>
 <ul>
 <li>TonyNT from VNPT-NET (finder)</li>
 </ul>
 <h2 id="CVE-2024-29868">Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) in Recovery Token Generation</h2>
 <p>CVE-2024-29868 <a href="https://cve.org/CVERecord?id=CVE-2024-29868">[CVE]</a> <a href="./CVE-2024-29868.cve.json">[CVE json]</a> <a href="./CVE-2024-29868.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2024-06-24T09:59:38.377Z</em></p>
-<h3 id="affected-4">Affected</h3>
+<h3 id="affected-18">Affected</h3>
 <ul>
 <li>Apache StreamPipes from 0.69.0 through 0.93.0</li>
 <li>Apache StreamPipes from 0.69.0 through 0.93.0</li>
 </ul>
-<h3 id="description-4">Description</h3>
+<h3 id="description-18">Description</h3>
 <p>Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) vulnerability in Apache StreamPipes <span style="background-color: rgb(255, 255, 255);">user self-registration and password recovery mechanism</span>.<br>This allows an attacker to guess the recovery token in a reasonable time and thereby to take over the attacked user&rsquo;s account.<br><p>This issue affects Apache StreamPipes: from 0.69.0 through 0.93.0.</p><p>Users are recommended to upgrade to version 0.95.0, which fixes the issue.</p></p>
-<h3 id="references-4">References</h3>
+<h3 id="references-18">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/g7t7zctvq2fysrw1x17flnc12592nhx7">https://lists.apache.org/thread/g7t7zctvq2fysrw1x17flnc12592nhx7</a></li>
 </ul>
-<h3 id="credits-4">Credits</h3>
+<h3 id="credits-18">Credits</h3>
 <ul>
 <li>Alessandro Albani, Digital Security Division Var Group (finder)</li>
 </ul>
 <h2 id="CVE-2024-24778">Resources Permission Escalation</h2>
 <p>CVE-2024-24778 <a href="https://cve.org/CVERecord?id=CVE-2024-24778">[CVE]</a> <a href="./CVE-2024-24778.cve.json">[CVE json]</a> <a href="./CVE-2024-24778.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2025-03-03T10:37:02.610Z</em></p>
-<h3 id="affected-5">Affected</h3>
+<h3 id="affected-19">Affected</h3>
 <ul>
 <li>Apache StreamPipes through 0.95.1</li>
 </ul>
-<h3 id="description-5">Description</h3>
+<h3 id="description-19">Description</h3>
 <div></div><div></div><p>Improper privilege management in a REST interface allowed registered users to access unauthorized resources if the resource ID was know. </p><div></div><div></div><p>This issue affects Apache StreamPipes: through 0.95.1.</p><p>Users are recommended to upgrade to version 0.97.0 which fixes the issue.</p>
-<h3 id="references-5">References</h3>
+<h3 id="references-19">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/j14w6wghlwwrgfgc6hoz9f94fwxtlgzh">https://lists.apache.org/thread/j14w6wghlwwrgfgc6hoz9f94fwxtlgzh</a></li>
 </ul>
 <h2 id="CVE-2023-31469">Privilege escalation through non-admin user</h2>
 <p>CVE-2023-31469 <a href="https://cve.org/CVERecord?id=CVE-2023-31469">[CVE]</a> <a href="./CVE-2023-31469.cve.json">[CVE json]</a> <a href="./CVE-2023-31469.osv.json">[OSV json]</a></p>
 <p><em>Last updated: 2023-06-23T07:07:40.534Z</em></p>
-<h3 id="affected-6">Affected</h3>
+<h3 id="affected-20">Affected</h3>
 <ul>
 <li>Apache StreamPipes from 0.69.0 through 0.91.0</li>
 </ul>
-<h3 id="description-6">Description</h3>
+<h3 id="description-20">Description</h3>
 <p>A REST interface in Apache StreamPipes (versions 0.69.0 to 0.91.0) <span style="background-color: rgb(255, 255, 255);">was not properly restricted to admin-only access. This </span>allowed a non-admin user with valid login credentials to elevate privileges beyond the initially assigned roles.<br>The issue is resolved by upgrading to StreamPipes 0.92.0.</p>
-<h3 id="references-6">References</h3>
+<h3 id="references-20">References</h3>
 <ul>
 <li><a href="https://lists.apache.org/thread/c4y8kf9bzpf36v4bottfmd8tc9cxo19m">https://lists.apache.org/thread/c4y8kf9bzpf36v4bottfmd8tc9cxo19m</a></li>
 </ul>
-<h3 id="credits-5">Credits</h3>
+<h3 id="credits-19">Credits</h3>
 <ul>
 <li>Xun Bai, LJQC Open Source Security Institute (finder)</li>
 </ul>

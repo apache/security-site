@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta name="generator" content="Hugo 0.111.3">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Apache Grails security advisories </title>
+
+  
+  <meta name="description" content="Security information for Apache Grails"> 
+  
+  
+  
+  
+  
+  <meta name="robots" content="noindex">
+  
+
+  
+
+  <meta name="author" content="">
+
+
+  <meta property="og:title" content="Apache Grails security advisories" />
+<meta property="og:description" content="Security information for Apache Grails" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://security.apache.org/projects/grails/" />
+
+  
+
+
+
+
+  
+  
+   <link href="/projects/grails/index.xml" rel="alternate" type="application/rss+xml" title="Apache Security Team" /> 
+
+  <link rel="canonical" href="https://security.apache.org/projects/grails/">  
+
+  <link href="/css/font.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.min.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.legenda.css" rel="stylesheet" type="text/css">
+  <link href="/css/highlight.css" rel="stylesheet" type="text/css">
+  <link href="/css/main.css" rel="stylesheet" type="text/css">
+  
+
+ <link href="/css/custom.css" rel="stylesheet" type="text/css">
+
+  <script src="/js/jquery-2.1.4.min.js" type="text/javascript">
+  </script>
+
+  <script type="text/javascript" src="/js/tocbot.min.js"></script>
+</head>
+
+
+<body class="page-kube">
+  <header> <div class="show-sm">
+    <div id="nav-toggle-box">
+      <div id="nav-toggle-brand">
+        <a href="/">Apache Security Team</a>
+      </div><a data-component="toggleme" data-target="#top" href="#" id="nav-toggle"><i class="kube-menu"></i></a>
+    </div>
+  </div>
+  <div class="hide-sm" id="top">
+    <div id="top-brand">
+      <a href="/" title="home">Apache Security Team</a>
+    </div>
+    <nav id="top-nav-main">
+      <ul>
+       
+       
+    <li><a href="/blog" >Blog</a></li>
+    
+    <li><a href="https://www.apache.org/licenses/" >License</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/sponsorship.html" >Sponsorship</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/thanks.html" >Thanks</a></li>
+    
+    <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" >Privacy</a></li>
+    
+    <li><a href="https://www.apache.org" >Apache</a></li>
+    
+      </ul>
+    </nav>
+    <nav id="top-nav-extra"> 
+      <ul>
+          
+      </ul>
+    </nav>
+  </div>
+ </header>
+  <main>
+
+<div id="hero" class="wrap">
+  <h1>Apache Grails security advisories</h1>
+    <p>Security information for Apache Grails</p>
+</div>
+<div id="project-box">
+<div id="project">
+
+ <h1 id="reporting">Reporting</h1>
+<p>Do you want to disclose a potential security issue for Apache Grails? Send your report to the <a href="mailto:security@apache.org?subject=Grails">Apache Security Team</a>.</p>
+<p>You can read more about the security policy on:</p>
+<ul>
+<li><a href="https://github.com/apache/grails-core/blob/8.0.x/THREAT_MODEL.md">Apache Grails security model</a></li>
+<li><a href="https://github.com/apache/grails-spring-security/blob/8.0.x/THREAT_MODEL.md">Apache Grails Spring Security security model</a></li>
+</ul>
+<h1 id="advisories">Advisories</h1>
+<p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security pages linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-154630">Path traversal and resource scheme resolution in layout, view and template names</h2>
+<p>CVE-2026-154630 <a href="https://cve.org/CVERecord?id=CVE-2026-154630">[CVE]</a> <a href="./CVE-2026-154630.cve.json">[CVE json]</a> <a href="./CVE-2026-154630.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-17T09:32:31.465Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache Grails GSP Core from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails GSP Core from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails GSP Core from 7.2.0 before 7.2.5</li>
+<li>Apache Grails GSP Core from 8.0.0-M1 before 8.0.1</li>
+<li>Apache Grails Layout from 7.0.0-RC1 before 7.0.18</li>
+<li>Apache Grails Layout from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Layout from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Layout from 8.0.0-M1 before 8.0.1</li>
+<li>Apache Grails SiteMesh 3 from 7.2.0 before 7.2.5</li>
+<li>Apache Grails SiteMesh 3 from 8.0.0-M2 before 8.0.1</li>
+<li>Apache Grails Views Core from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Views Core from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Views Core from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Views Core from 8.0.0-M1 before 8.0.1</li>
+<li>Grails GSP from 3.0.0.RC2 through 7.0.0-M3</li>
+<li>Grails Web SiteMesh from 2.4.0.M2 through 6.2.4</li>
+<li>Grails Views Core from 2.1.0.RC1 through 4.0.0-M3</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>Improper Limitation of a Pathname to a Restricted Directory (&lsquo;Path Traversal&rsquo;) vulnerability in Apache Grails layout, view and template resolution (grails-gsp-core, grails-layout, grails-views-core from 7.0.0-M4 through 7.0.17, from 7.1.0-RC1 through 7.1.7, from 7.2.0 through 7.2.4, and from 8.0.0-M1 through 8.0.0, with grails-layout starting at 7.0.0-RC1; and grails-sitemesh3 from 7.2.0 through 7.2.4 and from 8.0.0-M2 through 8.0.0).<br><br>Where an application takes a layout name (&lt;meta name=&ldquo;layout&rdquo;&gt;, render(layout: &hellip;), &lt;g:applyLayout&gt; or a controller layout) or a view or template name (render or &lt;g:render&gt;) from a request, an attacker could resolve and render templates outside the intended directory. Where GSPs are loaded from the file system (in development, when grails.gsp.view.dir is set, or in a WAR with GSP reloading enabled), &lsquo;..&rsquo; segments or percent-encoded sequences (&rsquo;%2e%2e&rsquo;, &lsquo;%2f&rsquo;) could reach above grails-app/views and render and execute any readable &lsquo;.gsp&rsquo; file on disk. A view, template or layout name starting with &lsquo;/WEB-INF&rsquo; or &lsquo;/grails-app/views/&rsquo; followed by a resource location such as &lsquo;file:&rsquo; or &lsquo;classpath:&rsquo; was resolved by the ApplicationContext resource loader regardless of how GSPs were packaged, including in packaged applications. With JSON or markup views installed, a view or template name containing &lsquo;..&rsquo; segments could reach above grails-app/views in development and render and execute &lsquo;.gson&rsquo; or &lsquo;.gml&rsquo; files elsewhere on disk (JSON views also incorporate the request Accept-Version header into the path they look up).<br><br>This issue also affects org.grails:grails-gsp (3.0.0.RC2 through 7.0.0-M3), org.grails:grails-web-sitemesh (2.4.0.M2 through 6.2.4) and org.grails:views-core (2.1.0.RC1 through 4.0.0-M3), released before Grails joined the ASF, for which no fix will be released.<br><br>Users are recommended to upgrade to Apache Grails 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue by keeping layout, view and template resolution within their intended directory and rejecting &lsquo;%&rsquo; and resource-scheme locations. Applications should also never pass untrusted request values directly as a layout, view or template name, and should instead map request values to a fixed set of allowed names.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/v6k3n3qo7t5v0cd8rbnpo85br4brmclt">https://lists.apache.org/thread/v6k3n3qo7t5v0cd8rbnpo85br4brmclt</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>Scott Murphy Heiberg (finder)</li>
+</ul>
+<h2 id="CVE-2026-138316">Denial of service via long number texts in data binding</h2>
+<p>CVE-2026-138316 <a href="https://cve.org/CVERecord?id=CVE-2026-138316">[CVE]</a> <a href="./CVE-2026-138316.cve.json">[CVE json]</a> <a href="./CVE-2026-138316.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:14:50.861Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache Grails Databinding Core from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Databinding Core from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Databinding Core from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Databinding Core from 8.0.0-M1 before 8.0.1</li>
+<li>Grails Databinding from 2.3.0 through 7.0.0-M3</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>Inefficient Algorithmic Complexity vulnerability in the data binding of Apache Grails Databinding Core from 7.0.0-M4 through 7.0.17, from 7.1.0-RC1 through 7.1.7, from 7.2.0 through 7.2.4, and from 8.0.0-M1 through 8.0.0 allows a remote attacker to hold a request thread for seconds per request, and with a few requests at once to make the application unresponsive, via a request with a long number text, such as a form field, a repeated form field or a quoted JSON value, alone or in a JSON array, of 400,000 digits, that data binding converted for a property of type BigDecimal, BigInteger or Number, or an array or a list of one of them, of a command object or domain class. Converting such a text took time that grows with the square of its length.<div><br></div><div>This issue also affects org.grails:grails-databinding from 2.3.0 through 7.0.0-M3, released before Grails joined the ASF, for which no fix will be released.</div><div><br></div><div>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue. A text of more than 1,000 characters is then not converted to a BigDecimal, BigInteger or Number, also not as an element of an array or a list, and gives a type mismatch error.</div></p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/cc3ngdqwrf0pm2o45bsz2p1zg6dhz18n">https://lists.apache.org/thread.html/cc3ngdqwrf0pm2o45bsz2p1zg6dhz18n</a></li>
+</ul>
+<h2 id="CVE-2026-138232">Denial of service via JSON numbers with a large exponent in data binding</h2>
+<p>CVE-2026-138232 <a href="https://cve.org/CVERecord?id=CVE-2026-138232">[CVE]</a> <a href="./CVE-2026-138232.cve.json">[CVE json]</a> <a href="./CVE-2026-138232.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:12:39.093Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache Grails Databinding Core from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Databinding Core from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Databinding Core from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Databinding Core from 8.0.0-M1 before 8.0.1</li>
+<li>Apache Grails Web Databinding from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Web Databinding from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Web Databinding from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Web Databinding from 8.0.0-M1 before 8.0.1</li>
+<li>Apache Grails Controllers from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Controllers from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Controllers from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Controllers from 8.0.0-M1 before 8.0.1</li>
+<li>Apache Grails Datamapping Validation from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Datamapping Validation from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Datamapping Validation from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Datamapping Validation from 8.0.0-M1 before 8.0.1</li>
+<li>Grails Databinding from 2.3.0 through 7.0.0-M3</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<p>Inefficient Algorithmic Complexity vulnerability in the data binding and validation of Apache Grails (grails-databinding-core, grails-web-databinding, grails-controllers and grails-datamapping-validation) from 7.0.0-M4 through 7.0.17, from 7.1.0-RC1 through 7.1.7, from 7.2.0 through 7.2.4, and from 8.0.0-M1 through 8.0.0 allows a remote attacker to hold a request thread for minutes per request, and with a few requests at once to make the application unresponsive, via a JSON request body of about 20 bytes with a number that has a large exponent, such as 1e-99999999, which data binding converted for a property of type Integer, Long or BigInteger of a command object or domain class, or for the id by which an element of a collection of domain classes or a domain class action argument is looked up, or which a scale constraint on a BigDecimal property rounded in validation. Converting or rounding such a number took time that grows faster than its exponent.<div><br></div><div>This issue also affects org.grails:grails-databinding from 2.3.0 through 7.0.0-M3, released before Grails joined the ASF, for which no fix will be released.</div><div><br></div><div>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue. A number whose BigDecimal scale is beyond 1,000 either way, such as 1e-1001 or 1e1001, is then not bound and gives a type mismatch error, and no domain class instance is looked up by it.</div></p>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/4vjkrj5nqv7xghgn0g4zwrkrgj286o41">https://lists.apache.org/thread.html/4vjkrj5nqv7xghgn0g4zwrkrgj286o41</a></li>
+</ul>
+<h2 id="CVE-2026-138230">Denial of service via long numbers in JSON parsed by request.JSON or JSON.parse</h2>
+<p>CVE-2026-138230 <a href="https://cve.org/CVERecord?id=CVE-2026-138230">[CVE]</a> <a href="./CVE-2026-138230.cve.json">[CVE json]</a> <a href="./CVE-2026-138230.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:11:26.915Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache Grails Web Common from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Web Common from 7.1.0-RC1 before 7.1.8</li>
+<li>Apache Grails Web Common from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Web Common from 8.0.0-M1 before 8.0.1</li>
+<li>Grails Web Common from 3.3.11 through 3.3.18</li>
+<li>Grails Web Common from 4.0.0 through 7.0.0-M3</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<p>Inefficient Algorithmic Complexity vulnerability in the JSON parsing of Apache Grails Web Common, which request.JSON and JSON.parse use, from 7.0.0-M4 through 7.0.17, from 7.1.0-RC1 through 7.1.7, from 7.2.0 through 7.2.4, and from 8.0.0-M1 through 8.0.0 allows a remote attacker to hold a request thread for seconds per request, and with a few requests at once to make the application unresponsive, via a JSON body with a long number, such as one of 400,000 digits, to an action that reads request.JSON, or via untrusted text passed to JSON.parse. Converting such a number took time that grows with the square of its length.<div><br></div><div>This issue also affects org.grails:grails-web-common from 3.3.11 through 3.3.18 and from 4.0.0 through 7.0.0-M3, released before Grails joined the ASF, for which no fix will be released.</div><div><br></div><div>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue. An unquoted JSON value of more than 1,000 characters is then kept as a string.</div></p>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/pc9f77yx0yb8d31zl2yywck959wj7nm5">https://lists.apache.org/thread.html/pc9f77yx0yb8d31zl2yywck959wj7nm5</a></li>
+</ul>
+<h2 id="CVE-2026-129701">Encrypted JWTs are accepted without a signature</h2>
+<p>CVE-2026-129701 <a href="https://cve.org/CVERecord?id=CVE-2026-129701">[CVE]</a> <a href="./CVE-2026-129701.cve.json">[CVE json]</a> <a href="./CVE-2026-129701.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:11:10.452Z</em></p>
+<h3 id="affected-4">Affected</h3>
+<ul>
+<li>Apache Grails Spring Security REST from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Spring Security REST from 7.1.0 before 7.1.8</li>
+<li>Apache Grails Spring Security REST from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Spring Security REST from 8.0.0-M1 before 8.0.1</li>
+<li>Grails Spring Security REST Plugin from 1.5.0.M3 through 7.0.0-M3</li>
+</ul>
+<h3 id="description-4">Description</h3>
+<div><span>Improper Verification of Cryptographic Signature vulnerability in the encrypted JWT support of Apache Grails Spring Security REST from 7.0.0-M4 through 7.0.17,</span> <span>from 7.1.0 through 7.1.7,</span> <span>from 7.2.0 through 7.2.4,</span> <span>and from 8.0.0-M1 through 8.0.0 allows an unauthenticated remote attacker who has the application</span><span>'</span><span>s RSA public key to authenticate as any user via a JWT encrypted to that key,</span> <span>which the plugin accepted without a signature when grails.plugin.springsecurity.rest.token.storage.jwt.useEncryptedJwt is enabled.</span> <span>The plugin also deserialized the principal claim of such a token,</span> <span>so an attacker can execute code where a class usable for that is on the application</span><span>'</span><span>s classpath.</span> <span>Applications that use the default signed JWTs are not affected.</span></div><div><span><br></span></div><div><span>This issue also affects org.grails.plugins</span><span>:</span><span>spring-security-rest from 1.5.0.M3 through 7.0.0-M3,</span> <span>released before Grails joined the ASF,</span> <span>for which no fix will be released.</span></div><div><span><br></span></div><div><span>Users are recommended to upgrade to version</span> <span>7.0.18, 7.1.8, 7.2.5 or 8.0.1,</span> <span>which fix this issue.</span> <span>Tokens issued before the upgrade are no longer accepted,</span> <span>so users have to log in again.</span></div>
+<h3 id="references-4">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/zp06lyrqodptzl94x7gpo95x13yhhv40">https://lists.apache.org/thread.html/zp06lyrqodptzl94x7gpo95x13yhhv40</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>buiih (GitHub: buihuyyy) (reporter)</li>
+</ul>
+<h2 id="CVE-2026-129108">OAuth login redirects the REST access token to a callback URL from the request</h2>
+<p>CVE-2026-129108 <a href="https://cve.org/CVERecord?id=CVE-2026-129108">[CVE]</a> <a href="./CVE-2026-129108.cve.json">[CVE json]</a> <a href="./CVE-2026-129108.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:10:43.132Z</em></p>
+<h3 id="affected-5">Affected</h3>
+<ul>
+<li>Apache Grails Spring Security REST from 7.0.0-M4 through 7.0.2</li>
+<li>Apache Grails Spring Security REST at 8.0.0-M1</li>
+<li>Grails Spring Security REST Plugin from 1.2.4 through 7.0.0-M3</li>
+</ul>
+<h3 id="description-5">Description</h3>
+<div><span>URL Redirection to Untrusted Site</span><span><span>&nbsp;</span>('</span><span>Open Redirect</span><span>')<span>&nbsp;</span></span><span>vulnerability in the Apache Grails Spring Security REST plugin.</span></div><div><span><br></span></div><div><span>When an application configures an OAuth provider,</span><span><span>&nbsp;</span></span><code>/oauth/authenticate/&lt;provider&gt;</code><span><span>&nbsp;</span></span><span>accepted any URL in its</span><span><span>&nbsp;</span></span><code>callback</code><span><span>&nbsp;</span></span><span>parameter.</span><span><span>&nbsp;</span></span><span>After the user completed the provider login,</span><span><span>&nbsp;</span></span><span>the plugin redirected the browser to that URL with a newly issued REST access token appended.</span><span><span>&nbsp;</span></span><span>A link to the endpoint could therefore send a user</span><span>'</span><span>s access token to another site,</span><span><span>&nbsp;</span></span><span>which could then call the application</span><span>'</span><span>s REST API as that user.</span></div><div><span><br></span></div><div><span>Users are recommended to upgrade to Grails 7.0.18,</span><span><span>&nbsp;</span></span><span>7.1.8,</span><span><span>&nbsp;</span></span><span>7.2.5 or 8.0.1,</span><span><span>&nbsp;</span></span><span>where the plugin redirects only to callback URLs of the origins listed in</span><span><span>&nbsp;</span></span><code>grails.plugin.springsecurity.rest.oauth.allowedCallbackOrigins</code><span>.</span><span><span>&nbsp;</span></span><span>In the plugin versions released with Grails 7.0.14 to 7.0.17,</span><span><span>&nbsp;</span></span><span>7.1.4 to 7.1.7,</span><span><span>&nbsp;</span></span><span>7.2.x up to 7.2.4 and 8.0.0,</span><span><span>&nbsp;</span></span><span>the parameter fails before the URL is stored,</span><span><span>&nbsp;</span></span><span>so those versions are not affected.</span></div><div><span><br></span></div><div><span>This issue also affects org.grails.plugins</span><span>:</span><span>spring-security-rest from 1.2.4 through 7.0.0-M3,</span><span><span>&nbsp;</span></span><span>released before Grails joined the ASF,</span><span><span>&nbsp;</span></span><span>for which no fix will be released.</span></div>
+<h3 id="references-5">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/t9q8z84vws5rc9hjy9chy9pmm3ovflsg">https://lists.apache.org/thread.html/t9q8z84vws5rc9hjy9chy9pmm3ovflsg</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>buiih (GitHub: buihuyyy) (reporter)</li>
+</ul>
+<h2 id="CVE-2026-118031">Missing authorization during startup</h2>
+<p>CVE-2026-118031 <a href="https://cve.org/CVERecord?id=CVE-2026-118031">[CVE]</a> <a href="./CVE-2026-118031.cve.json">[CVE json]</a> <a href="./CVE-2026-118031.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:10:08.452Z</em></p>
+<h3 id="affected-6">Affected</h3>
+<ul>
+<li>Apache Grails Spring Security from 7.0.0-M4 before 7.0.18</li>
+<li>Apache Grails Spring Security from 7.1.0 before 7.1.8</li>
+<li>Apache Grails Spring Security from 7.2.0 before 7.2.5</li>
+<li>Apache Grails Spring Security from 8.0.0-M1 before 8.0.1</li>
+<li>Grails Spring Security Plugin from 5.0.0-RC1 through 7.0.0-M3</li>
+</ul>
+<h3 id="description-6">Description</h3>
+<p>Missing Authorization vulnerability in the security filter chain initialization in Apache Grails Spring Security from 7.0.0-M4 before 7.0.18, from 7.1.0 before 7.1.8, from 7.2.0 before 7.2.5, and from 8.0.0-M1 before 8.0.1 on embedded servlet containers allows an unauthenticated remote attacker to access endpoints protected by @Secured annotations, static rules or Requestmap entries via HTTP requests sent during application startup, before the plugin has built its security filter chains.<br><div><br></div><div>This issue also affects org.grails.plugins:spring-security-core from 5.0.0-RC1 through 7.0.0-M3, released before Grails joined the ASF, for which no fix will be released.</div><div><br></div>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.</p>
+<h3 id="references-6">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/3oqbq2y10gcc2gjxfjdllxdwb4zr8sp7">https://lists.apache.org/thread.html/3oqbq2y10gcc2gjxfjdllxdwb4zr8sp7</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>Ali Alsatrawi (reporter)</li>
+</ul>
+<h2 id="CVE-2026-113636">GORM tenant isolation bypass via lookups by id on MongoDB, the in-memory datastore and Neo4j</h2>
+<p>CVE-2026-113636 <a href="https://cve.org/CVERecord?id=CVE-2026-113636">[CVE]</a> <a href="./CVE-2026-113636.cve.json">[CVE json]</a> <a href="./CVE-2026-113636.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:09:42.981Z</em></p>
+<h3 id="affected-7">Affected</h3>
+<ul>
+<li>Apache Grails Data Mapping Core through 7.0.17</li>
+<li>Apache Grails Data Mapping Core from 7.1.0-RC1 through 7.1.7</li>
+<li>Apache Grails Data Mapping Core from 7.2.0 through 7.2.4</li>
+<li>Apache Grails Data Mapping Core from 8.0.0-M1 through 8.0.0</li>
+</ul>
+<h3 id="description-7">Description</h3>
+<p>Authorization Bypass Through User-Controlled Key (tenant isolation bypass) in GORM DISCRIMINATOR multi-tenancy lookups by id (grails-datamapping-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows a remote attacker who is a user of one tenant to read the instances of other tenants and, where the application updates or deletes the instance it looked up, to change or delete them via an id passed to get, read, exists, load or proxy on GORM for MongoDB and the in-memory datastore, or to getAll on the in-memory datastore and, in 8.0.0-M6 through 8.0.0, GORM for Neo4j, which looked the instance up by its key without restricting it to the current tenant. GORM for Hibernate is not affected.<br><br>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.<br><br>Earlier GORM releases distributed separately from Apache Grails, from GORM for MongoDB 6.0.0 (Grails 3.2.0) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.</p>
+<h3 id="references-7">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/2zldp694zvpnrdsvdqqb8pv9kpo0v4bj">https://lists.apache.org/thread.html/2zldp694zvpnrdsvdqqb8pv9kpo0v4bj</a></li>
+</ul>
+<h2 id="CVE-2026-113635">GORM tenant isolation bypass via a tenant resolver that returns null</h2>
+<p>CVE-2026-113635 <a href="https://cve.org/CVERecord?id=CVE-2026-113635">[CVE]</a> <a href="./CVE-2026-113635.cve.json">[CVE json]</a> <a href="./CVE-2026-113635.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:09:26.925Z</em></p>
+<h3 id="affected-8">Affected</h3>
+<ul>
+<li>Apache Grails Data Mapping Core through 7.0.17</li>
+<li>Apache Grails Data Mapping Core from 7.1.0-RC1 through 7.1.7</li>
+<li>Apache Grails Data Mapping Core from 7.2.0 through 7.2.4</li>
+<li>Apache Grails Data Mapping Core from 8.0.0-M1 through 8.0.0</li>
+<li>Apache Grails Data Hibernate 5 Core through 7.0.17</li>
+<li>Apache Grails Data Hibernate 5 Core from 7.1.0-RC1 through 7.1.7</li>
+<li>Apache Grails Data Hibernate 5 Core from 7.2.0 through 7.2.4</li>
+<li>Apache Grails Data Hibernate 5 Core from 8.0.0-M1 through 8.0.0</li>
+<li>Apache Grails Data Hibernate 7 Core from 8.0.0-M2 through 8.0.0</li>
+</ul>
+<h3 id="description-8">Description</h3>
+<p>Incorrect Authorization (tenant isolation bypass) in GORM DISCRIMINATOR multi-tenancy (grails-datamapping-core, grails-data-hibernate5-core and grails-data-hibernate7-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows an unauthenticated remote attacker to create records in any tenant where the application binds request data to a multi-tenant domain object and, in 8.0.0-M6 through 8.0.0 with GORM for MongoDB, GORM for Neo4j or the in-memory datastore, to read the data of every tenant via a request for which the application&rsquo;s TenantResolver returns null, as one that reads the tenant from the logged-in user does for an anonymous request, which GORM did not treat as a missing tenant.<br><br>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.<br><br>Earlier GORM releases distributed separately from Apache Grails, from GORM 6.0.4 (Grails 3.2.3) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.</p>
+<h3 id="references-8">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/49h83njovo8m5rd86544zh3kq696vdnq">https://lists.apache.org/thread.html/49h83njovo8m5rd86544zh3kq696vdnq</a></li>
+</ul>
+<h2 id="CVE-2026-113634">GORM for Hibernate tenant isolation bypass via collections, load and proxy</h2>
+<p>CVE-2026-113634 <a href="https://cve.org/CVERecord?id=CVE-2026-113634">[CVE]</a> <a href="./CVE-2026-113634.cve.json">[CVE json]</a> <a href="./CVE-2026-113634.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:09:10.817Z</em></p>
+<h3 id="affected-9">Affected</h3>
+<ul>
+<li>Apache Grails Data Hibernate 5 Core through 7.0.17</li>
+<li>Apache Grails Data Hibernate 5 Core from 7.1.0-RC1 through 7.1.7</li>
+<li>Apache Grails Data Hibernate 5 Core from 7.2.0 through 7.2.4</li>
+<li>Apache Grails Data Hibernate 5 Core from 8.0.0-M1 through 8.0.0</li>
+<li>Apache Grails Data Hibernate 7 Core from 8.0.0-M2 through 8.0.0</li>
+</ul>
+<h3 id="description-9">Description</h3>
+<p>Incorrect Authorization (tenant isolation bypass) in GORM for Hibernate DISCRIMINATOR multi-tenancy (grails-data-hibernate5-core and grails-data-hibernate7-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows a remote attacker who is a user of one tenant to read the instances of other tenants via an id that the application passes to load or proxy, or via a collection of a multi-tenant entity that the tenant filter did not restrict: one that Hibernate loaded lazily in a session where no query had restricted the tenant or after Tenants.withoutId, fetched by join with an instance loaded by id, fetched by join through another association or, on Hibernate 5, by a criteria query on an entity that isn&rsquo;t multi-tenant, or a many-to-many collection.<br><br>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.<br><br>Earlier GORM for Hibernate releases distributed separately from Apache Grails, from GORM 6.0.0 (Grails 3.2.0) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.</p>
+<h3 id="references-9">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/v8j7x21fk3clxl67whdcq5prkp225w2b">https://lists.apache.org/thread.html/v8j7x21fk3clxl67whdcq5prkp225w2b</a></li>
+</ul>
+<h2 id="CVE-2026-113467">GORM tenant isolation turned off by a resolved tenant id of &ldquo;DEFAULT&rdquo;</h2>
+<p>CVE-2026-113467 <a href="https://cve.org/CVERecord?id=CVE-2026-113467">[CVE]</a> <a href="./CVE-2026-113467.cve.json">[CVE json]</a> <a href="./CVE-2026-113467.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:08:55.485Z</em></p>
+<h3 id="affected-10">Affected</h3>
+<ul>
+<li>Apache Grails Data Mapping Core through 7.0.17</li>
+<li>Apache Grails Data Mapping Core from 7.1.0-RC1 through 7.1.7</li>
+<li>Apache Grails Data Mapping Core from 7.2.0 through 7.2.4</li>
+<li>Apache Grails Data Mapping Core from 8.0.0-M1 through 8.0.0</li>
+<li>Apache Grails Data Hibernate 5 Core through 7.0.17</li>
+<li>Apache Grails Data Hibernate 5 Core from 7.1.0-RC1 through 7.1.7</li>
+<li>Apache Grails Data Hibernate 5 Core from 7.2.0 through 7.2.4</li>
+<li>Apache Grails Data Hibernate 5 Core from 8.0.0-M1 through 8.0.0</li>
+<li>Apache Grails Data Hibernate 7 Core from 8.0.0-M2 through 8.0.0</li>
+</ul>
+<h3 id="description-10">Description</h3>
+<p>Incorrect Authorization (tenant isolation bypass) in GORM DISCRIMINATOR multi-tenancy (grails-datamapping-core, grails-data-hibernate5-core and grails-data-hibernate7-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows a remote attacker to read the data of every tenant through GORM for Hibernate and, where the application binds request data to a multi-tenant domain object, to create records in other tenants or move records there via a request that the application&rsquo;s TenantResolver resolves to the name of the default connection source, &ldquo;DEFAULT&rdquo; in Grails 7 and &ldquo;default&rdquo; in Grails 8, which GORM treated as running without a tenant, for example a request for the host DEFAULT.example.com (default.example.com in Grails 8) or for a host name without a dot with SubDomainTenantResolver. In 8.0.0-M6 through 8.0.0, with a numeric tenant id, GORM for MongoDB, GORM for Neo4j and the in-memory datastore read and wrote the tenant 0 instead.<br><br>Users are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.<br><br>Earlier GORM releases distributed separately from Apache Grails, from GORM 6.0.0 (Grails 3.2.0) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.</p>
+<h3 id="references-10">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/9mkv227zw34hbj9fmd6d40ztyfqcl883">https://lists.apache.org/thread.html/9mkv227zw34hbj9fmd6d40ztyfqcl883</a></li>
+</ul>
+<h2 id="CVE-2026-93663">GORM for MongoDB query operator injection via Map criterion values</h2>
+<p>CVE-2026-93663 <a href="https://cve.org/CVERecord?id=CVE-2026-93663">[CVE]</a> <a href="./CVE-2026-93663.cve.json">[CVE json]</a> <a href="./CVE-2026-93663.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-15T11:08:39.621Z</em></p>
+<h3 id="affected-11">Affected</h3>
+<ul>
+<li>Apache Grails Data MongoDB BSON through 7.0.16</li>
+<li>Apache Grails Data MongoDB BSON from 7.1.0-RC1 through 7.1.6</li>
+<li>Apache Grails Data MongoDB BSON from 7.2.0 through 7.2.3</li>
+<li>Apache Grails Data MongoDB BSON from 8.0.0-M1 through 8.0.0-M6</li>
+<li>Apache Grails Data MongoDB Core through 7.0.16</li>
+<li>Apache Grails Data MongoDB Core from 7.1.0-RC1 through 7.1.6</li>
+<li>Apache Grails Data MongoDB Core from 7.2.0 through 7.2.3</li>
+<li>Apache Grails Data MongoDB Core from 8.0.0-M1 through 8.0.0-M6</li>
+</ul>
+<h3 id="description-11">Description</h3>
+<p>Improper Neutralization of Special Elements in Data Query Logic (NoSQL operator injection) in GORM for MongoDB query handling (grails-data-mongodb-bson and grails-data-mongodb-core) in Apache Grails 7.0.0 through 7.0.16, 7.1.0-RC1 through 7.1.6, 7.2.0 through 7.2.3, and 8.0.0-M1 through 8.0.0-M6 on all platforms allows an unauthenticated remote attacker to change the meaning of GORM queries, including bypassing equality lookups that applications use for authentication or authorization decisions and inferring stored values through operators such as $regex via a nested request parameter that supplies a Map containing MongoDB operator keys (for example ?token.$ne=x) as a criterion value to findWhere, findAllWhere, a criteria query, the where DSL or a dynamic finder.<br><br>Users are recommended to upgrade to version 7.0.17, 7.1.7, 7.2.4 or 8.0.0, which fix this issue.<br><br>Earlier GORM for MongoDB releases distributed separately from Apache Grails are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.</p>
+<h3 id="references-11">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/c6qcjz3kd34xl0qwc6l0o1cto6r93pxw">https://lists.apache.org/thread.html/c6qcjz3kd34xl0qwc6l0o1cto6r93pxw</a></li>
+</ul>
+
+  
+</div>
+</div>
+</main>
+  <footer> 
+    <footer id="footer">
+    <p>&copy; The Apache Software Foundation. Built using the <a href="https://github.com/jeblister/kube" target="_blank" rel="noopener noreferrer">kube Theme for Hugo</a>. Apache and the Apache feather logo are either registered trademarks or trademarks of The Apache Software Foundation in the United States and other countries.</p>
+  </footer>
+ 
+</footer>
+
+
+  <script src="/js/kube.js" type="text/javascript">
+  </script>
+  <script src="/js/kube.legenda.js" type="text/javascript">
+  </script>
+  <script src="/js/main.js" type="text/javascript">
+  </script>
+</body>
+
+</html>

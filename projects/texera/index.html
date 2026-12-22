@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta name="generator" content="Hugo 0.111.3">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Apache Texera (Incubating) security advisories </title>
+
+  
+  <meta name="description" content="Security information for Apache Texera (Incubating)"> 
+  
+  
+  
+  
+  
+  <meta name="robots" content="noindex">
+  
+
+  
+
+  <meta name="author" content="">
+
+
+  <meta property="og:title" content="Apache Texera (Incubating) security advisories" />
+<meta property="og:description" content="Security information for Apache Texera (Incubating)" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://security.apache.org/projects/texera/" />
+
+  
+
+
+
+
+  
+  
+   <link href="/projects/texera/index.xml" rel="alternate" type="application/rss+xml" title="Apache Security Team" /> 
+
+  <link rel="canonical" href="https://security.apache.org/projects/texera/">  
+
+  <link href="/css/font.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.min.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.legenda.css" rel="stylesheet" type="text/css">
+  <link href="/css/highlight.css" rel="stylesheet" type="text/css">
+  <link href="/css/main.css" rel="stylesheet" type="text/css">
+  
+
+ <link href="/css/custom.css" rel="stylesheet" type="text/css">
+
+  <script src="/js/jquery-2.1.4.min.js" type="text/javascript">
+  </script>
+
+  <script type="text/javascript" src="/js/tocbot.min.js"></script>
+</head>
+
+
+<body class="page-kube">
+  <header> <div class="show-sm">
+    <div id="nav-toggle-box">
+      <div id="nav-toggle-brand">
+        <a href="/">Apache Security Team</a>
+      </div><a data-component="toggleme" data-target="#top" href="#" id="nav-toggle"><i class="kube-menu"></i></a>
+    </div>
+  </div>
+  <div class="hide-sm" id="top">
+    <div id="top-brand">
+      <a href="/" title="home">Apache Security Team</a>
+    </div>
+    <nav id="top-nav-main">
+      <ul>
+       
+       
+    <li><a href="/blog" >Blog</a></li>
+    
+    <li><a href="https://www.apache.org/licenses/" >License</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/sponsorship.html" >Sponsorship</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/thanks.html" >Thanks</a></li>
+    
+    <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" >Privacy</a></li>
+    
+    <li><a href="https://www.apache.org" >Apache</a></li>
+    
+      </ul>
+    </nav>
+    <nav id="top-nav-extra"> 
+      <ul>
+          
+      </ul>
+    </nav>
+  </div>
+ </header>
+  <main>
+
+<div id="hero" class="wrap">
+  <h1>Apache Texera (Incubating) security advisories</h1>
+    <p>Security information for Apache Texera (Incubating)</p>
+</div>
+<div id="project-box">
+<div id="project">
+
+ <h1 id="reporting">Reporting</h1>
+<p>Do you want to disclose a potential security issue for Apache Texera (Incubating)? Send your report to the <a href="mailto:security@apache.org?subject=Texera%20%28Incubating%29">Apache Security Team</a>.</p>
+<p>You can read more about the security policy on:</p>
+<ul>
+<li><a href="https://github.com/apache/texera/blob/main/SECURITY.md">Apache Texera (Incubating) security model</a></li>
+</ul>
+<h1 id="advisories">Advisories</h1>
+<p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-112788">Missing authentication on the Python virtual environment endpoints in non-Kubernetes deployments</h2>
+<p>CVE-2026-112788 <a href="https://cve.org/CVERecord?id=CVE-2026-112788">[CVE]</a> <a href="./CVE-2026-112788.cve.json">[CVE json]</a> <a href="./CVE-2026-112788.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:43:18.164Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0-incubating before 1.3.0-incubating</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>Missing Authentication for Critical Function in Apache Texera (incubating).</p><p>The Python virtual environment (PVE) management endpoints of a computing unit are not authenticated by the application itself. In the local JVM and single-node Docker Compose deployments, which place no authenticating gateway in front of the services, these endpoints are reachable without credentials. The Kubernetes deployment gates them at the gateway, so only the Kubernetes deployment provides the full security model described in SECURITY.md.</p><p>This issue affects Apache Texera (incubating): from 1.1.0 through 1.2.0.</p><p>Users are recommended to use the Kubernetes deployment, which enforces the full security model, and to upgrade to 1.3.0-incubating, which documents that the local JVM and single-node Docker Compose deployments do not provide the full security model and should only be used by trusted users.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/txzwrypygzpk004m90mg83lonbq3mgvb">https://lists.apache.org/thread/txzwrypygzpk004m90mg83lonbq3mgvb</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>Aleksandar Djordjevic (finder)</li>
+</ul>
+<h2 id="CVE-2026-108765">Users can export results from workflows for which they do not otherwise have permissions for</h2>
+<p>CVE-2026-108765 <a href="https://cve.org/CVERecord?id=CVE-2026-108765">[CVE]</a> <a href="./CVE-2026-108765.cve.json">[CVE json]</a> <a href="./CVE-2026-108765.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:58:09.148Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0-incubating before 1.3.0-incubating</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>Missing authorization in the workflow export service of Apache<br><div>
+Texera allows a logged-in user to potentially read the result</div><div>of a workflow for which they do not otherwise have permission for</div>
+<br>
+This issue affects Apache Texera: from 1.1.0-incubating<br>
+before 1.3.0-incubating.<br>
+<br>
+Users are recommended to upgrade to version 1.3.0-incubating, which<br>
+fixes the issue</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/hmwjxfgp7l91dzhq40q5bstm39xc9djy">https://lists.apache.org/thread/hmwjxfgp7l91dzhq40q5bstm39xc9djy</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+</ul>
+<h2 id="CVE-2026-108368">Missing authorization when the workflow compiling service resolves operator file paths</h2>
+<p>CVE-2026-108368 <a href="https://cve.org/CVERecord?id=CVE-2026-108368">[CVE]</a> <a href="./CVE-2026-108368.cve.json">[CVE json]</a> <a href="./CVE-2026-108368.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:55:49.964Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0-incubating before 1.3.0-incubating</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<p>Missing authorization in the workflow compiling service of Apache<br>
+Texera allows a logged-in user to read the column names<br>
+of datasets they have not been given access to, and the header line of<br>
+files on the host that runs the service.<br>
+<br>
+This issue affects Apache Texera: from 1.1.0-incubating<br>
+before 1.3.0-incubating.<br>
+<br>
+Users are recommended to upgrade to version 1.3.0-incubating, which<br>
+fixes the issue</p>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/tgssw7nfhg0qxc81x48b5dmn9gtng9dc">https://lists.apache.org/thread/tgssw7nfhg0qxc81x48b5dmn9gtng9dc</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+</ul>
+<h2 id="CVE-2026-96354">Missing authorization when adding public projects</h2>
+<p>CVE-2026-96354 <a href="https://cve.org/CVERecord?id=CVE-2026-96354">[CVE]</a> <a href="./CVE-2026-96354.cve.json">[CVE json]</a> <a href="./CVE-2026-96354.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:55:18.551Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0-incubating before 1.3.0-incubating</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<p>Missing Authorization vulnerability in the public project REST API of Apache Texera (incubating).</p><p>The public project API did not check that a project had been made public before granting the caller read access to it. Any authenticated user with an approved account (the REGULAR or ADMIN role; new accounts need administrator approval by default) could give themselves lasting read access to other users' private projects and to the private workflows in them, including their version and execution history. Only deployments in which users have created projects are affected; the project feature is hidden in the web UI by default.</p><p>This issue affects Apache Texera: from 1.1.0-incubating before 1.3.0-incubating.</p><p>Users are recommended to upgrade to version 1.3.0-incubating, which fixes the issue by removing the deprecated project feature and its data.</p><p>If you cannot upgrade immediately, configure the reverse proxy in front of Texera to reject every request whose path starts with /api/project, /api/public/project or /api/access/project, and every request whose path contains ';', which the Texera server ignores when routing. Respond with 403 or 404, not 401: from 1.2.0-incubating the web UI treats a 401 as an expired session, and the workflow pages request the project list when they load. Unless an administrator has enabled the project feature, this does not affect other functionality; those project-list requests are simply rejected. Make sure the Texera server is reachable only through that proxy.</p><p>Blocking and upgrading do not undo access obtained earlier. Before upgrading, review the project_user_access table, which remains empty unless someone has used the feature: treat any READ grant on a project that is not listed in public_project, and that the project's owner did not give, as suspect. The upgrade deletes this table. Removing a grant does not remove copies the user may already have made of the workflows.</p>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/6gsszn0owvz71gnxzjm8cgbw7fw36g7h">https://lists.apache.org/thread/6gsszn0owvz71gnxzjm8cgbw7fw36g7h</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+</ul>
+<h2 id="CVE-2026-96353">Missing authorization in the project API</h2>
+<p>CVE-2026-96353 <a href="https://cve.org/CVERecord?id=CVE-2026-96353">[CVE]</a> <a href="./CVE-2026-96353.cve.json">[CVE json]</a> <a href="./CVE-2026-96353.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:53:48.901Z</em></p>
+<h3 id="affected-4">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0-incubating before 1.3.0-incubating</li>
+</ul>
+<h3 id="description-4">Description</h3>
+<p>Missing Authorization vulnerability in the project REST API of Apache Texera (incubating).</p><p>The project API did not check that the caller owns, or has been granted access to, the project being accessed. Any authenticated user with an approved account (the REGULAR or ADMIN role; new accounts need administrator approval by default) could view, modify or delete other users' projects, change which workflows those projects contain, and see the e-mail addresses of a project's owner and collaborators. The project feature is hidden in the web UI by default, but the API was reachable regardless of that setting.</p><p>This issue affects Apache Texera: from 1.1.0-incubating before 1.3.0-incubating.</p><p>Users are recommended to upgrade to version 1.3.0-incubating, which fixes the issue by removing the deprecated project feature and its data.</p><p>If you cannot upgrade immediately, configure the reverse proxy in front of Texera to reject every request whose path starts with /api/project, /api/public/project or /api/access/project, and every request whose path contains ';', which the Texera server ignores when routing. Respond with 403 or 404, not 401: from 1.2.0-incubating the web UI treats a 401 as an expired session, and the workflow pages request the project list when they load. Unless an administrator has enabled the project feature, this does not affect other functionality; those project-list requests are simply rejected. Make sure the Texera server is reachable only through that proxy.</p><p>Blocking and upgrading do not undo access obtained earlier. Before upgrading, review the project, project_user_access and workflow_of_project tables, which remain empty unless someone has used the feature, and remove rows you do not expect; the upgrade deletes these tables. Do not copy project grants into workflow_user_access without checking each one.</p>
+<h3 id="references-4">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/xgz6vj1yxg24h15qpxpw2w9ywlxhhqw7">https://lists.apache.org/thread/xgz6vj1yxg24h15qpxpw2w9ywlxhhqw7</a></li>
+</ul>
+<h3 id="credits-4">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+</ul>
+<h2 id="CVE-2026-96298">Missing authorization on the computing unit workflow websocket</h2>
+<p>CVE-2026-96298 <a href="https://cve.org/CVERecord?id=CVE-2026-96298">[CVE]</a> <a href="./CVE-2026-96298.cve.json">[CVE json]</a> <a href="./CVE-2026-96298.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:52:56.195Z</em></p>
+<h3 id="affected-5">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0 through 1.2.0</li>
+</ul>
+<h3 id="description-5">Description</h3>
+<p>Missing Authorization vulnerability in the computing unit workflow websocket of Apache Texera (incubating) allows an authenticated user to view workflow results, control workflow executions, and run code in a computing unit they have not been granted. In local JVM and single-node Docker Compose deployments this is possible directly; in Kubernetes deployments it is possible from code running inside another computing unit in the cluster.</p><p>This issue affects Apache Texera : from 1.1.0 through 1.2.0.</p><p>Users are recommended to upgrade to version 1.3.0, which fixes the issue. Local JVM and Docker Compose deployments do not provide the full security model and should only be used by trusted users.</p>
+<h3 id="references-5">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/d45hrydn9dpqvdnjpnkx9t6q8fcyzl7y">https://lists.apache.org/thread/d45hrydn9dpqvdnjpnkx9t6q8fcyzl7y</a></li>
+</ul>
+<h3 id="credits-5">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+</ul>
+<h2 id="CVE-2026-96296">The DELETE /api/quota/deleteCollection/{eid} endpoint does not require authentication, allowing an unauthenticated user to delete workflow execution records.</h2>
+<p>CVE-2026-96296 <a href="https://cve.org/CVERecord?id=CVE-2026-96296">[CVE]</a> <a href="./CVE-2026-96296.cve.json">[CVE json]</a> <a href="./CVE-2026-96296.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-24T10:52:25.553Z</em></p>
+<h3 id="affected-6">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0-incubating before 1.3.0-incubating</li>
+</ul>
+<h3 id="description-6">Description</h3>
+<p>An API which can allow a user to delete any workflow execution results is missing authentication. This means that any workflow result could be deleted by someone able to reach the Texera instance.</p><p>This issue affects Apache Texera: from 1.1.0-incubating before 1.3.0-incubating.</p><p>Users are recommended to upgrade to version 1.3.0-incubating, which fixes the issue.</p>
+<h3 id="references-6">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/2fdvr0rt9s8md9ogfo6scpypvozd3j7m">https://lists.apache.org/thread/2fdvr0rt9s8md9ogfo6scpypvozd3j7m</a></li>
+</ul>
+<h3 id="credits-6">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+</ul>
+<h2 id="CVE-2026-96295">Authenticated users can always see and modify other&rsquo;s workflow execution results</h2>
+<p>CVE-2026-96295 <a href="https://cve.org/CVERecord?id=CVE-2026-96295">[CVE]</a> <a href="./CVE-2026-96295.cve.json">[CVE json]</a> <a href="./CVE-2026-96295.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-20T10:51:01.568Z</em></p>
+<h3 id="affected-7">Affected</h3>
+<ul>
+<li>Apache Texera from 1.1.0-incubating before 1.3.0-incubating</li>
+</ul>
+<h3 id="description-7">Description</h3>
+<p>Authenticated users can bypass normal controls on the reading and writing of workflow execution results. This allows any authenticated user to read or modify any other user's workflow execution results.</p><p>This issue affects Apache Texera (incubating): from 1.1.0-incubating before 1.3.0-incubating.</p><p>Users are recommended to upgrade to version 1.3.0-incubating, which fixes the issue.</p>
+<h3 id="references-7">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread/xw55mvsfcv3md2f7fjy2b2dyx2ypkv7r">https://lists.apache.org/thread/xw55mvsfcv3md2f7fjy2b2dyx2ypkv7r</a></li>
+</ul>
+<h3 id="credits-7">Credits</h3>
+<ul>
+<li>n0mi1k (finder)</li>
+</ul>
+
+  
+</div>
+</div>
+</main>
+  <footer> 
+    <footer id="footer">
+    <p>&copy; The Apache Software Foundation. Built using the <a href="https://github.com/jeblister/kube" target="_blank" rel="noopener noreferrer">kube Theme for Hugo</a>. Apache and the Apache feather logo are either registered trademarks or trademarks of The Apache Software Foundation in the United States and other countries.</p>
+  </footer>
+ 
+</footer>
+
+
+  <script src="/js/kube.js" type="text/javascript">
+  </script>
+  <script src="/js/kube.legenda.js" type="text/javascript">
+  </script>
+  <script src="/js/main.js" type="text/javascript">
+  </script>
+</body>
+
+</html>

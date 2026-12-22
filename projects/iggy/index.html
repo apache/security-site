@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta name="generator" content="Hugo 0.111.3">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Apache Iggy (Incubating) security advisories </title>
+
+  
+  <meta name="description" content="Security information for Apache Iggy (Incubating)"> 
+  
+  
+  
+  
+  
+  <meta name="robots" content="noindex">
+  
+
+  
+
+  <meta name="author" content="">
+
+
+  <meta property="og:title" content="Apache Iggy (Incubating) security advisories" />
+<meta property="og:description" content="Security information for Apache Iggy (Incubating)" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://security.apache.org/projects/iggy/" />
+
+  
+
+
+
+
+  
+  
+   <link href="/projects/iggy/index.xml" rel="alternate" type="application/rss+xml" title="Apache Security Team" /> 
+
+  <link rel="canonical" href="https://security.apache.org/projects/iggy/">  
+
+  <link href="/css/font.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.min.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.legenda.css" rel="stylesheet" type="text/css">
+  <link href="/css/highlight.css" rel="stylesheet" type="text/css">
+  <link href="/css/main.css" rel="stylesheet" type="text/css">
+  
+
+ <link href="/css/custom.css" rel="stylesheet" type="text/css">
+
+  <script src="/js/jquery-2.1.4.min.js" type="text/javascript">
+  </script>
+
+  <script type="text/javascript" src="/js/tocbot.min.js"></script>
+</head>
+
+
+<body class="page-kube">
+  <header> <div class="show-sm">
+    <div id="nav-toggle-box">
+      <div id="nav-toggle-brand">
+        <a href="/">Apache Security Team</a>
+      </div><a data-component="toggleme" data-target="#top" href="#" id="nav-toggle"><i class="kube-menu"></i></a>
+    </div>
+  </div>
+  <div class="hide-sm" id="top">
+    <div id="top-brand">
+      <a href="/" title="home">Apache Security Team</a>
+    </div>
+    <nav id="top-nav-main">
+      <ul>
+       
+       
+    <li><a href="/blog" >Blog</a></li>
+    
+    <li><a href="https://www.apache.org/licenses/" >License</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/sponsorship.html" >Sponsorship</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/thanks.html" >Thanks</a></li>
+    
+    <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" >Privacy</a></li>
+    
+    <li><a href="https://www.apache.org" >Apache</a></li>
+    
+      </ul>
+    </nav>
+    <nav id="top-nav-extra"> 
+      <ul>
+          
+      </ul>
+    </nav>
+  </div>
+ </header>
+  <main>
+
+<div id="hero" class="wrap">
+  <h1>Apache Iggy (Incubating) security advisories</h1>
+    <p>Security information for Apache Iggy (Incubating)</p>
+</div>
+<div id="project-box">
+<div id="project">
+
+ <h1 id="reporting">Reporting</h1>
+<p>Do you want to disclose a potential security issue for Apache Iggy (Incubating)? Send your report to the <a href="mailto:security@apache.org?subject=Iggy%20%28Incubating%29">Apache Security Team</a>.</p>
+<p>You can read more about the security policy on:</p>
+<ul>
+<li><a href="https://github.com/apache/iggy/blob/master/SECURITY.md">Apache Iggy (Incubating) security model</a></li>
+</ul>
+<h1 id="advisories">Advisories</h1>
+<p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-132079">Go TCP client creates personal access tokens that outlive the requested expiry</h2>
+<p>CVE-2026-132079 <a href="https://cve.org/CVERecord?id=CVE-2026-132079">[CVE]</a> <a href="./CVE-2026-132079.cve.json">[CVE json]</a> <a href="./CVE-2026-132079.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-18T11:57:47.095Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache Iggy Go SDK from 0.5.0 before 0.10.0</li>
+</ul>
+<h3 id="description">Description</h3>
+<div>Insufficient Session Expiration vulnerability in the Apache Iggy Go SDK. The TCP client method CreatePersonalAccessToken wrote the 32-bit expiry into the upper half of the 64-bit expiry field that the server reads. The server read a nonzero expiry as 2^32 times the requested value. A token created through the Go TCP client therefore stayed valid about four billion times longer than the caller asked for.</div><div>This issue affects Apache Iggy Go SDK: from 0.5.0 before 0.10.0.</div><div>Users are recommended to upgrade to version 0.10.0, which fixes the issue. Tokens that an earlier version created keep their long expiry on the server. Delete those tokens and create new ones.</div>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/apache/iggy/pull/4615">https://github.com/apache/iggy/pull/4615</a></li>
+<li><a href="https://lists.apache.org/thread/16fhwkppm51x1vqr3kxo551qx2w5zpkg">https://lists.apache.org/thread/16fhwkppm51x1vqr3kxo551qx2w5zpkg</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>Goutam Adwant (finder)</li>
+</ul>
+<h2 id="CVE-2026-118493">Log snapshot exposes the generated root password</h2>
+<p>CVE-2026-118493 <a href="https://cve.org/CVERecord?id=CVE-2026-118493">[CVE]</a> <a href="./CVE-2026-118493.cve.json">[CVE json]</a> <a href="./CVE-2026-118493.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-18T11:54:47.844Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache Iggy from 0.9.0 before 0.10.0</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<div>Insertion of Sensitive Information into Log File vulnerability in the Apache Iggy server. If Apache Iggy 0.9.0 started without IGGY_ROOT_USERNAME and IGGY_ROOT_PASSWORD, it generated a root password and wrote it to the server log file, which is enabled by default. The system snapshot command (GetSnapshot on the binary transports and POST /snapshot on HTTP) let a user with only the read_servers permission download the server log files. That user could read the generated root password and log in as root.</div><div>This issue affects Apache Iggy: 0.9.0.</div><div>Users are recommended to upgrade to version 0.10.0, which fixes the issue. Version 0.10.0 never generates a root password, and the snapshot requires the manage_servers permission. If a 0.9.0 server generated its root password, change that password.</div>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://github.com/apache/iggy/pull/4585">https://github.com/apache/iggy/pull/4585</a></li>
+<li><a href="https://lists.apache.org/thread/zcdflk6ztljfqgw8tfqvgrg0m9n0bxkk">https://lists.apache.org/thread/zcdflk6ztljfqgw8tfqvgrg0m9n0bxkk</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>MUTED CYBERSECURITY S.L. (finder)</li>
+</ul>
+<h2 id="CVE-2026-110513">Deleted user&rsquo;s HTTP token authenticates as the account that reuses its user ID</h2>
+<p>CVE-2026-110513 <a href="https://cve.org/CVERecord?id=CVE-2026-110513">[CVE]</a> <a href="./CVE-2026-110513.cve.json">[CVE json]</a> <a href="./CVE-2026-110513.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-18T11:08:27.874Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache Iggy through 0.9.0</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<div>Insufficient Session Expiration vulnerability in the Apache Iggy server HTTP transport. A self-issued JSON Web Token (JWT) identified the user only by numeric user ID, and a new user takes the lowest free ID. After an administrator deleted a user, that user's unexpired token, or a token refreshed from it while the ID was free, authenticated as the next account created with that ID and had that account's permissions. Only deployments with HTTP enabled are affected.</div><div>This issue affects Apache Iggy: through 0.9.0.</div><div>Users are recommended to upgrade to version 0.10.0, which fixes the issue.</div>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://github.com/apache/iggy/pull/4550">https://github.com/apache/iggy/pull/4550</a></li>
+<li><a href="https://lists.apache.org/thread/4gz17yzdz1751fdszhl76fp9or5l1t6v">https://lists.apache.org/thread/4gz17yzdz1751fdszhl76fp9or5l1t6v</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>hataehoon (finder)</li>
+</ul>
+<h2 id="CVE-2026-58320">Snapshot API missing authorization</h2>
+<p>CVE-2026-58320 <a href="https://cve.org/CVERecord?id=CVE-2026-58320">[CVE]</a> <a href="./CVE-2026-58320.cve.json">[CVE json]</a> <a href="./CVE-2026-58320.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-11-18T11:08:08.546Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache Iggy before 0.9.0</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<div>Missing Authorization vulnerability in the Apache Iggy server. The system snapshot command (GetSnapshot on the binary transports and POST /snapshot on HTTP) checked only that the caller was logged in, not the read_servers or manage_servers permission. Any authenticated user, including a user with no permissions, could download a diagnostic archive with the server log files, the host process list, a file system listing and the runtime server configuration. The runtime configuration contains the HTTP JWT signing secret and the message encryption key when they are set in the configuration. If HTTP is enabled, the user could use the signing secret to create tokens for any account, including root.</div><div>This issue affects Apache Iggy: before 0.9.0.</div><div>Users are recommended to upgrade to version 0.10.0, which fixes the issue.</div>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://github.com/apache/iggy/pull/3579">https://github.com/apache/iggy/pull/3579</a></li>
+<li><a href="https://lists.apache.org/thread/39ymot2srv5wnopxmfxy28tvzjgcqdnq">https://lists.apache.org/thread/39ymot2srv5wnopxmfxy28tvzjgcqdnq</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>73Lab of Qingteng.cn (finder)</li>
+</ul>
+
+  
+</div>
+</div>
+</main>
+  <footer> 
+    <footer id="footer">
+    <p>&copy; The Apache Software Foundation. Built using the <a href="https://github.com/jeblister/kube" target="_blank" rel="noopener noreferrer">kube Theme for Hugo</a>. Apache and the Apache feather logo are either registered trademarks or trademarks of The Apache Software Foundation in the United States and other countries.</p>
+  </footer>
+ 
+</footer>
+
+
+  <script src="/js/kube.js" type="text/javascript">
+  </script>
+  <script src="/js/kube.legenda.js" type="text/javascript">
+  </script>
+  <script src="/js/main.js" type="text/javascript">
+  </script>
+</body>
+
+</html>

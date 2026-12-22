@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta name="generator" content="Hugo 0.111.3">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Apache TinkerPop security advisories </title>
+
+  
+  <meta name="description" content="Security information for Apache TinkerPop"> 
+  
+  
+  
+  
+  
+  <meta name="robots" content="noindex">
+  
+
+  
+
+  <meta name="author" content="">
+
+
+  <meta property="og:title" content="Apache TinkerPop security advisories" />
+<meta property="og:description" content="Security information for Apache TinkerPop" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://security.apache.org/projects/tinkerpop/" />
+
+  
+
+
+
+
+  
+  
+   <link href="/projects/tinkerpop/index.xml" rel="alternate" type="application/rss+xml" title="Apache Security Team" /> 
+
+  <link rel="canonical" href="https://security.apache.org/projects/tinkerpop/">  
+
+  <link href="/css/font.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.min.css" rel="stylesheet" type="text/css">
+  <link href="/css/kube.legenda.css" rel="stylesheet" type="text/css">
+  <link href="/css/highlight.css" rel="stylesheet" type="text/css">
+  <link href="/css/main.css" rel="stylesheet" type="text/css">
+  
+
+ <link href="/css/custom.css" rel="stylesheet" type="text/css">
+
+  <script src="/js/jquery-2.1.4.min.js" type="text/javascript">
+  </script>
+
+  <script type="text/javascript" src="/js/tocbot.min.js"></script>
+</head>
+
+
+<body class="page-kube">
+  <header> <div class="show-sm">
+    <div id="nav-toggle-box">
+      <div id="nav-toggle-brand">
+        <a href="/">Apache Security Team</a>
+      </div><a data-component="toggleme" data-target="#top" href="#" id="nav-toggle"><i class="kube-menu"></i></a>
+    </div>
+  </div>
+  <div class="hide-sm" id="top">
+    <div id="top-brand">
+      <a href="/" title="home">Apache Security Team</a>
+    </div>
+    <nav id="top-nav-main">
+      <ul>
+       
+       
+    <li><a href="/blog" >Blog</a></li>
+    
+    <li><a href="https://www.apache.org/licenses/" >License</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/sponsorship.html" >Sponsorship</a></li>
+    
+    <li><a href="https://www.apache.org/foundation/thanks.html" >Thanks</a></li>
+    
+    <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" >Privacy</a></li>
+    
+    <li><a href="https://www.apache.org" >Apache</a></li>
+    
+      </ul>
+    </nav>
+    <nav id="top-nav-extra"> 
+      <ul>
+          
+      </ul>
+    </nav>
+  </div>
+ </header>
+  <main>
+
+<div id="hero" class="wrap">
+  <h1>Apache TinkerPop security advisories</h1>
+    <p>Security information for Apache TinkerPop</p>
+</div>
+<div id="project-box">
+<div id="project">
+
+ <h1 id="reporting">Reporting</h1>
+<p>Do you want to disclose a potential security issue for Apache TinkerPop? Send your report to the <a href="mailto:security@apache.org?subject=TinkerPop">Apache Security Team</a>.</p>
+<p>You can read more about the security policy on:</p>
+<ul>
+<li><a href="https://github.com/apache/tinkerpop/blob/master/THREAT_MODEL.md">Apache TinkerPop security model</a></li>
+</ul>
+<h1 id="advisories">Advisories</h1>
+<p class="bg-warning">This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public <a href="/mailinglist">mailinglist</a> or privately on <a href="mailto:security@apache.org">security@apache.org</a></p>
+<h2 id="CVE-2026-134135">Unsafe Deserialization in GraphSON and GraphBinary</h2>
+<p>CVE-2026-134135 <a href="https://cve.org/CVERecord?id=CVE-2026-134135">[CVE]</a> <a href="./CVE-2026-134135.cve.json">[CVE json]</a> <a href="./CVE-2026-134135.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-01T09:50:46.754Z</em></p>
+<h3 id="affected">Affected</h3>
+<ul>
+<li>Apache TinkerPop: gremlin-server before 3.7.7</li>
+<li>Apache TinkerPop: gremlin-server from 3.8.0 before 3.8.2</li>
+</ul>
+<h3 id="description">Description</h3>
+<p>Deserialization of untrusted data vulnerability in Apache TinkerPop: gremlin-server, creating the potential for authenticated users to escalate privileges and execute arbitrary code.</p><p>This issue affects Apache TinkerPop: gremlin-server: before 3.7.7, from 3.8.0 before 3.8.2.</p><p>Users are recommended to upgrade to version 3.7.7 or 3.8.2, which fixes the issue.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/953819q1pjwf05wtrsdyjzrdcksc63bk">https://lists.apache.org/thread.html/953819q1pjwf05wtrsdyjzrdcksc63bk</a></li>
+</ul>
+<h3 id="credits">Credits</h3>
+<ul>
+<li>n0mi1k Security (finder)</li>
+</ul>
+<h2 id="CVE-2026-134127">Potential DoS from Inefficient Regular Expression in gremlin-server script validation</h2>
+<p>CVE-2026-134127 <a href="https://cve.org/CVERecord?id=CVE-2026-134127">[CVE]</a> <a href="./CVE-2026-134127.cve.json">[CVE json]</a> <a href="./CVE-2026-134127.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T11:16:09.806Z</em></p>
+<h3 id="affected-1">Affected</h3>
+<ul>
+<li>Apache TinkerPop: gremlin-server from 3.5.0 before 3.7.8</li>
+<li>Apache TinkerPop: gremlin-server from 3.8.0 before 3.8.3</li>
+</ul>
+<h3 id="description-1">Description</h3>
+<p>Inefficient regular expression complexity vulnerability in Apache TinkerPop: gremlin-server. This could be exploited by authenticated-users in a DoS attack. The offending regular expression is not reachable by unauthenticated users in a server with authentication enabled.</p><p>This issue affects Apache TinkerPop: gremlin-server: from 3.5.0 before 3.7.8, from 3.8.0 before 3.8.3.</p><p>Users are recommended to upgrade to version 3.7.8 or 3.8.3, which fixes the issue.</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/p4mkdb9qtb3b2blh8xbj1o147p50wjsf">https://lists.apache.org/thread.html/p4mkdb9qtb3b2blh8xbj1o147p50wjsf</a></li>
+</ul>
+<h2 id="CVE-2026-134067">Potential to Bypass Authorizer via HTTP Requests</h2>
+<p>CVE-2026-134067 <a href="https://cve.org/CVERecord?id=CVE-2026-134067">[CVE]</a> <a href="./CVE-2026-134067.cve.json">[CVE json]</a> <a href="./CVE-2026-134067.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T11:15:54.532Z</em></p>
+<h3 id="affected-2">Affected</h3>
+<ul>
+<li>Apache TinkerPop: gremlin-server from 3.5.0 before 3.7.8</li>
+<li>Apache TinkerPop: gremlin-server from 3.8.0 before 3.8.3</li>
+</ul>
+<h3 id="description-2">Description</h3>
+<p>Unprotected alternate channel, Incorrect Authorization vulnerability in Apache TinkerPop: gremlin-server.</p><p>This issue affects Apache TinkerPop: gremlin-server: from 3.5.0 before 3.7.8, from 3.8.0 before 3.8.3, and allows an unauthenticated HTTP request to bypass configured authorization in the server. This vulnerability only applies to gremlin-server configurations which utilize&nbsp;AllowAllAuthenticator, or a custom Authorizer implementation which evaluates based on the contents of the gremlin traversal. All other configurations are unaffected.&nbsp;The websocket path is unaffected.</p><p>Users are recommended to upgrade to version 3.7.8 or 3.8.3, which fixes the issue.</p>
+<h3 id="references-2">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/wkllkvx40r4kkvklhwtnmxq2m88xc1s7">https://lists.apache.org/thread.html/wkllkvx40r4kkvklhwtnmxq2m88xc1s7</a></li>
+</ul>
+<h3 id="credits-1">Credits</h3>
+<ul>
+<li>MUTED CYBERSECURITY S.L. (finder)</li>
+<li>Huy Bùi (finder)</li>
+</ul>
+<h2 id="CVE-2026-133953">DoS: Bypass of traversal evaluationTimeout in gremlin-server</h2>
+<p>CVE-2026-133953 <a href="https://cve.org/CVERecord?id=CVE-2026-133953">[CVE]</a> <a href="./CVE-2026-133953.cve.json">[CVE json]</a> <a href="./CVE-2026-133953.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-03T11:11:14.854Z</em></p>
+<h3 id="affected-3">Affected</h3>
+<ul>
+<li>Apache TinkerPop: gremlin-server from 3.4.0 before 3.7.8</li>
+<li>Apache TinkerPop: gremlin-server from 3.8.0 before 3.8.3</li>
+</ul>
+<h3 id="description-3">Description</h3>
+<p>Missing release of resource after effective lifetime vulnerability in Apache TinkerPop: gremlin-server.</p><p>It is possible for certain traversals to continue running and consuming server resources beyond the configured evaluationTimeout, potentially supporting a DoS attack.</p><p>This issue affects Apache TinkerPop: gremlin-server: from 3.4.0 before 3.7.8, from 3.8.0 before 3.8.3.</p><p>Users are recommended to upgrade to version 3.7.8 or 3.8.3, which fixes the issue.</p>
+<h3 id="references-3">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/sgf77g8fxnfz9vm9zrr7nhylvg9lmdbk">https://lists.apache.org/thread.html/sgf77g8fxnfz9vm9zrr7nhylvg9lmdbk</a></li>
+</ul>
+<h3 id="credits-2">Credits</h3>
+<ul>
+<li>Alex Palinkash (finder)</li>
+</ul>
+<h2 id="CVE-2026-74249">DoS: CWE-770 unbounded pre-allocation in the GraphBinary deserializer</h2>
+<p>CVE-2026-74249 <a href="https://cve.org/CVERecord?id=CVE-2026-74249">[CVE]</a> <a href="./CVE-2026-74249.cve.json">[CVE json]</a> <a href="./CVE-2026-74249.osv.json">[OSV json]</a></p>
+<p><em>Last updated: 2026-12-01T09:50:08.456Z</em></p>
+<h3 id="affected-4">Affected</h3>
+<ul>
+<li>Apache TinkerPop through 3.7.6</li>
+<li>Apache TinkerPop from 3.8.0 through 3.8.1</li>
+</ul>
+<h3 id="description-4">Description</h3>
+<p>Allocation of resources without limits or throttling vulnerability in Apache TinkerPop, which could be utilized in a DoS attack.</p><p>This issue affects GraphBinary serialization in gremlin-core: through 3.7.6, from 3.8.0 through 3.8.1.</p><p>Users are recommended to upgrade to version 3.7.7 or 3.8.2, which fixes the issue.</p>
+<h3 id="references-4">References</h3>
+<ul>
+<li><a href="https://lists.apache.org/thread.html/bcwt21g7fjp9j2row6mh4g9s0c8f28nf">https://lists.apache.org/thread.html/bcwt21g7fjp9j2row6mh4g9s0c8f28nf</a></li>
+</ul>
+<h3 id="credits-3">Credits</h3>
+<ul>
+<li>n0mi1k Security (finder)</li>
+</ul>
+
+  
+</div>
+</div>
+</main>
+  <footer> 
+    <footer id="footer">
+    <p>&copy; The Apache Software Foundation. Built using the <a href="https://github.com/jeblister/kube" target="_blank" rel="noopener noreferrer">kube Theme for Hugo</a>. Apache and the Apache feather logo are either registered trademarks or trademarks of The Apache Software Foundation in the United States and other countries.</p>
+  </footer>
+ 
+</footer>
+
+
+  <script src="/js/kube.js" type="text/javascript">
+  </script>
+  <script src="/js/kube.legenda.js" type="text/javascript">
+  </script>
+  <script src="/js/main.js" type="text/javascript">
+  </script>
+</body>
+
+</html>
