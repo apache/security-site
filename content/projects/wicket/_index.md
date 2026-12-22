@@ -18,6 +18,194 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## RENDER authorization and onConfigure() are not applied to the components of a submitted StatelessForm ## { #CVE-2026-147398 }
+
+CVE-2026-147398 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-147398) [\[CVE json\]](./CVE-2026-147398.cve.json) [\[OSV json\]](./CVE-2026-147398.osv.json)
+
+
+
+_Last updated: 2026-12-16T11:11:19.037Z_
+
+### Affected
+
+* Apache Wicket from 10.0.0 through 10.12.0
+* Apache Wicket at 11.0.0
+
+
+### Description
+
+Incorrect authorization in Apache Wicket.<br><br>When a form is submitted to a page instance that was created for the request itself, as happens on every submission of an org.apache.wicket.markup.html.form.StatelessForm, org.apache.wicket.core.request.handler.ListenerRequestHandler applies the Component.RENDER decision of the IAuthorizationStrategy, and calls onConfigure(), only for the form and the components that contain it. The components inside the form, nested forms, and submitting components outside the form that refer to it are not configured on such an instance and keep the state they were constructed with: allowed to render, visible and enabled. Form processing reads that state to decide which submitting component may be invoked, which form components are validated and have their model updated, and which nested forms are submitted. A request naming a button, link or form component that the application denied with Component.RENDER, or hid or disabled in onConfigure(), is therefore processed as if the component had been rendered: the submitting component's onSubmit() runs, and the form component's model receives the value sent in the request.<br><br>An application is affected where a StatelessForm contains, or is submitted by, a component that is restricted through the RENDER action of the IAuthorizationStrategy, for example with @AuthorizeAction from wicket-auth-roles, or whose visibility or enabled state is set in onConfigure() or in the onConfigure() of a Behavior, and where the form and every container around it are added in constructors. Where the form or one of its containers is only added in a lifecycle callback such as onInitialize(), Wicket prepares the whole page before it processes the submission and the application is not affected; components added to the form itself in its onInitialize() are affected. Restrictions through the ENABLE action, and visibility or enabled state computed in an overridden isVisible() or isEnabled(), are evaluated during the request and are not affected. A stateful Form, including one submitted through Ajax, is affected in the same way only where the application has enabled PageSettings#setCallListenerAfterExpiry(true), which is off by default.<br><br>This issue affects Apache Wicket: from 10.0.0 through 10.12.0, and 11.0.0. Users of Apache Wicket 9.x or older, which are no longer supported, should upgrade to a supported version. Users are recommended to upgrade to version 10.13.0 or 11.1.0, which fix the issue.<br>
+
+### References
+* https://lists.apache.org/thread/o35dvsx2r5zdrg7n1zmy1qrnl16w4xjq
+
+
+### Credits
+* Maano (finder)
+* F1Security Team HLML (@HLMLSAMDO) (finder)
+
+
+## DiskPageStore deserializes its index file without class restriction, bypassing page store encryption ## { #CVE-2026-145855 }
+
+CVE-2026-145855 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-145855) [\[CVE json\]](./CVE-2026-145855.cve.json) [\[OSV json\]](./CVE-2026-145855.osv.json)
+
+
+
+_Last updated: 2026-12-16T11:10:34.540Z_
+
+### Affected
+
+* Apache Wicket from 10.0.0 through 10.12.0
+* Apache Wicket at 11.0.0
+
+
+### Description
+
+Deserialization of untrusted data in Apache Wicket.<br><br>org.apache.wicket.pageStore.DiskPageStore, the persistent store in the default page manager, records the sessions it holds in a file named DiskPageStoreIndex, in the folder it keeps under StoreSettings#getFileStoreFolder(). The index is written when the application is destroyed and read back when the store is created again, on the first request after the application starts. DiskPageStore reads it with a plain java.io.ObjectInputStream and no restriction on the classes it may contain, so any Serializable class on the application's classpath that the file names is instantiated, and its deserialization methods run, before the content is found not to be an index. Page store encryption, enabled with StoreSettings#setEncrypted(true), applies to the pages DiskPageStore holds but not to the index, which is neither encrypted nor authenticated.<br><br>An application is affected only where page store encryption is enabled, which is not the default, and a party it does not trust can write to the page store folder. Without encryption the page store is trusted storage that no such party may write to, and the index adds nothing to what writing the stored pages already allows. With encryption, a modified or substituted page fails to decrypt and is never deserialized, so the index is the one way left for such a party to choose data the application deserializes. The index is replaced whenever the application shuts down cleanly, and a planted file takes effect when the application is next started. What can be achieved then depends on the classes on the application's classpath; with a suitable deserialization gadget chain it can lead to execution of code as the user running the application. On 10.x the default page store crypter, DefaultCrypter, is not authenticated and does not make stored pages tamper-evident in the first place, so there the issue matters to applications that configured an authenticated crypter such as GCMSIVCrypter. Applications whose page manager uses a persistent store other than DiskPageStore are not affected.<br><br>This issue affects Apache Wicket: from 10.0.0 through 10.12.0, and 11.0.0. Older, unsupported releases from 9.13.0 onwards are also affected. Users are recommended to upgrade to version 10.13.0 or 11.1.0, which fix the issue.<br>
+
+### References
+* https://lists.apache.org/thread/v5nqo5c8qpkz0968pm32l98o8dy6y0bm
+
+
+### Credits
+* Joel Mathew Joseph (GitHub: Jomajoka) (finder)
+
+
+## XML injection via the redirect URL in WebSocketResponse#sendRedirect ## { #CVE-2026-143880 }
+
+CVE-2026-143880 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-143880) [\[CVE json\]](./CVE-2026-143880.cve.json) [\[OSV json\]](./CVE-2026-143880.osv.json)
+
+
+
+_Last updated: 2026-12-16T11:10:10.841Z_
+
+### Affected
+
+* Apache Wicket from 10.0.0 through 10.12.0
+* Apache Wicket at 11.0.0
+
+
+### Description
+
+Improper neutralization of special elements used in XML in Apache Wicket.<br><br>org.apache.wicket.protocol.ws.api.WebSocketResponse, the response Wicket uses while it processes a native WebSocket message or push, implements sendRedirect(String) by sending an ajax-response envelope that carries the redirect URL in a CDATA section, and it writes the URL as it is. A URL containing the sequence ]]&gt; ends the CDATA section early, and what follows is read as further elements of the envelope. The Wicket JavaScript client processes every ajax-response it receives over a WebSocket and executes header contributions and priority evaluations before it acts on the redirect, so injected elements run script in the application's origin, even when the redirect target itself has been validated.<br><br>An application is affected where, while handling a WebSocket message or push, it redirects to a URL string it has built itself, through RedirectToUrlException, RedirectRequestHandler or WebResponse#sendRedirect(String), and that string contains data an attacker can influence that has not been URL-encoded. URLs Wicket generates, for example through setResponsePage or urlFor with PageParameters, are percent-encoded and cannot contain the sequence. A redirect during an ordinary Ajax request is not affected: org.apache.wicket.protocol.http.servlet.ServletWebResponse writes the same envelope but also sends the URL in the Ajax-Location header, which the Wicket client follows without processing the body.<br><br>As a workaround, URL-encode any data the application inserts into a redirect URL.<br><br>This issue affects Apache Wicket: from 10.0.0 through 10.12.0, and 11.0.0. Older, unsupported releases from 7.2.0 onwards are also affected.<br><br>Users are recommended to upgrade to version 10.13.0 or 11.1.0, which fix the issue.<br>
+
+### References
+* https://lists.apache.org/thread/m4qvvymxh95c6s5ojvx44hzpmssgvyry
+
+
+### Credits
+* Maano (finder)
+
+
+## AjaxDownloadBehavior#markCompleted() sets a cookie whose name is taken from the request ## { #CVE-2026-137928 }
+
+CVE-2026-137928 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-137928) [\[CVE json\]](./CVE-2026-137928.cve.json) [\[OSV json\]](./CVE-2026-137928.osv.json)
+
+
+
+_Last updated: 2026-12-16T11:09:36.783Z_
+
+### Affected
+
+* Apache Wicket from 10.0.0 through 10.12.0
+* Apache Wicket at 11.0.0
+
+
+### Description
+
+External control of assumed-immutable web parameter in Apache Wicket.<br><br>org.apache.wicket.extensions.ajax.AjaxDownloadBehavior#markCompleted(IResource.Attributes), and its overload that also takes a CookieDefaults.SameSite, add a cookie with the value complete and the path / to the response, and take the name of that cookie from the wicket-ajaxdownload request parameter. The behavior writes its own generated name into that parameter when it builds the download URL, but markCompleted() does not check that the parameter still holds such a name, so whoever requests the resource chooses which cookie the response sets. The URL of a resource reference does not depend on the session, so another site can make a visitor's browser request it through a top-level navigation; the response then replaces any cookie the browser holds for the application's host at the path / with the value complete, or sets one in advance. For an application deployed at the context root this includes the servlet container's session cookie, and the visitor's session is lost.<br><br>An application is affected where it downloads a ResourceReference through AjaxDownloadBehavior and the IResource behind that reference calls markCompleted(), as the constructors of AjaxDownloadBehavior that take a ResourceReference require. Downloads through the constructor that takes an IResource do not use markCompleted() and are not affected. The value of the cookie cannot be chosen. Because the cookie is set at the path /, cookies that other applications on the same host keep at that path are exposed in the same way.<br><br>This issue affects Apache Wicket: from 10.0.0 through 10.12.0, and 11.0.0.<br><br>Older, unsupported releases from 8.0.0 onwards are also affected.<br><br>Users are recommended to upgrade to version 10.13.0 or 11.1.0, which fix the issue.<br>
+
+### References
+* https://lists.apache.org/thread/12yxjrl3hz0fnnwhymmj2knlt3tzzglv
+
+
+### Credits
+* Nexory (finder)
+
+
+## Resource isolation does not stop another origin from sending messages to a WebSocketBehavior ## { #CVE-2026-135469 }
+
+CVE-2026-135469 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135469) [\[CVE json\]](./CVE-2026-135469.cve.json) [\[OSV json\]](./CVE-2026-135469.osv.json)
+
+
+
+_Last updated: 2026-12-16T11:08:23.413Z_
+
+### Affected
+
+* Apache Wicket from 10.0.0 through 10.12.0
+* Apache Wicket at 11.0.0
+
+
+### Description
+
+Missing origin validation in WebSockets in Apache Wicket.<br><br>org.apache.wicket.protocol.http.ResourceIsolationRequestCycleListener refuses a request from another origin that invokes a listener on a page, but it never sees the handshake that opens a native WebSocket connection: the WebSocket path is excluded from the Wicket filter and the handshake is handled by the servlet container. org.apache.wicket.protocol.ws.WebSocketAwareResourceIsolationRequestCycleListener, the variant provided for applications that use WebSockets, then exempts every message received over the connection from the check. A page on another origin can therefore open a WebSocket connection to a page in the user's session, send messages that org.apache.wicket.protocol.ws.api.WebSocketBehavior#onMessage() processes as that user, and receive what the application sends back. With the plain ResourceIsolationRequestCycleListener the partial page update that answers a message is refused, but only after onMessage() has run.<br><br>An application is affected where it uses WebSocketBehavior and registers either listener to refuse listener invocations from other origins, and where the user's browser sends the session cookie with the WebSocket handshake. A browser that treats cookies as SameSite=Lax by default sends it from a sibling origin on the same site, such as another subdomain, which the listener refuses by default, but not from an unrelated site unless the session cookie is SameSite=None. Without the listener Wicket enforces no cross-origin boundary on listener invocation, over WebSocket or otherwise. Connections to a shared WebSocketResource are not page listeners and are outside that boundary.<br><br>This issue affects Apache Wicket: from 10.0.0 through 10.12.0, and 11.0.0. Users of Apache Wicket 9.x or older, which are no longer supported, should upgrade to a supported version. Users are recommended to upgrade to version 10.13.0 or 11.1.0, which fix the issue.<br>
+
+### References
+* https://lists.apache.org/thread/5n3kcmt2dflscx6t8zr9tfgs1j8yrznh
+
+
+### Credits
+* Mat Lail Fajri (Mamat9q) (finder)
+* Berkan Sal (Uhudsavasindankacanokcu2) (finder)
+* Maano (finder)
+* Elvand Lie (finder)
+
+
+## The session id is not renewed when a session is signed in through AuthenticatedWebSession#signIn(boolean) ## { #CVE-2026-135192 }
+
+CVE-2026-135192 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135192) [\[CVE json\]](./CVE-2026-135192.cve.json) [\[OSV json\]](./CVE-2026-135192.osv.json)
+
+
+
+_Last updated: 2026-12-16T11:07:19.544Z_
+
+### Affected
+
+* Apache Wicket from 10.0.0 through 10.12.0
+* Apache Wicket at 11.0.0
+
+
+### Description
+
+Session fixation in Apache Wicket.<br><br>org.apache.wicket.authroles.authentication.AuthenticatedWebSession, the authentication base class of Wicket's role-based security module, provides a protected signIn(boolean) method for signing a session in without passing credentials to authenticate(String, String). Its documentation presents it as the means by which an application that implements its own persistent ("remember me") login signs the session in. The method only sets the session's signed-in flag. Unlike AuthenticatedWebSession#signIn(String, String), which renews the container session id on every successful authentication, it does not call org.apache.wicket.Session#changeSessionId(), so a session signed in this way keeps the id it had before it was signed in.<br><br>An application is affected where it signs sessions in through signIn(true), for example after validating a persistent login token or the result of an external single sign-on authentication, without renewing the session id in its own code. Reaching the defect also requires an attacker to place a session id of their choosing in the victim's browser. JSESSIONID is set by the servlet container rather than by Wicket, so that needs a position Wicket does not grant, such as control of a host under the same registrable domain or a container configured to carry the session id in the URL. The planted id must belong to a live session, which the attacker can obtain without an account; it does not have to be signed in. Applications that authenticate only through signIn(String, String), which includes UsernamePasswordPanel, are not affected.<br><br>This issue affects Apache Wicket: from 10.0.0 through 10.12.0, and 11.0.0. Older, unsupported releases from 1.4.6 onwards are also affected. Users are recommended to upgrade to version 10.13.0 or 11.1.0, which fix the issue.<br>
+
+### References
+* https://lists.apache.org/thread/43xmnbpwoohdjyyv49y2jtddon6cfvxr
+
+
+### Credits
+* Mat Lail Fajri (finder)
+
+
+## XSS via bundle css classes written unescaped into JavaScript by AutoLabelResolver and AjaxFileDropBehavior ## { #CVE-2026-123778 }
+
+CVE-2026-123778 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-123778) [\[CVE json\]](./CVE-2026-123778.cve.json) [\[OSV json\]](./CVE-2026-123778.osv.json)
+
+
+
+_Last updated: 2026-12-16T11:06:30.210Z_
+
+### Affected
+
+* Apache Wicket from 10.0.0 through 10.12.0
+* Apache Wicket at 11.0.0
+
+
+### Description
+
+org.apache.wicket.markup.html.form.AutoLabelResolver, which handles labels declared with wicket:for, reads css class names from the resource bundle keys AutoLabel.CSS.error, AutoLabel.CSS.required and AutoLabel.CSS.disabled and writes them into single-quoted JavaScript string literals without escaping them. AutoLabelResolver.AutoLabelMarker#updateFrom() emits that JavaScript during an Ajax request whenever the validity, required state or enabled state of a labelled form component changes, as happens when a form submitted through Ajax fails validation. In org.apache.wicket:wicket-extensions, org.apache.wicket.extensions.ajax.AjaxFileDropBehavior writes the css class it reads from AjaxFileDropBehavior.CSS.dragover into a string literal in the JavaScript it renders with the page for the drop zone, also without escaping it. A value containing a single quote ends the literal, and what follows is executed as script in the application's origin.<br><br>These two places were not covered by the earlier fix for resource bundle texts written into generated JavaScript, so releases that contain that fix are still affected.<br><br>An application is affected where a party other than the developer can influence the text it resolves for one of these keys, for instance through a custom IStringResourceLoader backed by a database or a content management system, or a translation workflow that accepts outside contributions. The resource bundles shipped with Wicket contain plain class names. The class attribute AutoLabelResolver writes on the label when the page is rendered is escaped and is not affected.<br><br>This issue affects Apache Wicket: from 10.0.0 through 10.12.0, and 11.0.0. Older, unsupported releases from 6.13.0 onwards are also affected. Users are recommended to upgrade to version 10.13.0 or 11.1.0, which fix the issue.<br>
+
+### References
+* https://lists.apache.org/thread/jmghqfw87kdmhg5wxxyossk476dmcpmk
+
+
+### Credits
+* Dhiyaneshwaran Balasubramaniam (finder)
+* Mat Lail Fajri (Mamat9q) (finder)
+* Furkan Özkan (finder)
+
+
 ## XSS via a resource bundle text written unescaped into generated JavaScript and markup ## { #CVE-2026-111089 }
 
 CVE-2026-111089 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-111089) [\[CVE json\]](./CVE-2026-111089.cve.json) [\[OSV json\]](./CVE-2026-111089.osv.json)

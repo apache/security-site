@@ -18,6 +18,31 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## IoTDB MCP Server strict read-only mode still lets SELECT ... INTO write data ## { #CVE-2026-154815 }
+
+CVE-2026-154815 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-154815) [\[CVE json\]](./CVE-2026-154815.cve.json) [\[OSV json\]](./CVE-2026-154815.osv.json)
+
+
+
+_Last updated: 2026-12-17T13:11:04.374Z_
+
+### Affected
+
+* Apache IoTDB MCP Server from 0.3.0 before 0.4.0
+
+
+### Description
+
+<p>Incorrect Authorization vulnerability in Apache IoTDB MCP Server.</p><p>This issue affects Apache IoTDB MCP Server: from 0.3.0 before 0.4.0.</p><p>Users are recommended to upgrade to version 0.4.0, which fixes the issue.</p>
+
+### References
+* https://lists.apache.org/thread/snbp40mfjm9joccdw095bhxm8880x66l
+
+
+### Credits
+* Sanghyun Park (finder)
+
+
 ## Connection password logged during startup in iotdb-mcp-server ## { #CVE-2026-135747 }
 
 CVE-2026-135747 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135747) [\[CVE json\]](./CVE-2026-135747.cve.json) [\[OSV json\]](./CVE-2026-135747.osv.json)

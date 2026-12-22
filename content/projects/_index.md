@@ -568,7 +568,7 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=Grails)
   - Advisories (experimental):\
-    none so far
+    [security.apache.org](/projects/grails/)
   - Security models:
     - [Apache Grails security model](https://github.com/apache/grails-core/blob/8.0.x/THREAT_MODEL.md)
     - [Apache Grails Spring Security security model](https://github.com/apache/grails-spring-security/blob/8.0.x/THREAT_MODEL.md)
@@ -1223,11 +1223,6 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
 - <img class="project-logo" src="https://www.apache.org/logos/res/royale/default.png" alt="" loading="lazy"> **Apache Royale**
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=Royale)
-  - Advisories (experimental):\
-    none so far
-- <img class="project-logo" src="https://www.apache.org/logos/res/rya/default.png" alt="" loading="lazy"> **Apache Rya**
-  - **Security contact:**\
-    [security@apache.org](mailto:security@apache.org?subject=Rya)
   - Advisories (experimental):\
     none so far
 

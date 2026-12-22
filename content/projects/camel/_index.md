@@ -24,6 +24,34 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security pages linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## Karavan: deactivating or deleting a user does not revoke the user's access ## { #CVE-2026-148715 }
+
+CVE-2026-148715 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-148715) [\[CVE json\]](./CVE-2026-148715.cve.json) [\[OSV json\]](./CVE-2026-148715.osv.json)
+
+
+
+_Last updated: 2026-12-18T11:01:49.945Z_
+
+### Affected
+
+* Apache Camel Karavan from 4.14.2 before 4.22.3
+
+
+### Description
+
+<p>Incorrect Authorization vulnerability in Apache Camel Karavan.</p><p>Incorrect Authorization vulnerability in Apache Camel Karavan. Setting a Karavan user to inactive, or deleting the user, from the access management page only changed the status recorded on the user. None of the authentication paths read that status: password login, cookie sessions and API tokens. A user who had been deactivated or deleted could therefore still log in with the existing password, keep using sessions opened before the change, and keep using API tokens created before it. The login and session paths kept the roles the account held, and in Karavan an authenticated identity can use the whole platform.</p><p>This issue affects Apache Camel Karavan: from 4.14.2 before 4.22.3.</p><p>Users are recommended to upgrade to version 4.22.3, which fixes the issue.</p>
+
+### References
+* https://camel.apache.org/security/CVE-2026-148715.html
+* https://github.com/apache/camel-karavan/commit/6c812137763d7274a73063b862acb021de2a57fe
+
+
+### Credits
+* Peter Wilfahrt (reporter)
+* Marat Gubaidullin (remediation developer)
+* Andrea Cosentino (coordinator)
+
+
 ## Camel-XMPP endpoint cache can deliver messages to the wrong participant or send them from the wrong account ## { #CVE-2026-135919 }
 
 CVE-2026-135919 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-135919) [\[CVE json\]](./CVE-2026-135919.cve.json) [\[OSV json\]](./CVE-2026-135919.osv.json)
@@ -4521,7 +4549,7 @@ CVE-2026-46453 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-46453) [\[CVE jso
 
 
 
-_Last updated: 2026-07-05T12:03:20.579Z_
+_Last updated: 2026-12-14T15:54:59.267Z_
 
 ### Affected
 

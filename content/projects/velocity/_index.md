@@ -18,6 +18,32 @@ You can read more about the security policy on:
 This section is experimental: it provides advisories since 2023 and may lag behind the official CVE publications. It may also lack details found on the project security page linked above. If you have any feedback on how you would like this data to be provided, you are welcome to reach out on our public [mailinglist](/mailinglist) or privately on [security@apache.org](mailto:security@apache.org)
 {.bg-warning}
 
+## SecureUberspector lets templates read system properties ## { #CVE-2026-136121 }
+
+CVE-2026-136121 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2026-136121) [\[CVE json\]](./CVE-2026-136121.cve.json) [\[OSV json\]](./CVE-2026-136121.osv.json)
+
+
+
+_Last updated: 2026-12-14T12:45:18.013Z_
+
+### Affected
+
+* Apache Velocity Engine from 1.5 before 2.5
+
+
+### Description
+
+Incomplete list of disallowed inputs in the SecureUberspector of Apache<br>Velocity Engine 1.5 through 2.4.1 allows a template author to read JVM<br>system properties via Integer.getInteger(), Long.getLong() and<br>Boolean.getBoolean().<br><br>Applications that let untrusted users write templates are exposed even with<br>the SecureUberspector enabled. Only values that these methods can parse are<br>disclosed, and no code execution is possible this way.<br><br>Users are recommended to upgrade to version 2.5, which fixes the issue.
+
+### References
+* https://lists.apache.org/thread/7k22pf1j6cj8zzkx6bldsyq3t53vvk0c
+
+
+### Credits
+* n0mi1k (finder)
+* MopMonk-AI (finder)
+
+
 ## Velocity Tools XSS Vulnerability ## { #CVE-2020-13959 }
 
 CVE-2020-13959 [\[CVE\]](https://cve.org/CVERecord?id=CVE-2020-13959) [\[CVE json\]](./CVE-2020-13959.cve.json) [\[OSV json\]](./CVE-2020-13959.osv.json)
