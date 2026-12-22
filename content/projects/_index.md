@@ -564,6 +564,8 @@ Use the tabs below to jump to projects by their initial. Every project lists a s
     [security@apache.org](mailto:security@apache.org?subject=Gobblin)
   - Advisories (experimental):\
     [security.apache.org](/projects/gobblin/)
+  - Security model:
+    - [Apache Gobblin security model](https://github.com/apache/gobblin/security/policy)
 - <img class="project-logo" src="https://www.apache.org/logos/res/grails/default.png" alt="" loading="lazy"> **Apache Grails**
   - **Security contact:**\
     [security@apache.org](mailto:security@apache.org?subject=Grails)
